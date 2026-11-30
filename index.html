@@ -457,6 +457,35 @@
       border-color: var(--glass-border-strong);
     }
 
+    /* Deliverables Carousel Screenshot-Matched Accordion Cards */
+    .deliverable-acc-item {
+      background-color: #FFFFFF;
+      border: 1px solid rgba(14, 56, 46, 0.16);
+      transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .deliverable-acc-item:hover {
+      border-color: rgba(4, 120, 87, 0.45);
+    }
+    .deliverable-acc-item.is-open {
+      background-color: #E8F3EE;
+      border-color: rgba(4, 120, 87, 0.48);
+      box-shadow: 0 8px 24px -6px rgba(6, 19, 16, 0.08);
+    }
+
+    html.dark .deliverable-acc-item {
+      background-color: #082920;
+      border: 1px solid rgba(52, 211, 153, 0.22);
+    }
+    html.dark .deliverable-acc-item:hover {
+      background-color: #0B3429;
+      border-color: rgba(52, 211, 153, 0.42);
+    }
+    html.dark .deliverable-acc-item.is-open {
+      background-color: #0E4737;
+      border-color: rgba(52, 211, 153, 0.46);
+      box-shadow: 0 12px 30px -8px rgba(0, 0, 0, 0.45);
+    }
+
     .contact-input {
       background-color: var(--glass-elevated-bg);
       color: var(--text-primary);
@@ -623,11 +652,6 @@
     .showcase-stage-card {
       transition: opacity 0.28s ease, transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
       will-change: opacity, transform;
-    }
-
-    .orbit-ring-spruce {
-      border: 1.5px solid rgba(52, 211, 153, 0.24);
-      box-shadow: 0 0 30px rgba(52, 211, 153, 0.10);
     }
 
     #cs-gl-canvas {
@@ -2099,11 +2123,11 @@
 
         <div id="cs-hero-card" class="cs-hero-card-surface rounded-4xl lg:rounded-5xl border relative overflow-hidden">
           
-          <!-- Responsive Hero Content Grid: Stacked on Mobile, Split 12-Col on Tablet (md) & Desktop (lg) -->
+          <!-- Responsive Hero Content Grid: Image Above Text on Mobile (< md), Split 12-Col on Tablet (md) & Desktop (lg) -->
           <div class="relative z-10 grid grid-cols-1 md:grid-cols-12 items-center gap-8 md:gap-6 lg:gap-10 p-7 sm:p-10 md:p-12 lg:p-14 md:pb-32 lg:pb-36">
             
-            <!-- Left Column: Eyebrow, Title, Description & Category Chips -->
-            <div class="md:col-span-7 flex flex-col justify-center">
+            <!-- Left Column (Desktop/Tablet) / Bottom Column (Mobile): Eyebrow, Title, Description & Category Chips -->
+            <div class="order-2 md:order-1 md:col-span-7 flex flex-col justify-center">
               <div class="flex flex-wrap items-center justify-between gap-2.5 mb-4">
                 <span id="cs-hero-eyebrow" class="text-[11px] sm:text-xs font-mono font-extrabold tracking-wider text-semantic-accent uppercase">
                   SENIOR PRODUCT DESIGNER · THE WEIR GROUP
@@ -2133,14 +2157,14 @@
               <div id="cs-hero-tags" aria-label="Case study categories" class="mt-6 flex flex-wrap items-center gap-2"></div>
             </div>
 
-            <!-- Right / Bottom Column: Dedicated Case Study Banner Visual -->
-            <div class="md:col-span-5 relative flex items-center justify-center">
+            <!-- Right Column (Desktop/Tablet) / Top Column (Mobile): Dedicated Case Study Banner Visual -->
+            <div class="order-1 md:order-2 md:col-span-5 relative flex items-center justify-center">
               <div id="cs-hero-banner-slot" class="relative w-full max-w-[442px] sm:max-w-[494px] md:max-w-[572px] lg:max-w-[637px] aspect-square flex items-center justify-center bg-transparent pointer-events-none">
                 <img
                   id="cs-hero-banner-img"
                   src="Warman pump.png"
                   alt="Weir Warman heavy-duty slurry pump assembly"
-                  class="w-full h-full object-contain object-center rounded-3xl md:rounded-none scale-[1.3] origin-center cs-hero-visual-shadow transition-all duration-500"
+                  class="w-full h-full object-contain object-center rounded-3xl md:rounded-none scale-[1.15] md:scale-[1.3] origin-center cs-hero-visual-shadow transition-all duration-500"
                   onerror="this.onerror=null; this.src=createFallbackSvgDataUri('WR', 'THE WEIR GROUP · WARMAN PUMP.PNG');"
                 />
               </div>
@@ -2224,81 +2248,118 @@
       </section>
     </div>
 
-    <!-- DELIVERABLES (DIRECTIONAL ACCESSIBLE CAROUSEL - FULL WIDTH MOBILE) -->
-    <section id="cs-deliverables-section" aria-labelledby="cs-deliverables-heading" class="py-10 sm:py-14 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-      <div id="showcase-card-frame" class="surface-card rounded-4xl sm:rounded-5xl p-4 sm:p-10 md:p-12 border relative overflow-hidden">
+    <!-- DELIVERABLES (SCREENSHOT-MATCHED CENTERED CAROUSEL WITH FLANKING ARROWS & 5-ROW ACCORDION) -->
+    <section id="cs-deliverables-section" aria-labelledby="cs-deliverables-heading" class="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+      <div id="showcase-card-frame" class="surface-card rounded-4xl sm:rounded-5xl px-5 py-8 sm:px-10 sm:py-12 md:px-12 md:py-14 border relative overflow-hidden">
         
-        <div class="relative z-20 flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 sm:mb-8 px-1 sm:px-0">
-          <div>
-            <div class="semantic-badge inline-flex items-center gap-2 px-3 py-1 rounded-full border text-xs font-bold mb-2">
-              <span aria-hidden="true" class="w-2 h-2 rounded-full bg-mint-500 animate-ping"></span>
-              <span>Core Artifacts</span>
-            </div>
-            <h2 id="cs-deliverables-heading" class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-semantic-primary">
-              Examples of <span class="text-semantic-accent">My Deliverables</span>
-            </h2>
-            <p class="text-xs text-semantic-secondary flex items-center gap-1.5 mt-2 font-medium">
-              <i class="fa-solid fa-shield-halved text-semantic-accent text-xs" aria-hidden="true"></i>
-              <span>Images have been altered to protect user and client data</span>
-            </p>
-          </div>
-
-          <div class="flex items-center gap-3">
-            <span class="text-xs font-mono text-semantic-secondary">
-              <span id="cs-carousel-curr" class="text-semantic-primary font-bold text-sm">1</span> / <span id="cs-carousel-total">4</span>
-            </span>
-            <button type="button" onclick="changeDeliverableSlide(-1)" aria-label="Previous Deliverable" class="w-10 h-10 rounded-full glass-showcase-btn flex items-center justify-center transition-all hover:scale-105 active:scale-95 cursor-pointer">
-              <i class="fa-solid fa-chevron-left text-xs" aria-hidden="true"></i>
-            </button>
-            <button type="button" onclick="changeDeliverableSlide(1)" aria-label="Next Deliverable" class="w-10 h-10 rounded-full glass-showcase-btn flex items-center justify-center transition-all hover:scale-105 active:scale-95 cursor-pointer">
-              <i class="fa-solid fa-chevron-right text-xs" aria-hidden="true"></i>
-            </button>
-          </div>
+        <!-- Centered Section Header, Confidentiality Disclaimer & Active Deliverable Title -->
+        <div class="relative z-20 text-center max-w-3xl mx-auto mb-8 sm:mb-10">
+          <h2 id="cs-deliverables-heading" class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-semantic-primary">
+            Examples of <span class="text-semantic-accent">My Deliverables</span>
+          </h2>
+          <p class="text-[11px] sm:text-xs text-semantic-secondary mt-3 font-medium">
+            Images have been altered to protect user and client data
+          </p>
+          <h3 id="showcase-title" class="text-xl sm:text-2xl md:text-[28px] font-extrabold text-semantic-accent tracking-tight leading-snug mt-4 sm:mt-5">
+            Asset Intelligence Field Inspection App
+          </h3>
         </div>
 
-        <div class="surface-inner relative z-20 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center p-0 sm:p-8 md:p-10 rounded-3xl border overflow-hidden">
+        <!-- Horizontal Stage with Flanking Circular Arrows -->
+        <div class="relative z-20 flex items-center gap-3 sm:gap-5 lg:gap-7">
           
-          <div class="lg:col-span-8 relative flex flex-col items-center justify-center min-h-[260px] sm:min-h-[520px] w-full">
-            <div aria-hidden="true" class="hidden sm:flex absolute w-[480px] h-[480px] md:w-[540px] md:h-[540px] rounded-full orbit-ring-spruce pointer-events-none items-center justify-center">
-              <div class="w-[85%] h-[85%] rounded-full border border-dashed border-mint-400/20"></div>
-            </div>
+          <!-- Left Flanking Circular Arrow Button (Desktop/Tablet) -->
+          <button
+            type="button"
+            onclick="changeDeliverableSlide(-1)"
+            aria-label="Previous Deliverable"
+            class="hidden md:flex shrink-0 w-10 h-10 lg:w-11 lg:h-11 rounded-full glass-showcase-btn items-center justify-center transition-all hover:scale-105 active:scale-95 cursor-pointer"
+          >
+            <i class="fa-solid fa-chevron-left text-xs" aria-hidden="true"></i>
+          </button>
 
-            <div id="showcase-drag-zone" class="relative z-20 w-full sm:max-w-[580px] h-[250px] xs:h-[300px] sm:h-[420px] md:h-[460px] flex items-center justify-center cursor-grab active:cursor-grabbing select-none p-0 sm:px-4">
-              <div id="showcase-rotating-disc" class="showcase-stage-card surface-card w-full h-full relative rounded-none sm:rounded-3xl overflow-hidden border-0 sm:border-2 border-mint-500/30 flex items-center justify-center p-1 sm:p-3 bg-emerald-950/5 dark:bg-spruce-950/60">
-                <img id="showcase-image" src="" alt="Deliverable visual" class="w-full h-full object-contain object-center rounded-xl sm:rounded-2xl hidden transition-all duration-300 pointer-events-none">
-                
-                <div id="showcase-fallback-card" class="w-full h-full flex flex-col justify-between p-4 sm:p-6 font-mono text-xs surface-card text-semantic-primary">
-                  <div class="flex items-center justify-between pb-3 border-b border-emerald-950/10 dark:border-white/10 text-semantic-secondary">
-                    <span id="showcase-badge-text" class="text-xs sm:text-sm text-semantic-accent font-bold"></span>
-                    <span id="showcase-status-text" class="text-[11px] sm:text-xs text-semantic-secondary font-semibold"></span>
-                  </div>
-                  <div id="showcase-items-list" class="space-y-2.5 sm:space-y-3 my-auto py-2"></div>
-                  <div class="pt-3 border-t border-emerald-950/10 dark:border-white/10 text-[11px] sm:text-xs text-semantic-accent flex items-center justify-between font-bold">
-                    <span>WCAG 2.2 AAA Verified</span>
-                    <i class="fa-solid fa-check" aria-hidden="true"></i>
+          <!-- Main 12-Column Split Stage: Media Frame (Left 7 cols) + 5-Item Accordion (Right 5 cols) -->
+          <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-7 items-stretch">
+            
+            <!-- Left Column: Clean Deliverable Media / Fallback Card -->
+            <div class="lg:col-span-7 flex flex-col">
+              <div
+                id="showcase-drag-zone"
+                class="relative w-full h-full min-h-[250px] sm:min-h-[360px] lg:min-h-[410px] flex items-center justify-center cursor-grab active:cursor-grabbing select-none"
+              >
+                <div
+                  id="showcase-rotating-disc"
+                  class="showcase-stage-card w-full h-full relative rounded-xl sm:rounded-2xl overflow-hidden border border-emerald-950/15 dark:border-mint-400/20 bg-emerald-950/5 dark:bg-spruce-950/80 flex items-center justify-center shadow-lg"
+                >
+                  <img
+                    id="showcase-image"
+                    src=""
+                    alt="Deliverable visual"
+                    class="w-full h-full object-cover object-center transition-all duration-300 pointer-events-none"
+                  />
+                  
+                  <div
+                    id="showcase-fallback-card"
+                    class="hidden w-full h-full flex flex-col justify-between p-5 sm:p-7 font-mono text-xs surface-card text-semantic-primary"
+                  >
+                    <div class="flex items-center justify-between pb-3 border-b border-emerald-950/10 dark:border-white/10 text-semantic-secondary">
+                      <span id="showcase-badge-text" class="text-xs sm:text-sm text-semantic-accent font-bold"></span>
+                      <span id="showcase-status-text" class="text-[11px] sm:text-xs text-semantic-secondary font-semibold"></span>
+                    </div>
+                    <div id="showcase-items-list" class="space-y-2.5 sm:space-y-3 my-auto py-3"></div>
+                    <div class="pt-3 border-t border-emerald-950/10 dark:border-white/10 text-[11px] sm:text-xs text-semantic-accent flex items-center justify-between font-bold">
+                      <span>WCAG 2.2 AAA Verified</span>
+                      <i class="fa-solid fa-check" aria-hidden="true"></i>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div id="showcase-orbital-labels" class="relative z-20 w-full max-w-[480px] flex justify-between items-center px-4 mt-4 sm:mt-5 text-xs font-bold text-semantic-secondary"></div>
+            <!-- Right Column: 5-Item Collapsible Accordion Stack -->
+            <div class="lg:col-span-5 flex flex-col justify-center">
+              <div id="showcase-accordion" class="space-y-2.5" role="region" aria-label="Deliverable lifecycle details">
+                <!-- Populated dynamically with Project summary, Business objectives, Research, Implementation, Delivery -->
+              </div>
+            </div>
+
           </div>
 
-          <div class="lg:col-span-4 space-y-4 px-5 pb-6 sm:px-0 sm:pb-0">
-            <div id="showcase-badge" class="semantic-badge inline-block px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider border">
-              Deliverable 01
-            </div>
-            <h3 id="showcase-title" class="text-xl sm:text-2xl md:text-3xl font-extrabold text-semantic-primary tracking-tight leading-snug">
-            </h3>
-            <p id="showcase-desc" class="text-xs sm:text-sm text-semantic-secondary leading-relaxed">
-            </p>
-            <div id="showcase-accordion" class="space-y-2 pt-2" role="region" aria-label="Deliverable lifecycle details">
-            </div>
-          </div>
+          <!-- Right Flanking Circular Arrow Button (Desktop/Tablet) -->
+          <button
+            type="button"
+            onclick="changeDeliverableSlide(1)"
+            aria-label="Next Deliverable"
+            class="hidden md:flex shrink-0 w-10 h-10 lg:w-11 lg:h-11 rounded-full glass-showcase-btn items-center justify-center transition-all hover:scale-105 active:scale-95 cursor-pointer"
+          >
+            <i class="fa-solid fa-chevron-right text-xs" aria-hidden="true"></i>
+          </button>
 
         </div>
 
-        <div id="showcase-dots" class="flex items-center justify-center gap-2.5 mt-6 sm:mt-8"></div>
+        <!-- Bottom Centered Pill Pagination Dots (+ Compact Mobile Prev/Next Controls) -->
+        <div class="relative z-20 flex items-center justify-center gap-4 mt-7 sm:mt-9">
+          <button
+            type="button"
+            onclick="changeDeliverableSlide(-1)"
+            aria-label="Previous Deliverable"
+            class="md:hidden w-9 h-9 rounded-full glass-showcase-btn flex items-center justify-center transition-all active:scale-95 cursor-pointer"
+          >
+            <i class="fa-solid fa-chevron-left text-xs" aria-hidden="true"></i>
+          </button>
+
+          <div id="showcase-dots" class="flex items-center justify-center gap-2"></div>
+
+          <button
+            type="button"
+            onclick="changeDeliverableSlide(1)"
+            aria-label="Next Deliverable"
+            class="md:hidden w-9 h-9 rounded-full glass-showcase-btn flex items-center justify-center transition-all active:scale-95 cursor-pointer"
+          >
+            <i class="fa-solid fa-chevron-right text-xs" aria-hidden="true"></i>
+          </button>
+        </div>
+
       </div>
     </section>
 
@@ -2892,7 +2953,7 @@
             num: "01",
             title: "Asset Intelligence Field Inspection App",
             image: "CAIP example.png",
-            imageFit: "contain",
+            imageFit: "cover",
             desc: "Design lead for Weir’s internal field evaluation app enabling technicians in low-connectivity mine sites to inspect mining products—especially Ground Engagement Tools (GET) such as teeth, adaptors, and shrouds—with offline drawings, manuals, and report history.",
             accordion: {
               objectives: "Give field technicians offline access to technical drawings, manuals, and report history in low-connectivity mine sites so they can justify bucket and product repairs, capture condition feedback for customers and R&D, and generate internal sales leads.",
@@ -2912,7 +2973,7 @@
             num: "02",
             title: "Daily Layered Accountability (DLA) Action Tracker",
             image: "DLA example.png",
-            imageFit: "contain",
+            imageFit: "cover",
             desc: "Researched issue-reporting flows across LATAM, APAC, NAM, and EMEA spanning foundries, machine shops, and assembly lines—designing a tier-escalated action tracker aligned to DLA meeting cadences that establishes Weir’s first regional KPI data stream.",
             accordion: {
               objectives: "Digitize issue reporting across foundries, machine shops, and assembly lines without slowing down on-site colleagues, while establishing Weir’s first structured regional KPI data stream for leadership strategy.",
@@ -2932,7 +2993,7 @@
             num: "03",
             title: "The Weir Design System & MCP Optimization",
             image: "Portfolio DLS.png",
-            imageFit: "contain",
+            imageFit: "cover",
             desc: "Transformed a low-maturity, rustic design system over two years into 85+ components catering to web, native, and industrial use cases—while now leading the team exploring Model Context Protocol (MCP) optimization.",
             accordion: {
               objectives: "Evolve a rustic design system and fragmented design processes into a mature, multi-platform component foundation while pioneering AI-driven MCP workflows.",
@@ -2952,7 +3013,7 @@
             num: "04",
             title: "ESCO Resource Centre for Dealers",
             image: "Resource centre.png",
-            imageFit: "contain",
+            imageFit: "cover",
             desc: "Became design lead two years ago when the ESCO dealer platform was just a homepage and basic content library—scaling it into a comprehensive self-service hub with product training, creative assets, marketing expenses, and embedded support.",
             accordion: {
               objectives: "Empower ESCO dealers to access critical marketing assets, product training, expense tools, and support directly within their own workflows without relying on manual representative updates.",
@@ -3016,7 +3077,7 @@
             num: "01",
             title: "Early Warning Notification System",
             image: "Gemini_Generated_Image_nxcgonxcgonxcgon.jpeg",
-            imageFit: "contain",
+            imageFit: "cover",
             desc: "Improved the live data reporting experience for offshore users, enabling specialists to comment, approve, or disapprove live equipment status reports across desktop and mobile.",
             accordion: {
               objectives: "Improve live offshore equipment data reporting and specialist approval workflows while demonstrating seamless translation to a mobile experience.",
@@ -3036,7 +3097,7 @@
             num: "02",
             title: "Smart Room Plant Heat Map",
             image: "Gemini_Generated_Image_9r280d9r280d9r28.jpeg",
-            imageFit: "contain",
+            imageFit: "cover",
             desc: "Designed a Connected Worker oversight tool for Operators in the 'Smart Room' to monitor location equipment efficiency, highlight threats and risks, and maximize screen real estate.",
             accordion: {
               objectives: "Enable Smart Room Operators to oversee location equipment efficiency and highlight risks while reducing data complexity and maximizing screen real estate.",
@@ -3075,7 +3136,7 @@
             num: "04",
             title: "Atomic MUI & Custom Design System",
             image: "Gemini_Generated_Image_dyj156dyj156dyj1.jpeg",
-            imageFit: "contain",
+            imageFit: "cover",
             useCustomInfographicFallback: true,
             desc: "Established an atomic-structured MUI & custom Figma design system with design tokens, audit workflows, and documentation—nominated for an Energy Sector Tech Award.",
             accordion: {
@@ -4932,23 +4993,6 @@
       const cutRight = dw;
       const bleedTop = 180;
 
-      const d = [
-        `M ${r} 0`,
-        `L ${W - r} 0`,
-        `A ${r} ${r} 0 0 1 ${W} ${r}`,
-        `L ${W} ${H - r}`,
-        `A ${r} ${r} 0 0 1 ${W - r} ${H}`,
-        `L ${cutRight + f} ${H}`,
-        `A ${f} ${f} 0 0 1 ${cutRight} ${H - f}`,
-        `L ${cutRight} ${cutTop + r}`,
-        `A ${r} ${r} 0 0 0 ${cutRight - r} ${cutTop}`,
-        `L ${f} ${cutTop}`,
-        `A ${f} ${f} 0 0 1 0 ${cutTop - f}`,
-        `L 0 ${r}`,
-        `A ${r} ${r} 0 0 1 ${r} 0`,
-        `Z`
-      ].join(' ');
-
       const maskPath = [
         `M ${r} 0`,
         `L ${cutRight} 0`,
@@ -5442,12 +5486,10 @@
     }
 
     /* =====================================================================
-       DELIVERABLES CAROUSEL & ACCORDION (DIRECTIONAL SLIDE, ZERO SPIN)
+       DELIVERABLES CAROUSEL & 5-ROW ACCORDION (SCREENSHOT DESIGN)
        ===================================================================== */
     function renderDeliverablesSlides(deliverables) {
       if (!deliverables || !deliverables.length) return;
-      const totalEl = document.getElementById('cs-carousel-total');
-      if (totalEl) totalEl.textContent = deliverables.length;
       const disc = document.getElementById('showcase-rotating-disc');
       if (disc) disc.style.transform = 'translateX(0) scale(1)';
       setDeliverableSlide(0, 0, true);
@@ -5475,7 +5517,10 @@
       const d = study.deliverables[currentDeliverableSlide];
       const acc = d.accordion || {};
 
+      // 5 Accordion rows matching the screenshot design:
+      // 1. Project summary, 2. Business objectives, 3. Research, 4. Implementation, 5. Delivery
       const sections = [
+        { key: 'summary', label: 'Project summary', icon: 'fa-magnifying-glass', text: d.desc || '' },
         { key: 'objectives', label: 'Business objectives', icon: 'fa-bullseye', text: acc.objectives || '' },
         { key: 'research', label: 'Research', icon: 'fa-magnifying-glass', text: acc.research || '' },
         { key: 'implementation', label: 'Implementation', icon: 'fa-code', text: acc.implementation || '' },
@@ -5485,22 +5530,26 @@
       accordionBox.innerHTML = sections.map((sec) => {
         const isOpen = activeAccordionSection === sec.key;
         const panelId = `acc-panel-${sec.key}`;
+        const leadingIndicator = isOpen
+          ? `<span aria-hidden="true" class="w-3 h-3 rounded-full bg-emerald-600 dark:bg-mint-400 shrink-0 shadow-sm"></span>`
+          : `<i class="fa-solid ${sec.icon} text-xs text-semantic-accent w-3.5 text-center shrink-0" aria-hidden="true"></i>`;
+
         return `
-          <div class="rounded-2xl border transition-colors ${isOpen ? 'border-mint-500/50 bg-emerald-500/10' : 'border-[#D5E5DD] dark:border-mint-400/20 surface-card'}">
+          <div class="deliverable-acc-item rounded-2xl overflow-hidden ${isOpen ? 'is-open' : ''}">
             <button
               type="button"
               onclick="toggleAccordionSection('${sec.key}')"
               aria-expanded="${isOpen ? 'true' : 'false'}"
               aria-controls="${panelId}"
-              class="w-full px-3.5 py-2.5 flex items-center justify-between text-left gap-2 cursor-pointer rounded-2xl"
+              class="w-full px-4 py-3 flex items-center justify-between text-left gap-3 cursor-pointer"
             >
-              <span class="flex items-center gap-2 text-xs font-extrabold text-semantic-primary">
-                <i class="fa-solid ${sec.icon} text-[11px] text-semantic-accent" aria-hidden="true"></i>
+              <span class="flex items-center gap-2.5 text-xs sm:text-[13px] font-bold text-semantic-primary">
+                ${leadingIndicator}
                 <span>${sec.label}</span>
               </span>
-              <i class="fa-solid fa-chevron-down text-[10px] text-semantic-accent transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}" aria-hidden="true"></i>
+              <i class="fa-solid fa-chevron-down text-[11px] text-semantic-accent transition-transform duration-200 shrink-0 ${isOpen ? 'rotate-180' : ''}" aria-hidden="true"></i>
             </button>
-            <div id="${panelId}" class="${isOpen ? 'block' : 'hidden'} px-3.5 pb-3 pt-1 text-xs text-semantic-secondary leading-relaxed border-t border-emerald-950/10 dark:border-white/10">
+            <div id="${panelId}" class="${isOpen ? 'block' : 'hidden'} px-4 pb-4 pt-1 text-xs sm:text-[13px] text-semantic-secondary leading-relaxed">
               ${sec.text}
             </div>
           </div>
@@ -5623,7 +5672,7 @@
           imgEl.src = d.image;
           imgEl.alt = d.title;
           imgEl.classList.remove('hidden');
-          imgEl.style.objectFit = d.imageFit || 'contain';
+          imgEl.style.objectFit = d.imageFit || 'cover';
           imgEl.style.objectPosition = 'center';
         }
         if (fallbackCard) fallbackCard.classList.add('hidden');
@@ -5654,39 +5703,12 @@
         `).join('');
       }
 
-      const badgeEl = document.getElementById('showcase-badge');
-      if (badgeEl) {
-        badgeEl.classList.add('whitespace-nowrap');
-        badgeEl.textContent = `Deliverable ${d.num}`;
-      }
-
       const titleEl = document.getElementById('showcase-title');
       if (titleEl) titleEl.textContent = d.title;
 
-      const descEl = document.getElementById('showcase-desc');
-      if (descEl) descEl.textContent = d.desc;
-
       renderDeliverableAccordion();
 
-      const currEl = document.getElementById('cs-carousel-curr');
-      if (currEl) currEl.textContent = index + 1;
-
-      const orbitalBox = document.getElementById('showcase-orbital-labels');
-      if (orbitalBox) {
-        orbitalBox.className = 'relative z-20 flex items-center justify-center gap-4 mt-4 sm:mt-5 text-xs font-bold text-semantic-secondary';
-        orbitalBox.innerHTML = `
-          <button type="button" onclick="changeDeliverableSlide(-1)" aria-label="Previous deliverable" class="w-9 h-9 rounded-full glass-showcase-btn flex items-center justify-center transition-all hover:scale-105 active:scale-95 cursor-pointer">
-            <i class="fa-solid fa-arrow-left text-xs" aria-hidden="true"></i>
-          </button>
-          <span class="semantic-badge px-3.5 py-1.5 rounded-full border text-[11px] font-mono font-bold whitespace-nowrap">
-            ${d.num} / 0${deliverables.length}
-          </span>
-          <button type="button" onclick="changeDeliverableSlide(1)" aria-label="Next deliverable" class="w-9 h-9 rounded-full glass-showcase-btn flex items-center justify-center transition-all hover:scale-105 active:scale-95 cursor-pointer">
-            <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
-          </button>
-        `;
-      }
-
+      // Screenshot-matched bottom pill dots (elongated mint pill for active, small dots for inactive)
       const dotsBox = document.getElementById('showcase-dots');
       if (dotsBox) {
         dotsBox.innerHTML = deliverables.map((item, i) => `
@@ -5695,7 +5717,7 @@
             onclick="setDeliverableSlide(${i}, ${i > index ? 1 : -1})" 
             aria-current="${i === index ? 'true' : 'false'}"
             aria-label="Show deliverable ${i + 1}: ${item.title}"
-            class="${i === index ? 'w-8 h-2.5 rounded-full bg-mint-500' : 'w-2.5 h-2.5 rounded-full bg-slate-400/50 dark:bg-spruce-700 hover:bg-mint-500/60'} transition-all cursor-pointer"
+            class="${i === index ? 'w-7 h-2 rounded-full bg-emerald-600 dark:bg-mint-400' : 'w-2 h-2 rounded-full bg-emerald-950/25 dark:bg-spruce-700 hover:bg-emerald-600/60 dark:hover:bg-mint-400/60'} transition-all duration-300 cursor-pointer"
           ></button>
         `).join('');
       }
