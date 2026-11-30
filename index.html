@@ -19,8 +19,15 @@
     onerror="this.onerror=null;this.src='https://unpkg.com/three@0.128.0/build/three.min.js';"
   ></script>
 
-  <!-- Prevent theme FOUC before paint -->
+  <!-- Early SVG Fallback Helper & Theme FOUC Guard -->
   <script>
+    function createFallbackSvgDataUri(code = 'DL', subtitle = 'PORTFOLIO VISUAL') {
+      const safeCode = String(code).replace(/[<>&"]/g, '');
+      const safeSub = String(subtitle).replace(/[<>&"]/g, '');
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0C231D"/><stop offset="100%" stop-color="#163B32"/></linearGradient></defs><rect width="800" height="500" fill="url(#g)"/><circle cx="400" cy="220" r="96" fill="none" stroke="#34D399" stroke-width="2" stroke-dasharray="6 6" opacity="0.6"/><text x="400" y="236" font-family="sans-serif" font-weight="800" font-size="48" fill="#6EE7B7" text-anchor="middle">${safeCode}</text><text x="400" y="365" font-family="monospace" font-weight="700" font-size="16" fill="#DAF0E7" text-anchor="middle" letter-spacing="2">${safeSub}</text></svg>`;
+      return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+    }
+
     (function() {
       try {
         const saved = localStorage.getItem('dl-portfolio-theme');
@@ -119,9 +126,12 @@
       --text-muted: #1E3E35;
       --text-accent: #044E39;
 
+      /* Unified Accessible Light-Mode Green Token (WCAG 2.2 AAA ~9.7:1 on #FFFFFF) */
+      --accent-green: #044E39;
+
       --border-subtle: rgba(14, 56, 46, 0.14);
-      --border-strong: rgba(4, 120, 87, 0.42);
-      --focus-ring: #047857;
+      --border-strong: rgba(4, 78, 57, 0.42);
+      --focus-ring: #044E39;
 
       --shadow-surface: 0 10px 30px -8px rgba(12, 35, 29, 0.08), 0 2px 8px -2px rgba(12, 35, 29, 0.04);
       --shadow-surface-hover: 0 18px 38px -10px rgba(12, 35, 29, 0.14), 0 6px 16px -4px rgba(12, 35, 29, 0.06);
@@ -156,6 +166,8 @@
       --text-secondary: #DAF0E7;
       --text-muted: #B2D1C5;
       --text-accent: #6EE7B7;
+
+      --accent-green: #34D399;
 
       --border-subtle: rgba(52, 211, 153, 0.25);
       --border-strong: rgba(110, 231, 183, 0.52);
@@ -425,6 +437,8 @@
     .text-semantic-secondary { color: var(--text-secondary); }
     .text-semantic-muted { color: var(--text-muted); }
     .text-semantic-accent { color: var(--text-accent); }
+    .bg-semantic-accent { background-color: var(--accent-green); }
+    .decoration-semantic-accent { text-decoration-color: var(--accent-green); }
 
     .services-container-ref {
       background-color: var(--bg-surface);
@@ -464,11 +478,11 @@
       transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
     .deliverable-acc-item:hover {
-      border-color: rgba(4, 120, 87, 0.45);
+      border-color: rgba(4, 78, 57, 0.45);
     }
     .deliverable-acc-item.is-open {
       background-color: #E8F3EE;
-      border-color: rgba(4, 120, 87, 0.48);
+      border-color: rgba(4, 78, 57, 0.48);
       box-shadow: 0 8px 24px -6px rgba(6, 19, 16, 0.08);
     }
 
@@ -550,7 +564,7 @@
     }
 
     /* =====================================================================
-4. ANIMATIONS & TRANSITIONS
+4. ANIMATIONS & TRANSITIONS (HERO INTRO CHOREOGRAPHY & SCROLL REVEALS)
        ===================================================================== */
     @keyframes marquee {
       0% { transform: translateX(0%); }
@@ -599,19 +613,183 @@
       animation: drawUnderline 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
     }
 
-    @keyframes serviceFadeUp {
-      0% { opacity: 0; transform: translateY(22px); }
-      100% { opacity: 1; transform: translateY(0); }
+    /* ---------------------------------------------------------------------
+       4A. HERO LANDING INTRO CHOREOGRAPHY
+       --------------------------------------------------------------------- */
+    @keyframes navPillDropSpring {
+      0% {
+        opacity: 0;
+        transform: translateY(-28px) scale(0.96);
+      }
+      65% {
+        opacity: 1;
+        transform: translateY(4px) scale(1.01);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
     }
-    .service-card-anim {
-      animation: serviceFadeUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+
+    @keyframes heroBlobBloom {
+      0% {
+        opacity: 0;
+        transform: scale(0.45) rotate(-14deg);
+      }
+      70% {
+        opacity: 0.96;
+        transform: scale(1.06) rotate(2deg);
+      }
+      100% {
+        opacity: 0.92;
+        transform: scale(1) rotate(0deg);
+      }
     }
-    .service-card-anim:nth-child(1) { animation-delay: 0.08s; }
-    .service-card-anim:nth-child(2) { animation-delay: 0.16s; }
-    .service-card-anim:nth-child(3) { animation-delay: 0.24s; }
-    .service-card-anim:nth-child(4) { animation-delay: 0.32s; }
-    .service-card-anim:nth-child(5) { animation-delay: 0.40s; }
-    .service-card-anim:nth-child(6) { animation-delay: 0.48s; }
+
+    @keyframes heroAvatarAperture {
+      0% {
+        opacity: 0;
+        transform: scale(0.84) translateY(18px);
+        box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.65);
+      }
+      60% {
+        opacity: 1;
+        transform: scale(1.025) translateY(-2px);
+        box-shadow: 0 0 0 14px rgba(52, 211, 153, 0);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+        box-shadow: var(--shadow-surface);
+      }
+    }
+
+    @keyframes heroPillRise {
+      0% {
+        opacity: 0;
+        transform: translateY(18px) scale(0.92);
+      }
+      70% {
+        opacity: 1;
+        transform: translateY(-2px) scale(1.02);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes heroKineticRise {
+      0% {
+        opacity: 0;
+        transform: translateY(22px);
+        filter: blur(4px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+      }
+    }
+
+    /* Pre-intro staged state (hidden cleanly while gate modal is open or before intro plays) */
+    html.hero-intro-staged #homepage-nav .theme-nav-bar,
+    html.hero-intro-staged [data-hero-intro] {
+      opacity: 0 !important;
+    }
+
+    /* Active intro playback triggers */
+    html.hero-intro-playing #homepage-nav .theme-nav-bar {
+      animation: navPillDropSpring 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0.04s both;
+    }
+    html.hero-intro-playing [data-hero-intro="blob-1"] {
+      animation: heroBlobBloom 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both, floatBlob1 12s ease-in-out 1.05s infinite;
+    }
+    html.hero-intro-playing [data-hero-intro="blob-2"] {
+      animation: heroBlobBloom 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both, floatBlob2 15s ease-in-out 1.15s infinite;
+    }
+    html.hero-intro-playing [data-hero-intro="blob-3"] {
+      animation: heroBlobBloom 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.30s both, floatBlob3 10s ease-in-out 1.2s infinite;
+    }
+    html.hero-intro-playing [data-hero-intro="blob-4"] {
+      animation: heroBlobBloom 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.36s both, floatBlob4 14s ease-in-out 1.25s infinite;
+    }
+    html.hero-intro-playing [data-hero-intro="avatar"] {
+      animation: heroAvatarAperture 0.88s cubic-bezier(0.16, 1, 0.3, 1) 0.22s both;
+    }
+    html.hero-intro-playing [data-hero-intro="cta"] {
+      animation: heroPillRise 0.68s cubic-bezier(0.22, 1, 0.36, 1) 0.56s both;
+    }
+    html.hero-intro-playing [data-hero-intro="title"] {
+      animation: heroKineticRise 0.78s cubic-bezier(0.16, 1, 0.3, 1) 0.30s both;
+    }
+    html.hero-intro-playing [data-hero-intro="subtitle"] {
+      animation: heroKineticRise 0.76s cubic-bezier(0.16, 1, 0.3, 1) 0.44s both;
+    }
+    html.hero-intro-playing [data-hero-intro="bio"] {
+      animation: heroKineticRise 0.76s cubic-bezier(0.16, 1, 0.3, 1) 0.56s both;
+    }
+    html.hero-intro-playing [data-hero-intro="location"] {
+      animation: heroKineticRise 0.70s cubic-bezier(0.16, 1, 0.3, 1) 0.68s both;
+    }
+    html.hero-intro-playing #hero .hero-underline-anim {
+      animation: drawUnderline 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.78s both;
+    }
+
+    /* ---------------------------------------------------------------------
+       4B. TACTILE SCROLL-TRIGGERED SECTION & STAGGER REVEAL SYSTEM
+       --------------------------------------------------------------------- */
+    [data-scroll-reveal] {
+      opacity: 0;
+      transform: translateY(24px) scale(0.985);
+      transition:
+        opacity 0.78s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.82s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
+    }
+    [data-scroll-reveal="fade-scale"] {
+      opacity: 0;
+      transform: translateY(16px) scale(0.965);
+    }
+    [data-scroll-reveal="timeline-item"] {
+      opacity: 0;
+      transform: translateX(-16px) translateY(14px);
+    }
+    [data-scroll-reveal].is-revealed {
+      opacity: 1;
+      transform: translateY(0) translateX(0) scale(1);
+    }
+
+    /* Staggered child reveals inside revealed sections */
+    [data-scroll-stagger] {
+      opacity: 0;
+      transform: translateY(20px) scale(0.985);
+      transition:
+        opacity 0.68s cubic-bezier(0.16, 1, 0.3, 1) var(--stagger-delay, 0ms),
+        transform 0.74s cubic-bezier(0.16, 1, 0.3, 1) var(--stagger-delay, 0ms),
+        background-color 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+      will-change: opacity, transform;
+    }
+    .is-revealed [data-scroll-stagger],
+    [data-scroll-stagger].is-revealed {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Draw section underline accents cleanly when scrolled into view */
+    section .hero-underline-anim {
+      animation: none;
+      transform: scaleX(0);
+      opacity: 0;
+      transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.25s, opacity 0.45s ease 0.25s;
+    }
+    section.is-revealed .hero-underline-anim,
+    .is-revealed .hero-underline-anim {
+      transform: scaleX(1);
+      opacity: 1;
+    }
 
     @keyframes gateModalPop {
       0% { opacity: 0; transform: translateY(16px) scale(0.97); }
@@ -675,15 +853,12 @@
       position: relative;
       width: 100%;
       height: 100%;
-      min-height: 455px;
       transform-style: preserve-3d;
       -webkit-transform-style: preserve-3d;
       transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: transform;
     }
     .focus-card-face {
-      position: absolute;
-      inset: 0;
       overflow: hidden;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
@@ -691,10 +866,19 @@
       -webkit-transform-style: flat;
     }
     .focus-card-front {
+      position: relative;
+      width: 100%;
+      height: 100%;
       transform: rotateY(0deg) translateZ(1px);
       z-index: 2;
+      background: linear-gradient(165deg, #FFFFFF 0%, #F1F6F3 100%);
+    }
+    html.dark .focus-card-front {
+      background: linear-gradient(165deg, #102E27 0%, #061310 100%);
     }
     .focus-card-back {
+      position: absolute;
+      inset: 0;
       transform: rotateY(180deg) translateZ(1px);
       z-index: 1;
     }
@@ -759,6 +943,15 @@
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
+      }
+      html.hero-intro-staged #homepage-nav .theme-nav-bar,
+      html.hero-intro-staged [data-hero-intro],
+      [data-scroll-reveal],
+      [data-scroll-stagger],
+      section .hero-underline-anim {
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
       }
       .animate-marquee {
         animation: none !important;
@@ -1090,15 +1283,15 @@
           
           <div class="w-full max-w-[380px] sm:max-w-[430px] lg:max-w-[460px] shrink-0 relative flex items-center justify-center overflow-visible">
             <div aria-hidden="true" class="absolute inset-0 pointer-events-none -z-0 overflow-visible flex items-center justify-center">
-              <div class="anim-blob-1 absolute -top-1 left-4 sm:left-6 w-48 h-48 sm:w-56 sm:h-56 rounded-[48%_52%_68%_32%/42%_58%_42%_58%] bg-[#1D3F37] opacity-95"></div>
-              <div class="anim-blob-2 absolute top-11 right-3 sm:right-5 w-44 h-52 sm:w-52 sm:h-60 rounded-[62%_38%_45%_55%/52%_45%_55%_48%] bg-[#10B981] opacity-90"></div>
-              <div class="anim-blob-3 absolute -top-3 right-12 sm:right-14 w-22 h-26 sm:w-26 sm:h-30 rounded-[40%_60%_70%_30%/50%_30%_70%_50%] bg-[#34D399] opacity-85"></div>
-              <div class="anim-blob-4 absolute bottom-8 left-4 sm:left-6 w-36 h-36 sm:w-40 sm:h-40 rounded-[55%_45%_35%_65%/60%_40%_60%_40%] bg-[#265C4F] opacity-90"></div>
+              <div data-hero-intro="blob-1" class="anim-blob-1 absolute -top-1 left-4 sm:left-6 w-48 h-48 sm:w-56 sm:h-56 rounded-[48%_52%_68%_32%/42%_58%_42%_58%] bg-[#1D3F37] opacity-95"></div>
+              <div data-hero-intro="blob-2" class="anim-blob-2 absolute top-11 right-3 sm:right-5 w-44 h-52 sm:w-52 sm:h-60 rounded-[62%_38%_45%_55%/52%_45%_55%_48%] bg-[#10B981] opacity-90"></div>
+              <div data-hero-intro="blob-3" class="anim-blob-3 absolute -top-3 right-12 sm:right-14 w-22 h-26 sm:w-26 sm:h-30 rounded-[40%_60%_70%_30%/50%_30%_70%_50%] bg-[#34D399] opacity-85"></div>
+              <div data-hero-intro="blob-4" class="anim-blob-4 absolute bottom-8 left-4 sm:left-6 w-36 h-36 sm:w-40 sm:h-40 rounded-[55%_45%_35%_65%/60%_40%_60%_40%] bg-[#265C4F] opacity-90"></div>
               <div class="absolute w-64 h-64 sm:w-72 sm:h-72 rounded-full bg-[#0C231D] opacity-40 blur-xl"></div>
             </div>
 
             <div class="relative z-10 w-full flex flex-col items-center overflow-visible">
-              <div class="w-64 h-64 sm:w-80 sm:h-80 rounded-full overflow-hidden border-4 border-mint-500/40 relative bg-[#0C231D] flex items-center justify-center group" style="box-shadow: var(--shadow-surface);">
+              <div data-hero-intro="avatar" class="w-64 h-64 sm:w-80 sm:h-80 rounded-full overflow-hidden border-4 border-mint-500/40 relative bg-[#0C231D] flex items-center justify-center group" style="box-shadow: var(--shadow-surface);">
                 <img 
                   id="hero-profile-avatar"
                   src="Gemini_Generated_Image_38hy3b38hy3b38hy.jpeg" 
@@ -1108,7 +1301,7 @@
                 />
               </div>
 
-              <div class="relative -mt-6 z-30 flex items-center gap-2 surface-card p-1.5 rounded-full border">
+              <div data-hero-intro="cta" class="relative -mt-6 z-30 flex items-center gap-2 surface-card p-1.5 rounded-full border">
                 <a href="#portfolio" class="btn-mint-pill px-5 py-2.5 rounded-full text-xs flex items-center gap-2">
                   <span>View Work</span>
                   <i class="fa-solid fa-arrow-down text-[10px]" aria-hidden="true"></i>
@@ -1118,21 +1311,21 @@
           </div>
 
           <div class="text-center lg:text-left flex-1 max-w-2xl">
-            <h1 class="text-3xl sm:text-5xl md:text-5xl lg:text-6xl font-extrabold text-semantic-primary tracking-tight leading-[1.18]">
+            <h1 data-hero-intro="title" class="text-3xl sm:text-5xl md:text-5xl lg:text-6xl font-extrabold text-semantic-primary tracking-tight leading-[1.18]">
               I'm <span class="relative inline-block text-semantic-accent">
                 David Lorimer
-                <span aria-hidden="true" class="hero-underline-anim absolute -bottom-1 sm:-bottom-2 left-0 w-full h-[4px] sm:h-[6px] bg-mint-500 rounded-full"></span>
+                <span aria-hidden="true" class="hero-underline-anim bg-semantic-accent absolute -bottom-1 sm:-bottom-2 left-0 w-full h-[4px] sm:h-[6px] rounded-full"></span>
               </span>,
-              <span class="block mt-[30px] text-lg sm:text-xl md:text-2xl lg:text-[26px] font-bold text-semantic-secondary leading-snug">Lead Product Designer &amp; Design Systems Leader</span>
+              <span data-hero-intro="subtitle" class="block mt-[30px] text-lg sm:text-xl md:text-2xl lg:text-[26px] font-bold text-semantic-secondary leading-snug">Lead Product Designer &amp; Design Systems Leader</span>
             </h1>
 
-            <p class="mt-4 sm:mt-5 text-sm sm:text-base text-semantic-secondary max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+            <p data-hero-intro="bio" class="mt-4 sm:mt-5 text-sm sm:text-base text-semantic-secondary max-w-2xl mx-auto lg:mx-0 leading-relaxed">
               Product design leader with <strong>8+ years</strong> turning complex, ambiguous challenges into intuitive, modular native and cross-platform experiences. I align multi-squad product visions, elevate interaction and motion craft, and scale accessible design systems from Figma into production.
             </p>
 
-            <div class="mt-5 flex flex-wrap items-center justify-center lg:justify-start gap-2 text-xs font-bold">
+            <div data-hero-intro="location" class="mt-5 flex flex-wrap items-center justify-center lg:justify-start gap-2 text-xs font-bold">
               <span class="semantic-badge px-3.5 py-1.5 rounded-full border flex items-center gap-1.5">
-                <span aria-hidden="true" class="w-2 h-2 rounded-full bg-mint-500 animate-pulse"></span>
+                <span aria-hidden="true" class="w-2 h-2 rounded-full bg-semantic-accent animate-pulse"></span>
                 Glasgow &amp; Edinburgh, UK · Remote UK
               </span>
             </div>
@@ -1143,24 +1336,18 @@
     </section>
 
     <!-- 2. MY SERVICES (6 SERVICES: 3x2 BALANCED GRID) -->
-    <section id="services" aria-labelledby="services-heading" class="max-w-6xl mx-auto px-4 sm:px-6 my-10 sm:my-14">
+    <section id="services" data-scroll-reveal aria-labelledby="services-heading" class="max-w-6xl mx-auto px-4 sm:px-6 my-10 sm:my-14">
       <div class="services-container-ref rounded-4xl sm:rounded-5xl p-7 sm:p-10 md:p-12 relative overflow-hidden border">
         
-        <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-12 relative z-10 gap-6">
-          <div>
-            <div class="semantic-badge inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider border mb-3">
-              <span aria-hidden="true" class="w-2 h-2 rounded-full bg-mint-500 animate-pulse"></span>
-              CORE CAPABILITIES
-            </div>
-            <h2 id="services-heading" class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-semantic-primary">
-              My <span class="relative inline-block text-semantic-accent">
-                Services
-                <span aria-hidden="true" class="hero-underline-anim absolute -bottom-1.5 left-0 w-full h-[4px] sm:h-[6px] bg-mint-500 rounded-full"></span>
-              </span>
-            </h2>
-          </div>
+        <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-12 relative z-10">
+          <h2 id="services-heading" class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-semantic-primary">
+            My <span class="relative inline-block text-semantic-accent">
+              Services
+              <span aria-hidden="true" class="hero-underline-anim bg-semantic-accent absolute -bottom-1.5 left-0 w-full h-[4px] sm:h-[6px] rounded-full"></span>
+            </span>
+          </h2>
 
-          <p class="text-xs sm:text-sm text-semantic-secondary max-w-sm sm:max-w-md leading-relaxed font-medium">
+          <p class="mt-4 text-xs sm:text-sm text-semantic-secondary leading-relaxed font-medium">
             End-to-end product leadership spanning native apps, multi-squad product vision, scalable design systems, and WCAG accessibility governance.
           </p>
         </div>
@@ -1168,7 +1355,7 @@
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 relative z-10">
           
           <!-- Service 01 -->
-          <div class="service-card-anim service-grid-card surface-inner rounded-3xl p-6 sm:p-7 relative flex flex-col justify-between min-h-[300px] overflow-hidden border">
+          <div data-scroll-stagger style="--stagger-delay: 60ms;" class="service-grid-card surface-inner rounded-3xl p-6 sm:p-7 relative flex flex-col justify-between min-h-[300px] overflow-hidden border">
             <div aria-hidden="true" class="absolute inset-0 pointer-events-none select-none flex items-center justify-end opacity-10 translate-x-4">
               <svg class="w-56 h-56 text-emerald-600 dark:text-mint-400 stroke-current" viewBox="0 0 200 200" fill="none" stroke-width="1.2">
                 <circle cx="100" cy="100" r="70" stroke-dasharray="3 3"/>
@@ -1191,13 +1378,13 @@
               </p>
             </div>
             <div class="relative z-10 pt-4 mt-2 border-t border-emerald-950/10 dark:border-emerald-500/15 flex items-center gap-2 text-[11px] font-mono font-bold text-semantic-accent">
-              <span aria-hidden="true" class="w-1.5 h-1.5 rounded-full bg-mint-500"></span>
+              <span aria-hidden="true" class="w-1.5 h-1.5 rounded-full bg-semantic-accent"></span>
               Research &amp; Discovery
             </div>
           </div>
 
           <!-- Service 02 -->
-          <div class="service-card-anim service-grid-card surface-inner rounded-3xl p-6 sm:p-7 relative flex flex-col justify-between min-h-[300px] overflow-hidden border">
+          <div data-scroll-stagger style="--stagger-delay: 140ms;" class="service-grid-card surface-inner rounded-3xl p-6 sm:p-7 relative flex flex-col justify-between min-h-[300px] overflow-hidden border">
             <div aria-hidden="true" class="absolute inset-0 pointer-events-none select-none flex items-center justify-end opacity-10 translate-x-4">
               <svg class="w-56 h-56 text-emerald-600 dark:text-mint-400 stroke-current" viewBox="0 0 200 200" fill="none" stroke-width="1.2">
                 <rect x="35" y="40" width="130" height="120" rx="6" stroke-dasharray="3 3"/>
@@ -1218,13 +1405,13 @@
               </p>
             </div>
             <div class="relative z-10 pt-4 mt-2 border-t border-emerald-950/10 dark:border-emerald-500/15 flex items-center gap-2 text-[11px] font-mono font-bold text-semantic-accent">
-              <span aria-hidden="true" class="w-1.5 h-1.5 rounded-full bg-mint-500"></span>
+              <span aria-hidden="true" class="w-1.5 h-1.5 rounded-full bg-semantic-accent"></span>
               Vision, Strategy &amp; Alignment
             </div>
           </div>
 
           <!-- Service 03 -->
-          <div class="service-card-anim service-grid-card surface-inner rounded-3xl p-6 sm:p-7 relative flex flex-col justify-between min-h-[300px] overflow-hidden border">
+          <div data-scroll-stagger style="--stagger-delay: 220ms;" class="service-grid-card surface-inner rounded-3xl p-6 sm:p-7 relative flex flex-col justify-between min-h-[300px] overflow-hidden border">
             <div aria-hidden="true" class="absolute inset-0 pointer-events-none select-none flex items-center justify-end opacity-10 translate-x-4">
               <svg class="w-56 h-56 text-emerald-600 dark:text-mint-400 stroke-current" viewBox="0 0 200 200" fill="none" stroke-width="1.2">
                 <rect x="30" y="35" width="140" height="130" rx="8"/>
@@ -1247,13 +1434,13 @@
               </p>
             </div>
             <div class="relative z-10 pt-4 mt-2 border-t border-emerald-950/10 dark:border-emerald-500/15 flex items-center gap-2 text-[11px] font-mono font-bold text-semantic-accent">
-              <span aria-hidden="true" class="w-1.5 h-1.5 rounded-full bg-mint-500"></span>
+              <span aria-hidden="true" class="w-1.5 h-1.5 rounded-full bg-semantic-accent"></span>
               Native Apps, Motion &amp; Craft
             </div>
           </div>
 
           <!-- Service 04 -->
-          <div class="service-card-anim service-grid-card surface-inner rounded-3xl p-6 sm:p-7 relative flex flex-col justify-between min-h-[300px] overflow-hidden border">
+          <div data-scroll-stagger style="--stagger-delay: 300ms;" class="service-grid-card surface-inner rounded-3xl p-6 sm:p-7 relative flex flex-col justify-between min-h-[300px] overflow-hidden border">
             <div aria-hidden="true" class="absolute inset-0 pointer-events-none select-none flex items-center justify-end opacity-10 translate-x-4">
               <svg class="w-56 h-56 text-emerald-600 dark:text-mint-400 stroke-current" viewBox="0 0 200 200" fill="none" stroke-width="1.2">
                 <rect x="40" y="40" width="45" height="45" rx="5"/>
@@ -1275,13 +1462,13 @@
               </p>
             </div>
             <div class="relative z-10 pt-4 mt-2 border-t border-emerald-950/10 dark:border-emerald-500/15 flex items-center gap-2 text-[11px] font-mono font-bold text-semantic-accent">
-              <span aria-hidden="true" class="w-1.5 h-1.5 rounded-full bg-mint-500"></span>
+              <span aria-hidden="true" class="w-1.5 h-1.5 rounded-full bg-semantic-accent"></span>
               Design Systems &amp; Tooling
             </div>
           </div>
 
           <!-- Service 05 -->
-          <div class="service-card-anim service-grid-card surface-inner rounded-3xl p-6 sm:p-7 relative flex flex-col justify-between min-h-[300px] overflow-hidden border">
+          <div data-scroll-stagger style="--stagger-delay: 380ms;" class="service-grid-card surface-inner rounded-3xl p-6 sm:p-7 relative flex flex-col justify-between min-h-[300px] overflow-hidden border">
             <div aria-hidden="true" class="absolute inset-0 pointer-events-none select-none flex items-center justify-end opacity-10 translate-x-4">
               <svg class="w-56 h-56 text-emerald-600 dark:text-mint-400 stroke-current" viewBox="0 0 200 200" fill="none" stroke-width="1.2">
                 <path d="M40 60 L80 30 L120 60 L80 90 Z" fill="rgba(16, 185, 129, 0.08)"/>
@@ -1302,13 +1489,13 @@
               </p>
             </div>
             <div class="relative z-10 pt-4 mt-2 border-t border-emerald-950/10 dark:border-emerald-500/15 flex items-center gap-2 text-[11px] font-mono font-bold text-semantic-accent">
-              <span aria-hidden="true" class="w-1.5 h-1.5 rounded-full bg-mint-500"></span>
+              <span aria-hidden="true" class="w-1.5 h-1.5 rounded-full bg-semantic-accent"></span>
               AI Workflows &amp; Design-to-Code
             </div>
           </div>
 
           <!-- Service 06 -->
-          <div class="service-card-anim service-grid-card surface-inner rounded-3xl p-6 sm:p-7 relative flex flex-col justify-between min-h-[300px] overflow-hidden border">
+          <div data-scroll-stagger style="--stagger-delay: 460ms;" class="service-grid-card surface-inner rounded-3xl p-6 sm:p-7 relative flex flex-col justify-between min-h-[300px] overflow-hidden border">
             <div aria-hidden="true" class="absolute inset-0 pointer-events-none select-none flex items-center justify-end opacity-10 translate-x-4">
               <svg class="w-56 h-56 text-emerald-600 dark:text-mint-400 stroke-current" viewBox="0 0 200 200" fill="none" stroke-width="1.2">
                 <path d="M100 25 L145 45 C 145 95, 120 125, 100 140 C 80 125, 55 95, 55 45 Z" fill="rgba(16, 185, 129, 0.05)" stroke-width="1.4"/>
@@ -1329,7 +1516,7 @@
               </p>
             </div>
             <div class="relative z-10 pt-4 mt-2 border-t border-emerald-950/10 dark:border-emerald-500/15 flex items-center gap-2 text-[11px] font-mono font-bold text-semantic-accent">
-              <span aria-hidden="true" class="w-1.5 h-1.5 rounded-full bg-mint-500"></span>
+              <span aria-hidden="true" class="w-1.5 h-1.5 rounded-full bg-semantic-accent"></span>
               WCAG 2.2 AAA &amp; Team Growth
             </div>
           </div>
@@ -1339,25 +1526,21 @@
     </section>
 
     <!-- 3. WORK EXPERIENCE -->
-    <section id="experience" aria-labelledby="experience-heading" class="py-14 sm:py-20 max-w-4xl mx-auto px-4 sm:px-6">
-      <div class="text-left mb-10 sm:mb-14">
-        <div class="semantic-badge inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-2 border">
-          <span aria-hidden="true" class="w-2 h-2 rounded-full bg-mint-500"></span>
-          Career Trajectory
-        </div>
-        <h2 id="experience-heading" class="text-2xl sm:text-4xl font-extrabold text-semantic-primary tracking-tight">
-          Work <span class="text-semantic-accent underline decoration-mint-500 decoration-4 underline-offset-4">Experience</span>
+    <section id="experience" data-scroll-reveal aria-labelledby="experience-heading" class="py-14 sm:py-20 max-w-4xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
+        <h2 id="experience-heading" class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-semantic-primary tracking-tight">
+          Work <span class="text-semantic-accent underline decoration-semantic-accent decoration-4 underline-offset-4">Experience</span>
         </h2>
-        <p class="text-xs sm:text-sm text-semantic-secondary mt-2 max-w-2xl leading-relaxed">
+        <p class="text-xs sm:text-sm text-semantic-secondary mt-3 leading-relaxed">
           8+ years leading end-to-end native and web product design, scaling multi-squad design systems, and mentoring cross-functional teams across regulated industries.
         </p>
       </div>
 
       <div class="relative pl-6 sm:pl-10">
-        <div aria-hidden="true" class="absolute left-2.5 sm:left-4 top-3 bottom-8 w-0.5 bg-gradient-to-b from-mint-500 via-emerald-400 to-emerald-200 dark:to-spruce-800 rounded-full"></div>
+        <div aria-hidden="true" class="absolute left-2.5 sm:left-4 top-3 bottom-8 w-0.5 bg-gradient-to-b from-[#044E39] via-[#044E39]/50 to-[#044E39]/15 dark:from-mint-400 dark:via-emerald-400 dark:to-spruce-800 rounded-full"></div>
 
         <!-- Weir Group -->
-        <div class="relative mb-10 group">
+        <div data-scroll-reveal="timeline-item" class="relative mb-10 group">
           <div aria-hidden="true" class="absolute -left-6 sm:-left-10 top-1.5 flex items-center justify-center">
             <div class="w-6 sm:w-8 h-6 sm:h-8 rounded-full bg-spruce-900 text-mint-300 border-2 sm:border-3 border-mint-400 flex items-center justify-center text-[10px] sm:text-xs z-10 transition-transform group-hover:scale-110">
               <i class="fa-solid fa-briefcase"></i>
@@ -1393,7 +1576,7 @@
         </div>
 
         <!-- AND Digital -->
-        <div class="relative mb-10 group">
+        <div data-scroll-reveal="timeline-item" class="relative mb-10 group">
           <div aria-hidden="true" class="absolute -left-6 sm:-left-10 top-1.5 flex items-center justify-center">
             <div class="w-6 sm:w-8 h-6 sm:h-8 rounded-full bg-spruce-900 text-mint-300 border-2 sm:border-3 border-emerald-400 flex items-center justify-center text-[10px] sm:text-xs z-10 transition-transform group-hover:scale-110">
               <i class="fa-solid fa-network-wired"></i>
@@ -1427,7 +1610,7 @@
         </div>
 
         <!-- Beeks Financial Cloud -->
-        <div class="relative mb-10 group">
+        <div data-scroll-reveal="timeline-item" class="relative mb-10 group">
           <div aria-hidden="true" class="absolute -left-6 sm:-left-10 top-1.5 flex items-center justify-center">
             <div class="w-6 sm:w-8 h-6 sm:h-8 rounded-full bg-spruce-900 text-mint-300 border-2 sm:border-3 border-emerald-400 flex items-center justify-center text-[10px] sm:text-xs z-10 transition-transform group-hover:scale-110">
               <i class="fa-solid fa-cloud"></i>
@@ -1460,7 +1643,7 @@
         </div>
 
         <!-- Standard Life Aberdeen -->
-        <div class="relative mb-10 group">
+        <div data-scroll-reveal="timeline-item" class="relative mb-10 group">
           <div aria-hidden="true" class="absolute -left-6 sm:-left-10 top-1.5 flex items-center justify-center">
             <div class="w-6 sm:w-8 h-6 sm:h-8 rounded-full bg-spruce-900 text-mint-300 border-2 sm:border-3 border-emerald-400 flex items-center justify-center text-[10px] sm:text-xs z-10 transition-transform group-hover:scale-110">
               <i class="fa-solid fa-chart-line"></i>
@@ -1497,25 +1680,18 @@
     </section>
 
     <!-- 4. PORTFOLIO CASE STUDIES / PROJECT SUMMARIES -->
-    <section id="portfolio" aria-labelledby="portfolio-heading" class="py-14 sm:py-20 max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-8 sm:mb-12 gap-4">
-        <div>
-          <div class="flex items-center gap-2">
-            <span id="portfolio-eyebrow" class="text-xs font-extrabold uppercase tracking-wider text-semantic-accent">General Project Summaries</span>
-            <span id="portfolio-lock-badge" class="semantic-badge px-2.5 py-0.5 rounded-full border text-[10px] font-mono font-bold flex items-center gap-1">
-              <i class="fa-solid fa-lock text-[9px]" aria-hidden="true"></i>
-              <span>Basic Overview</span>
-            </span>
-          </div>
-          <h2 id="portfolio-heading" class="text-2xl sm:text-4xl font-extrabold text-semantic-primary mt-1">
-            Project <span class="text-semantic-accent underline decoration-mint-500 decoration-4 underline-offset-4">Summaries</span>
+    <section id="portfolio" data-scroll-reveal aria-labelledby="portfolio-heading" class="py-14 sm:py-20 max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col items-center text-center mb-8 sm:mb-12 gap-5">
+        <div class="max-w-2xl mx-auto">
+          <h2 id="portfolio-heading" class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-semantic-primary">
+            Project <span class="text-semantic-accent underline decoration-semantic-accent decoration-4 underline-offset-4">Summaries</span>
           </h2>
-          <p id="portfolio-subtitle" class="text-xs sm:text-sm text-semantic-secondary mt-2">
+          <p id="portfolio-subtitle" class="text-xs sm:text-sm text-semantic-secondary mt-3 leading-relaxed">
             You are viewing general project summaries. Select any card to flip for a high-level summary, or sign in with your passcode to unlock full case studies.
           </p>
         </div>
         
-        <div role="group" aria-label="Filter projects by discipline" class="flex flex-wrap sm:flex-nowrap items-center gap-1.5 sm:gap-2 shrink-0" id="filter-container">
+        <div role="group" aria-label="Filter projects by discipline" class="flex flex-wrap justify-center items-center gap-1.5 sm:gap-2" id="filter-container">
           <button type="button" onclick="filterProjects('all')" aria-pressed="true" class="filter-btn active px-3.5 py-2 rounded-full text-xs font-bold bg-spruce-900 text-white dark:bg-mint-400 dark:text-spruce-950 transition-all cursor-pointer whitespace-nowrap" data-filter="all">All (4)</button>
           <button type="button" onclick="filterProjects('systems')" aria-pressed="false" class="filter-btn surface-card px-3.5 py-2 rounded-full text-xs font-bold text-semantic-secondary border transition-all cursor-pointer whitespace-nowrap" data-filter="systems">Design Systems</button>
           <button type="button" onclick="filterProjects('apps')" aria-pressed="false" class="filter-btn surface-card px-3.5 py-2 rounded-full text-xs font-bold text-semantic-secondary border transition-all cursor-pointer whitespace-nowrap" data-filter="apps">Apps &amp; Platforms</button>
@@ -1531,6 +1707,8 @@
           tabindex="0"
           role="button"
           data-study-key="weir"
+          data-scroll-stagger
+          style="--stagger-delay: 80ms;"
           aria-label="The Weir Group — Industrial Apps, Field Tools & Design Systems"
           onclick="handleProjectCardClick('weir', this)" 
           onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();handleProjectCardClick('weir', this);}"
@@ -1582,6 +1760,8 @@
           tabindex="0"
           role="button"
           data-study-key="totalenergies"
+          data-scroll-stagger
+          style="--stagger-delay: 180ms;"
           aria-label="TotalEnergies — MUI Design System & Field Reporting UX"
           onclick="handleProjectCardClick('totalenergies', this)" 
           onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();handleProjectCardClick('totalenergies', this);}"
@@ -1590,7 +1770,7 @@
         >
           <div class="relative h-60 sm:h-64 overflow-hidden bg-spruce-950">
             <img 
-              src="Total energies.png" 
+              src="Resultats_troisieme_trimestre_2023_TotalEnergies_1305x713px.png" 
               alt="TotalEnergies Atomic MUI Design System and Smart Room UX" 
               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
               onerror="this.onerror=null; this.src=createFallbackSvgDataUri('TE', 'TOTALENERGIES · ATOMIC MUI SYSTEM');"
@@ -1634,6 +1814,8 @@
           tabindex="0"
           role="button"
           data-study-key="diageo"
+          data-scroll-stagger
+          style="--stagger-delay: 280ms;"
           aria-label="Diageo — Motion Craft, Brand Systems & Learning Paths"
           onclick="handleProjectCardClick('diageo', this)" 
           onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();handleProjectCardClick('diageo', this);}"
@@ -1642,7 +1824,7 @@
         >
           <div class="relative h-60 sm:h-64 overflow-hidden bg-spruce-950">
             <img 
-              src="Diageo.png" 
+              src="Category_Spirits_Header-Bottles_TWS.jpg" 
               alt="Diageo Global Brand Asset Platform" 
               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
               onerror="this.onerror=null; this.src=createFallbackSvgDataUri('DG', 'DIAGEO · MOTION CRAFT & SYSTEMS');"
@@ -1684,6 +1866,8 @@
           tabindex="0"
           role="button"
           data-study-key="royallondon"
+          data-scroll-stagger
+          style="--stagger-delay: 380ms;"
           aria-label="Royal London — Customer Journey Architecture & Opportunity Scoring"
           onclick="handleProjectCardClick('royallondon', this)" 
           onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();handleProjectCardClick('royallondon', this);}"
@@ -1692,7 +1876,7 @@
         >
           <div class="relative h-60 sm:h-64 overflow-hidden bg-spruce-950">
             <img 
-              src="coin.png" 
+              src="desktop-1400x700-ladies-eating-ice-cream.webp" 
               alt="Royal London Enterprise Customer Journey Mapping in TheyDo" 
               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
               onerror="this.onerror=null; this.src=createFallbackSvgDataUri('RL', 'ROYAL LONDON · THEYDO CX');"
@@ -1733,45 +1917,45 @@
     </section>
 
     <!-- MARQUEE RIBBON (Decorative Ticker) -->
-    <div aria-hidden="true" class="py-4 bg-spruce-900 text-white overflow-hidden border-y border-emerald-400/20 shadow-inner">
+    <div data-scroll-reveal="fade-scale" aria-hidden="true" class="py-4 bg-spruce-900 text-white overflow-hidden border-y border-emerald-400/20 shadow-inner">
       <div class="animate-marquee whitespace-nowrap flex items-center gap-8 font-extrabold text-xs sm:text-sm tracking-wider uppercase">
-        <span>Native Mobile &amp; Field UX</span>
+        <span>85+ Component Design Systems</span>
         <span class="text-mint-300">✦</span>
-        <span>Multi-Brand Design Systems</span>
+        <span>MCP &amp; AI-Ready Workflows</span>
         <span class="text-mint-300">✦</span>
-        <span>MCP &amp; Design-to-Code</span>
-        <span class="text-mint-300">✦</span>
-        <span>WCAG 2.2 &amp; EAA Accessibility</span>
-        <span class="text-mint-300">✦</span>
-        <span>CX Architecture &amp; Journey Mapping</span>
-        <span class="text-mint-300">✦</span>
-        <span>Microsoft Power Apps &amp; Lean Ops</span>
-        <span class="text-mint-300">✦</span>
-        <span>Motion &amp; Interaction Craft</span>
+        <span>Offline-First Field UX</span>
         <span class="text-mint-300">✦</span>
         <span>Product Vision &amp; Discovery</span>
         <span class="text-mint-300">✦</span>
-        <span>3D Scanning &amp; AI Workflows</span>
+        <span>WCAG 2.2 &amp; EAA Accessibility</span>
+        <span class="text-mint-300">✦</span>
+        <span>Atomic MUI &amp; React Systems</span>
+        <span class="text-mint-300">✦</span>
+        <span>TheyDo Journey Architecture</span>
+        <span class="text-mint-300">✦</span>
+        <span>Motion &amp; Brand Craft</span>
+        <span class="text-mint-300">✦</span>
+        <span>Design-to-Code Pipelines</span>
         <span class="text-mint-300">✦</span>
         <span>Multi-Squad Design Leadership</span>
         <span class="text-mint-300">✦</span>
-        <span>Native Mobile &amp; Field UX</span>
+        <span>85+ Component Design Systems</span>
         <span class="text-mint-300">✦</span>
-        <span>Multi-Brand Design Systems</span>
+        <span>MCP &amp; AI-Ready Workflows</span>
         <span class="text-mint-300">✦</span>
-        <span>MCP &amp; Design-to-Code</span>
-        <span class="text-mint-300">✦</span>
-        <span>WCAG 2.2 &amp; EAA Accessibility</span>
-        <span class="text-mint-300">✦</span>
-        <span>CX Architecture &amp; Journey Mapping</span>
-        <span class="text-mint-300">✦</span>
-        <span>Microsoft Power Apps &amp; Lean Ops</span>
-        <span class="text-mint-300">✦</span>
-        <span>Motion &amp; Interaction Craft</span>
+        <span>Offline-First Field UX</span>
         <span class="text-mint-300">✦</span>
         <span>Product Vision &amp; Discovery</span>
         <span class="text-mint-300">✦</span>
-        <span>3D Scanning &amp; AI Workflows</span>
+        <span>WCAG 2.2 &amp; EAA Accessibility</span>
+        <span class="text-mint-300">✦</span>
+        <span>Atomic MUI &amp; React Systems</span>
+        <span class="text-mint-300">✦</span>
+        <span>TheyDo Journey Architecture</span>
+        <span class="text-mint-300">✦</span>
+        <span>Motion &amp; Brand Craft</span>
+        <span class="text-mint-300">✦</span>
+        <span>Design-to-Code Pipelines</span>
         <span class="text-mint-300">✦</span>
         <span>Multi-Squad Design Leadership</span>
         <span class="text-mint-300">✦</span>
@@ -1779,30 +1963,24 @@
     </div>
 
     <!-- 5. MY TALKS & LECTURES -->
-    <section id="talks" aria-labelledby="talks-heading" class="max-w-6xl mx-auto px-4 sm:px-6 my-14 sm:my-20">
+    <section id="talks" data-scroll-reveal aria-labelledby="talks-heading" class="max-w-6xl mx-auto px-4 sm:px-6 my-14 sm:my-20">
       <div class="surface-card rounded-4xl sm:rounded-5xl p-6 sm:p-10 md:p-12 border relative overflow-hidden">
         
-        <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-10 gap-6">
-          <div>
-            <div class="semantic-badge inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider border mb-3">
-              <span aria-hidden="true" class="w-2 h-2 rounded-full bg-mint-500 animate-pulse"></span>
-              <span>Mentorship &amp; Speaking</span>
-            </div>
-            <h2 id="talks-heading" class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-semantic-primary">
-              My <span class="relative inline-block text-semantic-accent">
-                talks
-                <span aria-hidden="true" class="hero-underline-anim absolute -bottom-1.5 left-0 w-full h-[4px] sm:h-[6px] bg-mint-500 rounded-full"></span>
-              </span>
-            </h2>
-          </div>
+        <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
+          <h2 id="talks-heading" class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-semantic-primary">
+            My <span class="relative inline-block text-semantic-accent">
+              talks
+              <span aria-hidden="true" class="hero-underline-anim bg-semantic-accent absolute -bottom-1.5 left-0 w-full h-[4px] sm:h-[6px] rounded-full"></span>
+            </span>
+          </h2>
 
-          <p class="text-xs sm:text-sm text-semantic-secondary max-w-md leading-relaxed">
+          <p class="mt-4 text-xs sm:text-sm text-semantic-secondary leading-relaxed">
             Mentoring emerging designers and sharing practical frameworks on product architecture, scalable design systems, and WCAG accessibility compliance.
           </p>
         </div>
 
         <!-- Featured Lecture Video Card -->
-        <div class="surface-inner rounded-3xl p-4 sm:p-6 border">
+        <div data-scroll-stagger style="--stagger-delay: 140ms;" class="surface-inner rounded-3xl p-4 sm:p-6 border">
           <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-spruce-950 border border-emerald-500/20">
             <iframe
               class="absolute inset-0 w-full h-full"
@@ -1841,20 +2019,19 @@
     </section>
 
     <!-- 6. TESTIMONIALS -->
-    <section id="testimonials" aria-labelledby="testimonials-heading" class="max-w-6xl mx-auto px-4 sm:px-6 my-14 sm:my-20">
+    <section id="testimonials" data-scroll-reveal aria-labelledby="testimonials-heading" class="max-w-6xl mx-auto px-4 sm:px-6 my-14 sm:my-20">
       <div class="surface-card rounded-4xl p-6 sm:p-10 md:p-12 border relative overflow-hidden">
         <div class="text-center max-w-2xl mx-auto mb-10">
-          <span class="semantic-badge inline-block px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider border mb-2">Stakeholder Feedback</span>
-          <h2 id="testimonials-heading" class="text-2xl sm:text-4xl font-extrabold tracking-tight mt-1 text-semantic-primary">
+          <h2 id="testimonials-heading" class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-semantic-primary">
             Results &amp; <span class="text-semantic-accent">Testimonials</span>
           </h2>
-          <p class="text-xs sm:text-sm text-semantic-secondary mt-2">
+          <p class="text-xs sm:text-sm text-semantic-secondary mt-3 leading-relaxed">
             What engineering leaders, product principals, and design executives say about working alongside David Lorimer.
           </p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 relative z-10">
-          <div class="surface-inner p-6 rounded-3xl border flex flex-col justify-between">
+          <div data-scroll-stagger style="--stagger-delay: 80ms;" class="surface-inner p-6 rounded-3xl border flex flex-col justify-between">
             <div>
               <div role="img" aria-label="5 out of 5 stars" class="flex items-center gap-1.5 text-semantic-accent text-xs mb-3">
                 <i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i>
@@ -1872,7 +2049,7 @@
             </div>
           </div>
 
-          <div class="surface-inner p-6 rounded-3xl border flex flex-col justify-between">
+          <div data-scroll-stagger style="--stagger-delay: 160ms;" class="surface-inner p-6 rounded-3xl border flex flex-col justify-between">
             <div>
               <div role="img" aria-label="5 out of 5 stars" class="flex items-center gap-1.5 text-semantic-accent text-xs mb-3">
                 <i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i>
@@ -1890,7 +2067,7 @@
             </div>
           </div>
 
-          <div class="surface-inner p-6 rounded-3xl border flex flex-col justify-between">
+          <div data-scroll-stagger style="--stagger-delay: 240ms;" class="surface-inner p-6 rounded-3xl border flex flex-col justify-between">
             <div>
               <div role="img" aria-label="5 out of 5 stars" class="flex items-center gap-1.5 text-semantic-accent text-xs mb-3">
                 <i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i>
@@ -1908,7 +2085,7 @@
             </div>
           </div>
 
-          <div class="surface-inner p-6 rounded-3xl border flex flex-col justify-between">
+          <div data-scroll-stagger style="--stagger-delay: 320ms;" class="surface-inner p-6 rounded-3xl border flex flex-col justify-between">
             <div>
               <div role="img" aria-label="5 out of 5 stars" class="flex items-center gap-1.5 text-semantic-accent text-xs mb-3">
                 <i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i>
@@ -1930,20 +2107,21 @@
     </section>
 
     <!-- 7. CONTACT SECTION -->
-    <section id="contact" aria-labelledby="contact-heading" class="py-14 sm:py-20 max-w-4xl mx-auto px-4 sm:px-6">
+    <section id="contact" data-scroll-reveal aria-labelledby="contact-heading" class="py-14 sm:py-20 max-w-4xl mx-auto px-4 sm:px-6">
       <div class="surface-card rounded-4xl p-6 sm:p-10 md:p-12 text-center border">
-        <span class="semantic-badge inline-block px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider mb-2 border">
-          Start The Conversation
-        </span>
-        <h2 id="contact-heading" class="text-2xl sm:text-4xl font-extrabold text-semantic-primary mt-1">
-          <span class="relative inline-block text-semantic-accent">
-            Contact me
-            <span aria-hidden="true" class="hero-underline-anim absolute -bottom-1 sm:-bottom-2 left-0 w-full h-[4px] sm:h-[6px] bg-mint-500 rounded-full"></span>
-          </span>
-        </h2>
+        <div class="max-w-2xl mx-auto">
+          <h2 id="contact-heading" class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-semantic-primary">
+            Contact <span class="relative inline-block text-semantic-accent">
+              me
+              <span aria-hidden="true" class="hero-underline-anim bg-semantic-accent absolute -bottom-1 sm:-bottom-2 left-0 w-full h-[4px] sm:h-[6px] rounded-full"></span>
+            </span>
+          </h2>
+        </div>
 
         <form 
           id="direct-contact-form"
+          data-scroll-stagger
+          style="--stagger-delay: 140ms;"
           action="https://formsubmit.co/davidlorimermedia@gmail.com" 
           method="POST" 
           onsubmit="handleContactSubmit(event)" 
@@ -2195,7 +2373,7 @@
 
     <!-- CONTAINER A: WHAT I DO & SYSTEMS THINKING -->
     <div id="cs-layout-weir">
-      <section id="cs-what-i-do-section" aria-labelledby="cs-what-heading" class="py-5 sm:py-6 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+      <section id="cs-what-i-do-section" data-scroll-reveal aria-labelledby="cs-what-heading" class="py-5 sm:py-6 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
         <div class="surface-card rounded-3xl sm:rounded-4xl p-5 sm:p-8 md:p-10 border">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
             
@@ -2211,9 +2389,6 @@
 
             <div class="lg:col-span-7 flex flex-col justify-between">
               <div class="mb-6">
-                <div class="semantic-badge inline-flex items-center gap-2 px-3 py-0.5 rounded-full text-[10px] font-mono font-bold tracking-wider uppercase mb-2 border">
-                  <span id="cs-what-eyebrow">01 · WHAT I DO</span>
-                </div>
                 <h2 id="cs-what-heading" class="text-xl sm:text-2xl md:text-3xl font-extrabold text-semantic-primary tracking-tight">
                   From complex problems to product direction.
                 </h2>
@@ -2229,30 +2404,48 @@
         </div>
       </section>
 
-      <section id="cs-systems-thinking-section" aria-label="Systems Thinking Philosophy" class="py-6 sm:py-8 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-        <div class="surface-card rounded-4xl sm:rounded-5xl p-7 sm:p-12 md:p-16 border relative overflow-hidden">
-          <div aria-hidden="true" class="absolute -top-10 -right-10 w-72 h-72 bg-mint-400/10 rounded-full blur-3xl pointer-events-none"></div>
-          <div class="max-w-4xl relative z-10">
-            <div class="semantic-badge inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[11px] font-mono font-bold tracking-widest uppercase mb-5">
-              <span aria-hidden="true" class="w-2 h-2 rounded-full bg-mint-500"></span>
-              03 · SYSTEMS THINKING
-            </div>
-            <blockquote class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight leading-snug mb-5 text-semantic-primary">
-              “What capability could we create once and reuse across Weir?”
-            </blockquote>
-            <p class="text-sm sm:text-base md:text-lg font-normal text-semantic-secondary max-w-3xl leading-relaxed">
-              Working across multiple programmes lets me spot connections between teams and products. Instead of repeatedly solving the same interface problem, I look for shared patterns, components and capabilities that can become part of the wider digital ecosystem.
+      <!-- MY APPROACH: CONSIDERATIONS & PATH THROUGH THE PROJECT -->
+      <section id="cs-my-approach-section" data-scroll-reveal aria-labelledby="cs-approach-heading" class="py-5 sm:py-6 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+        <div class="surface-card rounded-3xl sm:rounded-4xl p-6 sm:p-8 md:p-10 border">
+          <div class="text-center max-w-2xl mx-auto mb-8">
+            <h2 id="cs-approach-heading" class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-semantic-primary tracking-tight">
+              My <span class="text-semantic-accent">approach</span>
+            </h2>
+            <p id="cs-approach-intro" class="mt-3 text-xs sm:text-sm text-semantic-secondary leading-relaxed">
+              Balancing user needs, constraints, and scale from discovery to launch.
             </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 pt-6 border-t border-emerald-950/10 dark:border-mint-400/15">
+            <!-- Left Column (5 cols): Key Considerations -->
+            <div class="lg:col-span-5">
+              <h3 class="text-xs font-mono font-extrabold uppercase tracking-wider text-semantic-accent mb-4">
+                Key Considerations
+              </h3>
+              <ul id="cs-approach-considerations" class="divide-y divide-emerald-950/10 dark:divide-mint-400/15">
+                <!-- Populated dynamically per case study -->
+              </ul>
+            </div>
+
+            <!-- Right Column (7 cols): Path Through the Project -->
+            <div class="lg:col-span-7 lg:pl-8 lg:border-l lg:border-emerald-950/10 dark:lg:border-mint-400/15">
+              <h3 class="text-xs font-mono font-extrabold uppercase tracking-wider text-semantic-accent mb-4">
+                Path Through the Project
+              </h3>
+              <ol id="cs-approach-path" class="space-y-4">
+                <!-- Populated dynamically per case study -->
+              </ol>
+            </div>
           </div>
         </div>
       </section>
     </div>
 
-    <!-- DELIVERABLES (SCREENSHOT-MATCHED CENTERED CAROUSEL WITH FLANKING ARROWS & 5-ROW ACCORDION) -->
-    <section id="cs-deliverables-section" aria-labelledby="cs-deliverables-heading" class="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+    <!-- DELIVERABLES (CENTERED HEADER WITH FLANKING ARROWS & 5-ROW ACCORDION) -->
+    <section id="cs-deliverables-section" data-scroll-reveal aria-labelledby="cs-deliverables-heading" class="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
       <div id="showcase-card-frame" class="surface-card rounded-4xl sm:rounded-5xl px-5 py-8 sm:px-10 sm:py-12 md:px-12 md:py-14 border relative overflow-hidden">
         
-        <!-- Centered Section Header, Confidentiality Disclaimer & Active Deliverable Title -->
+        <!-- Center-Aligned Section Header, Confidentiality Disclaimer & Active Deliverable Title -->
         <div class="relative z-20 text-center max-w-3xl mx-auto mb-8 sm:mb-10">
           <h2 id="cs-deliverables-heading" class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-semantic-primary">
             Examples of <span class="text-semantic-accent">My Deliverables</span>
@@ -2365,13 +2558,10 @@
 
     <!-- CONTAINER B: STANDARD RETROSPECTIVE OUTCOMES & QUOTE -->
     <div id="cs-layout-standard" class="hidden">
-      <section id="cs-value-section" aria-labelledby="cs-outcomes-heading" class="py-10 sm:py-14 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+      <section id="cs-value-section" data-scroll-reveal aria-labelledby="cs-outcomes-heading" class="py-10 sm:py-14 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
         <div class="surface-card rounded-4xl sm:rounded-5xl p-6 sm:p-10 md:p-14 border relative overflow-hidden">
           <div class="text-center max-w-3xl mx-auto mb-12 sm:mb-14">
-            <div class="semantic-badge inline-block px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-widest mb-1 border">
-              Realized Outcomes
-            </div>
-            <h2 id="cs-outcomes-heading" class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-semantic-primary mt-1">
+            <h2 id="cs-outcomes-heading" class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-semantic-primary">
               Measurable <span class="text-semantic-accent">Value Delivered</span>
             </h2>
             <p id="cs-outcomes-subtitle" class="mt-3 text-sm sm:text-base text-semantic-secondary leading-relaxed">
@@ -2381,7 +2571,7 @@
 
           <div id="cs-value-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
 
-          <div class="mt-10 sm:mt-12 surface-inner rounded-3xl p-6 sm:p-8 border flex flex-col md:flex-row items-center gap-6 max-w-4xl mx-auto">
+          <div data-scroll-stagger style="--stagger-delay: 280ms;" class="mt-10 sm:mt-12 surface-inner rounded-3xl p-6 sm:p-8 border flex flex-col md:flex-row items-center gap-6 max-w-4xl mx-auto">
             <div id="cs-quote-initials" aria-hidden="true" class="w-14 h-14 rounded-full bg-spruce-900 text-white dark:bg-mint-400 dark:text-[#061310] font-black text-lg flex items-center justify-center shrink-0">
               VP
             </div>
@@ -2395,19 +2585,13 @@
     </div>
 
     <!-- MY CURRENT FOCUS (WEIR CASE STUDY) -->
-    <section id="cs-current-focus-section" aria-labelledby="cs-focus-heading" class="py-10 sm:py-14 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+    <section id="cs-current-focus-section" data-scroll-reveal aria-labelledby="cs-focus-heading" class="py-10 sm:py-14 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
       <div class="surface-card rounded-4xl sm:rounded-5xl p-6 sm:p-10 md:p-14 border relative overflow-hidden">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-12">
-          <div>
-            <div class="semantic-badge inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-widest mb-2 border">
-              <span aria-hidden="true" class="w-2 h-2 rounded-full bg-mint-500"></span>
-              <span>STRATEGIC PRIORITIES</span>
-            </div>
-            <h2 id="cs-focus-heading" class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-semantic-primary">
-              My <span class="text-semantic-accent">current focus</span>
-            </h2>
-          </div>
-          <p class="text-semantic-secondary text-xs sm:text-sm max-w-md font-normal leading-relaxed">
+        <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+          <h2 id="cs-focus-heading" class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-semantic-primary">
+            My <span class="text-semantic-accent">current focus</span>
+          </h2>
+          <p class="mt-3 text-semantic-secondary text-xs sm:text-sm font-normal leading-relaxed">
             Select or press Enter on any card to flip and explore active initiatives and outcomes.
           </p>
         </div>
@@ -2417,21 +2601,13 @@
     </section>
 
     <!-- OTHER CASE STUDIES SELECTOR -->
-    <section id="cs-other-studies-section" aria-labelledby="cs-other-heading" class="py-10 sm:py-14 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+    <section id="cs-other-studies-section" data-scroll-reveal aria-labelledby="cs-other-heading" class="py-10 sm:py-14 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
       <div class="surface-card rounded-4xl sm:rounded-5xl p-6 sm:p-10 md:p-14 border relative overflow-hidden">
         
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-12">
-          <div>
-            <div class="semantic-badge inline-block px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-widest mb-1 border">
-              Portfolio
-            </div>
-            <h2 id="cs-other-heading" class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-semantic-primary">
-              Explore Other <span class="text-semantic-accent">Case Studies</span>
-            </h2>
-          </div>
-          <p class="text-semantic-secondary text-sm sm:text-base max-w-md font-normal leading-relaxed">
-            Jump directly into another systemic UX retrospective across energy, finance, and global commerce.
-          </p>
+        <div class="text-center mb-10 sm:mb-12">
+          <h2 id="cs-other-heading" class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-semantic-primary">
+            Explore Other <span class="text-semantic-accent">Case Studies</span>
+          </h2>
         </div>
 
         <div id="cs-other-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
@@ -2481,18 +2657,73 @@
     const prefersReducedMotion = () =>
       window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    function createFallbackSvgDataUri(code = 'DL', subtitle = 'PORTFOLIO VISUAL') {
-      const safeCode = String(code).replace(/[<>&"]/g, '');
-      const safeSub = String(subtitle).replace(/[<>&"]/g, '');
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0C231D"/><stop offset="100%" stop-color="#163B32"/></linearGradient></defs><rect width="800" height="500" fill="url(#g)"/><circle cx="400" cy="220" r="96" fill="none" stroke="#34D399" stroke-width="2" stroke-dasharray="6 6" opacity="0.6"/><text x="400" y="236" font-family="sans-serif" font-weight="800" font-size="48" fill="#6EE7B7" text-anchor="middle">${safeCode}</text><text x="400" y="365" font-family="monospace" font-weight="700" font-size="16" fill="#DAF0E7" text-anchor="middle" letter-spacing="2">${safeSub}</text></svg>`;
-      return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
-    }
-
     function announceToScreenReader(message) {
       const el = document.getElementById('a11y-announcer');
       if (!el) return;
       el.textContent = '';
       setTimeout(() => { el.textContent = message; }, 40);
+    }
+
+    /* =====================================================================
+       HERO INTRO CHOREOGRAPHY & TACTILE SCROLL-TRIGGERED REVEALS
+       ===================================================================== */
+    let hasHeroIntroPlayed = false;
+    let scrollRevealObserver = null;
+
+    function triggerHeroIntroAnimation() {
+      const htmlEl = document.documentElement;
+      if (prefersReducedMotion()) {
+        htmlEl.classList.remove('hero-intro-staged', 'hero-intro-playing');
+        hasHeroIntroPlayed = true;
+        return;
+      }
+      if (hasHeroIntroPlayed) {
+        htmlEl.classList.remove('hero-intro-staged');
+        return;
+      }
+      hasHeroIntroPlayed = true;
+      htmlEl.classList.remove('hero-intro-staged');
+      void htmlEl.offsetWidth;
+      htmlEl.classList.add('hero-intro-playing');
+    }
+
+    function initScrollRevealObserver() {
+      const targets = document.querySelectorAll('[data-scroll-reveal]');
+      if (!targets.length) return;
+
+      if (prefersReducedMotion() || typeof IntersectionObserver === 'undefined') {
+        targets.forEach((el) => el.classList.add('is-revealed'));
+        return;
+      }
+
+      if (!scrollRevealObserver) {
+        scrollRevealObserver = new IntersectionObserver(
+          (entries, obs) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-revealed');
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          {
+            threshold: 0.12,
+            rootMargin: '0px 0px -48px 0px',
+          }
+        );
+      }
+
+      targets.forEach((el) => {
+        if (!el.classList.contains('is-revealed')) {
+          scrollRevealObserver.observe(el);
+        }
+      });
+    }
+
+    function refreshCaseStudyScrollReveals() {
+      const csTargets = document.querySelectorAll('#view-casestudy [data-scroll-reveal]');
+      csTargets.forEach((el) => el.classList.remove('is-revealed'));
+      requestAnimationFrame(() => initScrollRevealObserver());
     }
 
     /* =====================================================================
@@ -2628,6 +2859,9 @@
           const targetStudy = pendingStudyKeyAfterUnlock;
           pendingStudyKeyAfterUnlock = null;
           openCaseStudy(targetStudy);
+        } else {
+          triggerHeroIntroAnimation();
+          initScrollRevealObserver();
         }
       } else {
         if (errorBox) errorBox.classList.remove('hidden');
@@ -2650,6 +2884,8 @@
       try { sessionStorage.setItem(ACCESS_STORAGE_KEY, 'basic'); } catch (err) {}
       applyAccessModeUI();
       closeAccessGateModal();
+      triggerHeroIntroAnimation();
+      initScrollRevealObserver();
       announceToScreenReader('Basic public version selected. Project cards display general summaries.');
     }
 
@@ -2695,8 +2931,6 @@
       const navPortfolioLink = document.getElementById('nav-portfolio-link');
       const mobilePortfolioLink = document.getElementById('mobile-portfolio-link');
 
-      const portfolioEyebrow = document.getElementById('portfolio-eyebrow');
-      const portfolioLockBadge = document.getElementById('portfolio-lock-badge');
       const portfolioHeading = document.getElementById('portfolio-heading');
       const portfolioSubtitle = document.getElementById('portfolio-subtitle');
 
@@ -2710,10 +2944,8 @@
         if (navPortfolioLink) navPortfolioLink.textContent = 'Case Studies';
         if (mobilePortfolioLink) mobilePortfolioLink.textContent = 'Case Studies';
 
-        if (portfolioEyebrow) portfolioEyebrow.textContent = 'Selected Retrospectives';
-        if (portfolioLockBadge) portfolioLockBadge.classList.add('hidden');
         if (portfolioHeading) {
-          portfolioHeading.innerHTML = 'Featured <span class="text-semantic-accent underline decoration-mint-500 decoration-4 underline-offset-4">Case Studies</span>';
+          portfolioHeading.innerHTML = 'Featured <span class="text-semantic-accent underline decoration-semantic-accent decoration-4 underline-offset-4">Case Studies</span>';
         }
         if (portfolioSubtitle) {
           portfolioSubtitle.textContent = 'Select any case study to open the full interactive deep-dive retrospective.';
@@ -2728,10 +2960,8 @@
         if (navPortfolioLink) navPortfolioLink.textContent = 'Project Summaries';
         if (mobilePortfolioLink) mobilePortfolioLink.textContent = 'Project Summaries';
 
-        if (portfolioEyebrow) portfolioEyebrow.textContent = 'General Project Summaries';
-        if (portfolioLockBadge) portfolioLockBadge.classList.remove('hidden');
         if (portfolioHeading) {
-          portfolioHeading.innerHTML = 'Project <span class="text-semantic-accent underline decoration-mint-500 decoration-4 underline-offset-4">Summaries</span>';
+          portfolioHeading.innerHTML = 'Project <span class="text-semantic-accent underline decoration-semantic-accent decoration-4 underline-offset-4">Summaries</span>';
         }
         if (portfolioSubtitle) {
           portfolioSubtitle.textContent = 'You are viewing general project summaries. Select any card to flip for a high-level summary, or sign in with your passcode to unlock full case studies.';
@@ -2869,6 +3099,46 @@
             { tag: "Design", title: "Turn complexity into experiences", text: "Leading end-to-end UX for offline-first field inspection apps, dealer self-service platforms, and tier-based shop-floor action trackers." },
             { tag: "Systems", title: "Design for reuse", text: "Growing a rustic design system into 85+ components across web, native, and industrial use cases so squads build on shared foundations." },
             { tag: "Delivery", title: "Connect design to engineering", text: "Leading MCP optimization initiatives and partnering closely with engineering to establish first-of-their-kind operational data streams." }
+          ]
+        },
+        myApproach: {
+          eyebrow: "02 · MY APPROACH",
+          intro: "Delivering globally while building reusable foundations.",
+          considerations: [
+            {
+              title: "Low-Connectivity Environments",
+              detail: "Offline storage and high-contrast UI for mine sites and foundries."
+            },
+            {
+              title: "Regional Flexibility",
+              detail: "One adaptable data model across LATAM, APAC, NAM, and EMEA."
+            },
+            {
+              title: "Scaling While Shipping",
+              detail: "Every feature fed reusable components into our 85+ unit DLS."
+            }
+          ],
+          path: [
+            {
+              step: "01",
+              phase: "Field Immersion & Audit",
+              summary: "Shadowed technicians, dealers, and foundry teams to map workflow gaps."
+            },
+            {
+              step: "02",
+              phase: "Shared Foundations",
+              summary: "Built accessible primitives across web, native, and industrial apps."
+            },
+            {
+              step: "03",
+              phase: "Field Testing",
+              summary: "Validated offline inspection, DLA tracking, and dealer tools with users."
+            },
+            {
+              step: "04",
+              phase: "MCP & Engineering Launch",
+              summary: "Accelerated handover via MCP and launched regional KPI streams."
+            }
           ]
         },
         valueAdded: [
@@ -3039,9 +3309,9 @@
         title: "MUI Design System & Field Reporting UX.",
         description: "TotalEnergies was in the midst of a major digital expansion, facing consistency challenges across its digital estate and a lack of UX/UI maturity. Embedded for over a year within their Digital & Development department, I created interactive mobile and desktop prototypes, built an atomic MUI Design System, and established QA workflows to elevate quality.",
         role: "Senior UX/UI Designer (via AND Digital)",
-        coverImage: "Total energies.png",
+        coverImage: "Resultats_troisieme_trimestre_2023_TotalEnergies_1305x713px.png",
         // Dedicated hero banner image slot for TotalEnergies:
-        bannerImage: "Total energies.png",
+        bannerImage: "total energies.png",
         bannerAlt: "TotalEnergies Atomic MUI Design System and Smart Room UX",
         heroMetrics: [
           { value: "1+ Yr", label: "Embedded Lead" },
@@ -3060,6 +3330,46 @@
             { tag: "Research & Agile", title: "Personas, Journeys & Jira Specs", text: "Facilitated end-user and stakeholder workshops to build personas and journey maps, translating insights into Jira user stories and acceptance criteria." },
             { tag: "Prototyping & QA", title: "Interactive Prototypes & Dev QA", text: "Built interactive Figma prototypes across mobile and desktop using an 8-point grid, acting as QA overseer alongside developers through build." },
             { tag: "Design System", title: "Atomic MUI Source of Truth", text: "Proposed and architected an atomic MUI Design System in Figma synced to React, auditing tools to replace inconsistent UI with catalogued components." }
+          ]
+        },
+        myApproach: {
+          eyebrow: "02 · MY APPROACH",
+          intro: "Balancing fast super sprints with long-term UI governance.",
+          considerations: [
+            {
+              title: "Desktop & Mobile Parity",
+              detail: "An 8-point grid uniting control-room desktops and mobile devices."
+            },
+            {
+              title: "Clear Data Hierarchy",
+              detail: "Progressive views and collapsible toolbars to cut operator overload."
+            },
+            {
+              title: "Design-to-React Sync",
+              detail: "Matching Figma atoms to MUI React units to avoid rework."
+            }
+          ],
+          path: [
+            {
+              step: "01",
+              phase: "Estate Audit",
+              summary: "Reviewed live tools to identify UI drift and QA gaps."
+            },
+            {
+              step: "02",
+              phase: "Operator Workshops",
+              summary: "Defined personas and Jira criteria with engineers and operators."
+            },
+            {
+              step: "03",
+              phase: "Prototypes & Atomic MUI",
+              summary: "Built cross-device prototypes and an award-nominated MUI library."
+            },
+            {
+              step: "04",
+              phase: "Phased Release & QA",
+              summary: "Scoped releases to dev capacity and led pre-launch QA."
+            }
           ]
         },
         outcomesSubtitle: "Verified operational adoption, award recognition, and design system impact across TotalEnergies' digital estate.",
@@ -3163,8 +3473,7 @@
         title: "Motion Craft, Brand Systems & Learning Paths.",
         description: "Across multiple engagements with different teams at Diageo, I crafted motion graphics, modular branded systems, and structured learning pathways used to drive large-scale technological adoption across a complex multi-brand organization.",
         role: "Senior UX/UI Designer (via AND Digital)",
-        coverImage: "Diageo.png",
-        // Dedicated hero banner image slot for Diageo:
+        coverImage: "Category_Spirits_Header-Bottles_TWS.jpg",
         bannerImage: "Diageo.png",
         bannerAlt: "Diageo Global Brand Asset Platform",
         heroMetrics: [
@@ -3184,6 +3493,46 @@
             { tag: "Discovery & Scope", title: "Objectives, Brand & RACI Alignment", text: "Partnered with Website Transformation, Prometheus, and Connected Data teams to align objectives, brand rules, and RACI constraints." },
             { tag: "Creative Production", title: "Multi-Concept Adobe CC Exploration", text: "Used Adobe Illustrator, Photoshop, and After Effects to craft diverse static and motion concepts tailored to each initiative." },
             { tag: "Validation & Handoff", title: "Miro Tissue Workshops & Delivery", text: "Facilitated A/B-style Tissue Workshops in Miro to gather feedback, iterate to high fidelity, and deliver via each team's chosen channel." }
+          ]
+        },
+        myApproach: {
+          eyebrow: "02 · MY APPROACH",
+          intro: "Iterative multi-brand storytelling validated early with stakeholders.",
+          considerations: [
+            {
+              title: "Multi-Brand Guardrails",
+              detail: "Respecting strict global brand guidelines and RACI ownership across squads."
+            },
+            {
+              title: "Clarity Over Jargon",
+              detail: "Translating complex CMS and data workflows into visual stories."
+            },
+            {
+              title: "Fast Feedback Loops",
+              detail: "Testing early directions before investing in full motion production."
+            }
+          ],
+          path: [
+            {
+              step: "01",
+              phase: "Scope & Brand Alignment",
+              summary: "Aligned objectives, brand rules, and stakeholders across four teams."
+            },
+            {
+              step: "02",
+              phase: "Multi-Concept Exploration",
+              summary: "Created static and motion directions in Adobe Creative Cloud."
+            },
+            {
+              step: "03",
+              phase: "Miro Tissue Workshops",
+              summary: "Ran A/B-style stakeholder reviews to refine resonance and pacing."
+            },
+            {
+              step: "04",
+              phase: "Channel Rollout & Enablement",
+              summary: "Delivered templates, videos, and the Contentful learning pathway."
+            }
           ]
         },
         outcomesSubtitle: "Verified stakeholder satisfaction and multi-channel asset delivery across four Diageo transformation engagements.",
@@ -3283,8 +3632,7 @@
         title: "Customer Journey Architecture & Opportunity Scoring.",
         description: "Standardized customer journey mapping across Royal London using TheyDo—structuring Macro, Micro, and Transactional journeys across pensions, protection, and wealth teams, and establishing an evidence-led opportunity scoring framework to prioritize customer-centric roadmaps.",
         role: "Lead UX & Journey Architect",
-        coverImage: "coin.png",
-        // Dedicated hero banner image slot for Royal London:
+        coverImage: "desktop-1400x700-ladies-eating-ice-cream.webp",
         bannerImage: "coin.png",
         bannerAlt: "Royal London Enterprise Customer Journey Mapping in TheyDo",
         heroMetrics: [
@@ -3304,6 +3652,46 @@
             { tag: "Research Synthesis", title: "Evidence-Backed Pain Points", text: "Connected qualitative user research, call-centre insights, and analytics directly to journey stages as verifiable evidence." },
             { tag: "Prioritization", title: "Opportunity Scoring Matrix", text: "Established a shared scoring model weighing customer impact against business value to rank pain points objectively." },
             { tag: "Enablement", title: "Cross-Departmental Governance", text: "Coached product owners, service designers, and researchers on maintaining living journeys linked to active delivery backlogs." }
+          ]
+        },
+        myApproach: {
+          eyebrow: "02 · MY APPROACH",
+          intro: "Connecting isolated journey maps into an evidence-led roadmap.",
+          considerations: [
+            {
+              title: "Cross-Squad Shared Language",
+              detail: "Aligning pensions, protection, and wealth around one journey taxonomy."
+            },
+            {
+              title: "Evidence Over Assumptions",
+              detail: "Linking every friction point to research or call-centre telemetry."
+            },
+            {
+              title: "Living Backlog Integration",
+              detail: "Turning journey boards into active inputs for quarterly PI planning."
+            }
+          ],
+          path: [
+            {
+              step: "01",
+              phase: "Journey Audit",
+              summary: "Reviewed fragmented Miro maps across propositions to align naming."
+            },
+            {
+              step: "02",
+              phase: "Three-Tier TheyDo Taxonomy",
+              summary: "Built Macro, Micro, and Transactional templates in TheyDo."
+            },
+            {
+              step: "03",
+              phase: "Opportunity Scoring Workshops",
+              summary: "Ranked pain points by Customer Impact and Business Value."
+            },
+            {
+              step: "04",
+              phase: "CX Governance & Coaching",
+              summary: "Embedded stage ownership and trained squads on living journeys."
+            }
           ]
         },
         outcomesSubtitle: "Verified organizational alignment, journey standardization, and backlog clarity across Royal London product teams.",
@@ -3488,7 +3876,7 @@
         detailColor: 0x34d399,
         detailEmissive: 0x047857,
         attenuationColor: 0x10b981,
-        edgeColor: 0x059669,
+        edgeColor: 0x044e39,
         edgeBrightColor: 0xffffff,
         coreColor: 0x10b981,
         shellOpacity: 0.86,
@@ -3667,15 +4055,9 @@
         cs3D.hemiLight.intensity = isDarkMode ? 1.45 : 0.85;
         cs3D.hemiLight.groundColor.setHex(isDarkMode ? 0x061310 : 0x163b32);
       }
-      if (cs3D.keyLight) {
-        cs3D.keyLight.intensity = isDarkMode ? 2.35 : 2.05;
-      }
-      if (cs3D.rimLight) {
-        cs3D.rimLight.intensity = isDarkMode ? 1.75 : 1.15;
-      }
-      if (cs3D.fillLight) {
-        cs3D.fillLight.intensity = isDarkMode ? 1.15 : 0.55;
-      }
+      if (cs3D.keyLight) cs3D.keyLight.intensity = isDarkMode ? 2.35 : 2.05;
+      if (cs3D.rimLight) cs3D.rimLight.intensity = isDarkMode ? 1.75 : 1.15;
+      if (cs3D.fillLight) cs3D.fillLight.intensity = isDarkMode ? 1.15 : 0.55;
 
       if (cs3D.prismMat && cs3D.prismEdgeMat) {
         cs3D.prismMat.color.setHex(pal.shellColor);
@@ -3874,19 +4256,6 @@
           root.add(cBolt);
         }
 
-        const gussetBars = [
-          { x: 0.88, y: 0.72, w: 0.032, h: 0.96, rz: -0.22 },
-          { x: 0.74, y: 0.84, w: 0.030, h: 0.78, rz: 0.46 },
-          { x: 0.96, y: 0.64, w: 0.030, h: 0.68, rz: -0.68 },
-          { x: 0.92, y: 0.98, w: 0.52, h: 0.028, rz: 0.14 },
-        ];
-        gussetBars.forEach((gb) => {
-          const bar = createBrandXRayPart(new THREE.BoxGeometry(gb.w, gb.h, 0.036), { tier: 'detail', edgeAngle: 22, innerCore: false });
-          bar.position.set(gb.x, gb.y, zFace + side * 0.016);
-          bar.rotation.z = gb.rz;
-          root.add(bar);
-        });
-
         const intakeFlangeGeo = new THREE.CylinderGeometry(0.39, 0.41, 0.065, 36);
         intakeFlangeGeo.rotateX(Math.PI * 0.5);
         const intakeFlange = createBrandXRayPart(intakeFlangeGeo, { tier: 'accent', edgeAngle: 24 });
@@ -3941,135 +4310,12 @@
       lip.rotation.z = -0.06;
       root.add(lip);
 
-      const canopy = createBrandXRayPart(new THREE.BoxGeometry(0.68, 0.10, width), { tier: 'shell', edgeAngle: 24 });
-      canopy.position.set(-0.22, 1.38, 0);
-      canopy.rotation.z = 0.12;
-      root.add(canopy);
-
-      const cheekShape = new THREE.Shape();
-      cheekShape.moveTo(0.48, -0.94);
-      cheekShape.lineTo(0.18, 1.36);
-      cheekShape.lineTo(-0.34, 1.46);
-      cheekShape.lineTo(-0.98, 1.18);
-      cheekShape.absarc(-0.08, 0.25, 1.21, Math.PI * 0.72, Math.PI * 1.48, false);
-      cheekShape.closePath();
-      const cheekGeo = new THREE.ExtrudeGeometry(cheekShape, {
-        depth: 0.08, bevelEnabled: true, bevelSegments: 2, steps: 1, bevelSize: 0.012, bevelThickness: 0.012,
-      });
-
-      const liftLugShape = new THREE.Shape();
-      liftLugShape.moveTo(-0.15, -0.07);
-      liftLugShape.lineTo(0.15, -0.07);
-      liftLugShape.lineTo(0.15, 0.07);
-      liftLugShape.lineTo(-0.15, 0.07);
-      liftLugShape.closePath();
-      const liftHole1 = new THREE.Path();
-      liftHole1.absarc(-0.07, 0, 0.032, 0, Math.PI * 2, true);
-      liftLugShape.holes.push(liftHole1);
-      const liftHole2 = new THREE.Path();
-      liftHole2.absarc(0.07, 0, 0.032, 0, Math.PI * 2, true);
-      liftLugShape.holes.push(liftHole2);
-      const liftLugGeo = new THREE.ExtrudeGeometry(liftLugShape, {
-        depth: 0.09, bevelEnabled: true, bevelSegments: 1, steps: 1, bevelSize: 0.008, bevelThickness: 0.008,
-      });
-
-      [-1, 1].forEach((side) => {
-        const cheek = createBrandXRayPart(cheekGeo, { tier: 'shell', edgeAngle: 24 });
-        cheek.position.set(0, 0, side * (halfW - 0.04));
-        root.add(cheek);
-
-        const liftLug = createBrandXRayPart(liftLugGeo, { tier: 'detail', edgeAngle: 26, innerCore: false });
-        liftLug.position.set(0.04, 0.88, side * (halfW + 0.035));
-        liftLug.rotation.y = side > 0 ? 0 : Math.PI;
-        root.add(liftLug);
-
-        const badge = createBrandXRayPart(new THREE.BoxGeometry(0.36, 0.12, 0.025), { tier: 'detail', edgeAngle: 20, innerCore: false });
-        badge.position.set(0.06, 1.14, side * (halfW + 0.055));
-        badge.rotation.z = -0.35;
-        root.add(badge);
-      });
-
-      const torqueGeo = new THREE.CylinderGeometry(0.24, 0.24, width + 0.06, 24);
-      torqueGeo.rotateX(Math.PI * 0.5);
-      const torqueTube = createBrandXRayPart(torqueGeo, { tier: 'shell', edgeAngle: 28 });
-      torqueTube.position.set(-0.46, 1.38, 0);
-      root.add(torqueTube);
-
-      const lugShape = new THREE.Shape();
-      lugShape.moveTo(-0.48, 0.0);
-      lugShape.lineTo(0.44, 0.0);
-      lugShape.lineTo(0.38, 0.44);
-      lugShape.absarc(0.14, 0.48, 0.24, 0, Math.PI, false);
-      lugShape.lineTo(-0.22, 0.46);
-      lugShape.absarc(-0.34, 0.46, 0.14, 0, Math.PI, false);
-      lugShape.closePath();
-      const pinHole = new THREE.Path();
-      pinHole.absarc(0.14, 0.48, 0.095, 0, Math.PI * 2, true);
-      lugShape.holes.push(pinHole);
-      const rearHole = new THREE.Path();
-      rearHole.absarc(-0.34, 0.46, 0.075, 0, Math.PI * 2, true);
-      lugShape.holes.push(rearHole);
-      const lugGeo = new THREE.ExtrudeGeometry(lugShape, {
-        depth: 0.13, bevelEnabled: true, bevelSegments: 2, steps: 1, bevelSize: 0.012, bevelThickness: 0.012,
-      });
-      lugGeo.translate(0, 0, -0.065);
-
-      [-0.48, 0.48].forEach((zPos) => {
-        const lug = createBrandXRayPart(lugGeo, { tier: 'shell', edgeAngle: 22 });
-        lug.position.set(-0.28, 1.34, zPos);
-        root.add(lug);
-
-        const collar = createBrandXRayPart(new THREE.TorusGeometry(0.115, 0.022, 12, 24), { tier: 'detail', edgeAngle: 26, innerCore: false });
-        collar.position.set(-0.14, 1.82, zPos);
-        root.add(collar);
-      });
-
-      for (let i = 0; i < 14; i++) {
-        const ang = csLerp(Math.PI * 0.68, Math.PI * 1.44, i / 13);
-        const ribR = bowlRadius - 0.055;
-        const rib = createBrandXRayPart(new THREE.BoxGeometry(0.032, 0.08, width - 0.22), { tier: 'detail', edgeAngle: 24, innerCore: false });
-        rib.position.set(bowlCenter.x + Math.cos(ang) * ribR, bowlCenter.y + Math.sin(ang) * ribR, 0);
-        rib.rotation.z = ang;
-        root.add(rib);
-      }
-
       [-0.95, -0.57, -0.19, 0.19, 0.57, 0.95].forEach((z) => {
         const tooth = buildCsNemisysTooth();
         tooth.position.set(0.56, -0.94, z);
         tooth.rotation.z = -0.16;
         root.add(tooth);
       });
-
-      [-1, 1].forEach((side) => {
-        const wingLower = createBrandXRayPart(new THREE.BoxGeometry(0.28, 0.54, 0.11), { tier: 'accent', edgeAngle: 22 });
-        wingLower.position.set(0.45, -0.62, side * (halfW + 0.02));
-        wingLower.rotation.z = -0.13;
-        root.add(wingLower);
-
-        const wingUpper = createBrandXRayPart(new THREE.BoxGeometry(0.22, 0.52, 0.095), { tier: 'accent', edgeAngle: 22 });
-        wingUpper.position.set(0.37, -0.10, side * (halfW + 0.02));
-        wingUpper.rotation.z = -0.13;
-        root.add(wingUpper);
-
-        [-0.72, -0.48, -0.22, 0.04].forEach((by, bIdx) => {
-          const boltGeo = new THREE.CylinderGeometry(0.024, 0.024, 0.045, 6);
-          boltGeo.rotateX(Math.PI * 0.5);
-          const bolt = createBrandXRayPart(boltGeo, { tier: 'detail', edgeAngle: 24, innerCore: false });
-          bolt.position.set(0.46 - bIdx * 0.032, by, side * (halfW + 0.078));
-          root.add(bolt);
-        });
-      });
-
-      for (let i = 0; i < 6; i++) {
-        const ang = csLerp(Math.PI * 1.06, Math.PI * 1.44, i / 5);
-        const heelR = bowlRadius + 0.045;
-        [-1, 1].forEach((side) => {
-          const heel = createBrandXRayPart(new THREE.BoxGeometry(0.13, 0.17, 0.16), { tier: 'accent', edgeAngle: 22 });
-          heel.position.set(bowlCenter.x + Math.cos(ang) * heelR, bowlCenter.y + Math.sin(ang) * heelR, side * (halfW - 0.08));
-          heel.rotation.z = ang;
-          root.add(heel);
-        });
-      }
 
       return root;
     }
@@ -4149,14 +4395,6 @@
         });
       });
 
-      [-0.84, 0.84].forEach((x) => {
-        const crossBraceGeo = new THREE.CylinderGeometry(0.045, 0.045, 1.56, 12);
-        crossBraceGeo.rotateX(Math.PI * 0.5);
-        const brace = createBrandXRayPart(crossBraceGeo, { tier: 'detail', edgeAngle: 26, innerCore: false });
-        brace.position.set(x, -1.02, 0);
-        root.add(brace);
-      });
-
       const colGeo = new THREE.CylinderGeometry(0.21, 0.23, 1.08, 20);
       [[-0.84, -0.78], [0.84, -0.78], [-0.84, 0.78], [0.84, 0.78]].forEach(([cx, cz]) => {
         const col = createBrandXRayPart(colGeo, { tier: 'shell', edgeAngle: 26 });
@@ -4191,80 +4429,13 @@
         root.add(leg);
       });
 
-      for (let t = 0; t < 6; t++) {
-        const f0 = t / 6;
-        const f1 = (t + 1) / 6;
-        const y0 = derrickBaseY + f0 * derrickH;
-        const y1 = derrickBaseY + f1 * derrickH;
-        const h0 = csLerp(baseHalf, topHalf, f0);
-        const h1 = csLerp(baseHalf, topHalf, f1);
-
-        const girt = createBrandXRayPart(new THREE.BoxGeometry(h1 * 2, 0.018, h1 * 2), { tier: 'detail', edgeAngle: 20, innerCore: false });
-        girt.position.set(dxOffset, y1, 0);
-        root.add(girt);
-
-        [-1, 1].forEach((fz) => {
-          const a = new THREE.Vector3(dxOffset - h0, y0, fz * h0);
-          const b = new THREE.Vector3(dxOffset + h1, y1, fz * h1);
-          const diag = createBrandXRayPart(new THREE.CylinderGeometry(0.01, 0.01, a.distanceTo(b), 6), { tier: 'detail', edgeAngle: 24, innerCore: false });
-          diag.position.copy(a.clone().add(b).multiplyScalar(0.5));
-          diag.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), b.clone().sub(a).normalize());
-          root.add(diag);
-        });
-      }
-
       const crown = createBrandXRayPart(new THREE.BoxGeometry(0.32, 0.12, 0.32), { tier: 'accent', edgeAngle: 20 });
       crown.position.set(dxOffset, derrickBaseY + derrickH + 0.06, 0);
       root.add(crown);
 
-      const rotaryTable = createBrandXRayPart(new THREE.CylinderGeometry(0.18, 0.21, 0.08, 24), { tier: 'accent', edgeAngle: 22 });
-      rotaryTable.position.set(dxOffset, derrickBaseY + 0.04, 0);
-      root.add(rotaryTable);
-
-      const drillString = createBrandXRayPart(new THREE.CylinderGeometry(0.026, 0.026, 2.65, 12), { tier: 'detail', edgeAngle: 24, innerCore: false });
-      drillString.position.set(dxOffset, 0.52, 0);
-      root.add(drillString);
-
       const heliPad = createBrandXRayPart(new THREE.CylinderGeometry(0.46, 0.44, 0.055, 28), { tier: 'accent', edgeAngle: 24 });
       heliPad.position.set(-1.38, 0.64, 0.48);
       root.add(heliPad);
-
-      const heliRimGeo = new THREE.TorusGeometry(0.46, 0.016, 10, 32);
-      heliRimGeo.rotateX(Math.PI * 0.5);
-      const heliRim = createBrandXRayPart(heliRimGeo, { tier: 'detail', edgeAngle: 24, innerCore: false });
-      heliRim.position.set(-1.38, 0.67, 0.48);
-      root.add(heliRim);
-
-      const hBarGeo = new THREE.BoxGeometry(0.04, 0.015, 0.26);
-      [-0.08, 0.08].forEach((hx) => {
-        const bar = createBrandXRayPart(hBarGeo, { tier: 'detail', edgeAngle: 20, innerCore: false });
-        bar.position.set(-1.38 + hx, 0.675, 0.48);
-        root.add(bar);
-      });
-      const hCross = createBrandXRayPart(new THREE.BoxGeometry(0.16, 0.015, 0.04), { tier: 'detail', edgeAngle: 20, innerCore: false });
-      hCross.position.set(-1.38, 0.675, 0.48);
-      root.add(hCross);
-
-      [-0.74, 0.74].forEach((cz, idx) => {
-        const ped = createBrandXRayPart(new THREE.CylinderGeometry(0.08, 0.10, 0.34, 14), { tier: 'shell', edgeAngle: 24, innerCore: false });
-        ped.position.set(0.76, 0.48, cz);
-        root.add(ped);
-
-        const boom = createBrandXRayPart(new THREE.BoxGeometry(1.05, 0.06, 0.06), { tier: 'accent', edgeAngle: 20 });
-        boom.position.set(1.16, 0.86, cz);
-        boom.rotation.z = 0.44;
-        boom.rotation.y = idx === 0 ? -0.18 : 0.18;
-        root.add(boom);
-      });
-
-      const flareBoom = createBrandXRayPart(new THREE.CylinderGeometry(0.022, 0.036, 1.24, 10), { tier: 'detail', edgeAngle: 24, innerCore: false });
-      flareBoom.position.set(-1.26, 0.78, -0.78);
-      flareBoom.rotation.z = 0.64;
-      root.add(flareBoom);
-
-      const flareTip = createBrandXRayPart(new THREE.OctahedronGeometry(0.085, 1), { tier: 'accent', edgeAngle: 22 });
-      flareTip.position.set(-1.64, 1.26, -0.78);
-      root.add(flareTip);
 
       return root;
     }
@@ -5089,6 +5260,7 @@
         updateHeroCutoutShape();
         requestAnimationFrame(() => updateHeroCutoutShape());
         startCaseStudy3DOnLoad(studyKey);
+        refreshCaseStudyScrollReveals();
 
         requestAnimationFrame(() => {
           csView.classList.remove('view-enter');
@@ -5140,6 +5312,8 @@
         requestAnimationFrame(() => {
           homeView.classList.remove('view-enter');
           homeView.classList.add('view-enter-active');
+          triggerHeroIntroAnimation();
+          initScrollRevealObserver();
           announceToScreenReader('Returned to portfolio homepage');
           isTransitioning = false;
         });
@@ -5160,7 +5334,9 @@
 
       const bannerImgEl = document.getElementById('cs-hero-banner-img');
       if (bannerImgEl) {
-        const targetImg = data.bannerImage || data.coverImage;
+        const targetImg = data.id === 'diageo'
+          ? 'Diageo.png'
+          : (data.bannerImage || data.coverImage);
         bannerImgEl.onerror = function() {
           this.onerror = null;
           this.src = createFallbackSvgDataUri(
@@ -5199,26 +5375,24 @@
       if (metricsMobile) metricsMobile.innerHTML = renderMetricsHtml(true);
 
       const weirLayout = document.getElementById('cs-layout-weir');
-      const systemsThinkingSection = document.getElementById('cs-systems-thinking-section');
       const standardLayout = document.getElementById('cs-layout-standard');
       const currentFocusSection = document.getElementById('cs-current-focus-section');
 
       if (data.whatIDo) {
         if (weirLayout) weirLayout.classList.remove('hidden');
         renderWhatIDoSection(data.whatIDo);
+        renderMyApproachSection(data.myApproach);
       } else if (weirLayout) {
         weirLayout.classList.add('hidden');
       }
 
       if (data.id === 'weir') {
-        if (systemsThinkingSection) systemsThinkingSection.classList.remove('hidden');
         if (standardLayout) standardLayout.classList.add('hidden');
         if (currentFocusSection) {
           currentFocusSection.classList.remove('hidden');
           renderCurrentFocusCards(data.currentFocus || []);
         }
       } else {
-        if (systemsThinkingSection) systemsThinkingSection.classList.add('hidden');
         if (standardLayout) standardLayout.classList.remove('hidden');
         if (currentFocusSection) currentFocusSection.classList.add('hidden');
 
@@ -5229,8 +5403,8 @@
 
         const valCards = document.getElementById('cs-value-cards');
         if (valCards && data.values) {
-          valCards.innerHTML = data.values.map(v => `
-            <div class="surface-inner p-6 rounded-3xl border text-center">
+          valCards.innerHTML = data.values.map((v, idx) => `
+            <div data-scroll-stagger style="--stagger-delay: ${60 + idx * 80}ms;" class="surface-inner p-6 rounded-3xl border text-center">
               <div class="text-3xl sm:text-4xl font-extrabold font-mono tracking-tight text-semantic-accent">${v.stat}</div>
               <div class="text-sm font-extrabold text-semantic-primary mt-2">${v.title}</div>
               <p class="text-xs text-semantic-secondary mt-2 leading-relaxed">${v.desc}</p>
@@ -5252,7 +5426,7 @@
       const otherGrid = document.getElementById('cs-other-grid');
       if (otherGrid) {
         const otherKeys = Object.keys(caseStudies).filter(k => k !== data.id);
-        otherGrid.innerHTML = otherKeys.map(k => {
+        otherGrid.innerHTML = otherKeys.map((k, idx) => {
           const item = caseStudies[k];
           const badgeYear = item.id === 'weir' ? '2024 — Present' : (item.id === 'totalenergies' ? '2023' : (item.id === 'diageo' ? '2022 — 2023' : '2023'));
           const companyBadge = item.id === 'weir' ? 'The Weir Group' : (item.id === 'totalenergies' ? 'TotalEnergies (via AND Digital)' : (item.id === 'diageo' ? 'Diageo (via AND Digital)' : 'Royal London'));
@@ -5263,6 +5437,8 @@
             <article 
               tabindex="0"
               role="button"
+              data-scroll-stagger
+              style="--stagger-delay: ${80 + idx * 90}ms;"
               aria-label="Open case study: ${item.company} — ${item.title}"
               onclick="openCaseStudy('${item.id}')" 
               onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCaseStudy('${item.id}');}"
@@ -5313,13 +5489,11 @@
 
     function renderWhatIDoSection(cfg) {
       if (!cfg) return;
-      const eyebrowEl = document.getElementById('cs-what-eyebrow');
       const headingEl = document.getElementById('cs-what-heading');
       const descEl = document.getElementById('cs-what-desc');
       const imgEl = document.getElementById('cs-what-img');
       const cardsGrid = document.getElementById('cs-what-cards');
 
-      if (eyebrowEl) eyebrowEl.textContent = cfg.eyebrow || '';
       if (headingEl) headingEl.textContent = cfg.heading || '';
       if (descEl) descEl.textContent = cfg.description || '';
       if (imgEl && cfg.image) {
@@ -5332,15 +5506,55 @@
       }
 
       if (cardsGrid) {
-        cardsGrid.innerHTML = (cfg.cards || []).map((c) => `
-          <div class="surface-inner p-4 sm:p-5 rounded-2xl border flex flex-col justify-start">
+        cardsGrid.innerHTML = (cfg.cards || []).map((c, idx) => `
+          <div data-scroll-stagger style="--stagger-delay: ${60 + idx * 75}ms;" class="surface-inner p-4 sm:p-5 rounded-2xl border flex flex-col justify-start">
             <div class="flex items-center gap-2 mb-2">
-              <span aria-hidden="true" class="w-2 h-2 rounded-full bg-mint-500"></span>
+              <span aria-hidden="true" class="w-2 h-2 rounded-full bg-semantic-accent"></span>
               <span class="text-[10px] font-mono font-extrabold tracking-widest uppercase text-semantic-accent">${c.tag}</span>
             </div>
             <h3 class="text-sm font-extrabold text-semantic-primary mb-1.5 leading-snug">${c.title}</h3>
             <p class="text-xs text-semantic-secondary leading-relaxed">${c.text}</p>
           </div>
+        `).join('');
+      }
+    }
+
+    function renderMyApproachSection(cfg) {
+      const section = document.getElementById('cs-my-approach-section');
+      if (!section) return;
+      if (!cfg) {
+        section.classList.add('hidden');
+        return;
+      }
+      section.classList.remove('hidden');
+
+      const introEl = document.getElementById('cs-approach-intro');
+      const considerationsList = document.getElementById('cs-approach-considerations');
+      const pathList = document.getElementById('cs-approach-path');
+
+      if (introEl) introEl.textContent = cfg.intro || '';
+
+      if (considerationsList) {
+        considerationsList.innerHTML = (cfg.considerations || []).map((item, idx) => `
+          <li data-scroll-stagger style="--stagger-delay: ${60 + idx * 75}ms;" class="py-3.5 first:pt-0 last:pb-0">
+            <h4 class="text-sm font-bold text-semantic-primary leading-snug">${item.title}</h4>
+            <p class="text-xs text-semantic-secondary leading-relaxed mt-1">${item.detail}</p>
+          </li>
+        `).join('');
+      }
+
+      if (pathList) {
+        const steps = cfg.path || [];
+        pathList.innerHTML = steps.map((p, idx) => `
+          <li data-scroll-stagger style="--stagger-delay: ${90 + idx * 85}ms;" class="flex items-start gap-3.5">
+            <span aria-hidden="true" class="semantic-badge w-7 h-7 rounded-full border text-[11px] font-mono font-bold flex items-center justify-center shrink-0 mt-0.5">
+              ${p.step || `0${idx + 1}`}
+            </span>
+            <div>
+              <h4 class="text-sm font-bold text-semantic-primary leading-snug">${p.phase}</h4>
+              <p class="text-xs text-semantic-secondary leading-relaxed mt-0.5">${p.summary}</p>
+            </div>
+          </li>
         `).join('');
       }
     }
@@ -5351,10 +5565,12 @@
 
       grid.innerHTML = (items || []).map((card, idx) => `
         <div
-          class="focus-card-scene cursor-pointer select-none rounded-3xl"
+          class="focus-card-scene cursor-pointer select-none rounded-4xl group"
           data-flipped="false"
           data-tilt-x="0"
           data-tilt-y="0"
+          data-scroll-stagger
+          style="--stagger-delay: ${80 + idx * 95}ms;"
           tabindex="0"
           role="button"
           aria-pressed="false"
@@ -5363,49 +5579,40 @@
           onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleFocusCardFlip(this);}"
         >
           <div class="focus-card-inner">
-            <!-- FRONT FACE -->
-            <div class="focus-card-face focus-card-front surface-inner rounded-3xl border overflow-hidden flex flex-col justify-between">
-              <div aria-hidden="true" class="focus-card-glare absolute inset-0 z-30 rounded-3xl"></div>
+            <!-- FRONT FACE: CENTERED MEDALLION & SPEC-LEDGER CARD -->
+            <div class="focus-card-face focus-card-front rounded-4xl border border-emerald-950/15 dark:border-mint-400/25 p-6 sm:p-7 flex flex-col justify-between text-center transition-all group-hover:border-[#044E39]/50 dark:group-hover:border-mint-400/60" style="box-shadow: var(--shadow-surface);">
+              <div aria-hidden="true" class="focus-card-glare absolute inset-0 z-30 rounded-4xl"></div>
 
-              <div class="relative h-44 overflow-hidden bg-[#061310]">
-                <img
-                  src="${card.image}"
-                  alt="${card.title}"
-                  class="w-full h-full object-cover opacity-85 transition-transform duration-500"
-                  onerror="this.onerror=null; this.src=createFallbackSvgDataUri('0${idx + 1}', '2027 FOCUS AREA');"
-                />
-                <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-[#061310] via-[#061310]/45 to-transparent"></div>
-                <div class="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between">
-                  <span class="px-2.5 py-1 rounded-full bg-[#061310]/90 backdrop-blur-md text-[10px] font-mono font-bold tracking-wider uppercase text-mint-300 border border-mint-400/30 whitespace-nowrap">
-                    ${card.tag}
-                  </span>
-                  <span aria-hidden="true" class="w-8 h-8 rounded-xl bg-[#0C231D]/90 border border-mint-400/30 text-mint-300 flex items-center justify-center text-xs">
+              <!-- Center Medallion & Core Narrative -->
+              <div class="relative z-10 pt-1 pb-4 flex flex-col items-center">
+                <div aria-hidden="true" class="relative mb-5 flex items-center justify-center">
+                  <div class="w-16 h-16 rounded-full border border-dashed border-[#044E39]/35 dark:border-mint-400/40 flex items-center justify-center transition-transform duration-500 group-hover:rotate-45"></div>
+                  <div class="w-12 h-12 rounded-full bg-[#044E39] text-white dark:bg-mint-400 dark:text-spruce-950 flex items-center justify-center text-base shadow-md absolute">
                     <i class="fa-solid ${card.accentIcon || 'fa-layer-group'}"></i>
-                  </span>
+                  </div>
                 </div>
+
+                <h3 class="text-lg sm:text-xl font-extrabold text-semantic-primary tracking-tight leading-snug mb-2.5">
+                  ${card.title}
+                </h3>
+                <p class="text-xs sm:text-[13px] text-semantic-secondary leading-relaxed">
+                  ${card.brief}
+                </p>
               </div>
 
-              <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between">
-                <div>
-                  <h3 class="text-base sm:text-lg font-extrabold text-semantic-primary tracking-tight leading-snug mb-2">
-                    ${card.title}
-                  </h3>
-                  <p class="text-xs text-semantic-secondary leading-relaxed">
-                    ${card.brief}
-                  </p>
-                </div>
-
-                <div class="pt-4 mt-4 border-t border-emerald-950/10 dark:border-mint-400/15 flex items-center justify-between text-[11px] font-mono font-bold text-semantic-accent">
-                  <span>Select to flip</span>
-                  <i class="fa-solid fa-rotate" aria-hidden="true"></i>
+              <!-- Full-Width Tactile Flip Trigger Bar -->
+              <div class="relative z-10 pt-3 border-t border-emerald-950/10 dark:border-mint-400/15">
+                <div class="w-full py-2.5 px-4 rounded-2xl bg-emerald-950/[0.04] dark:bg-white/[0.04] group-hover:bg-[#044E39] group-hover:text-white dark:group-hover:bg-mint-400 dark:group-hover:text-spruce-950 text-semantic-accent text-xs font-bold flex items-center justify-between transition-colors">
+                  <span>Flip over for more info</span>
+                  <i class="fa-solid fa-arrow-right-arrow-left text-[11px]" aria-hidden="true"></i>
                 </div>
               </div>
             </div>
 
             <!-- BACK FACE -->
-            <div class="focus-card-face focus-card-back glass-card-backface rounded-3xl border border-mint-400/45 text-white p-5 sm:p-6 flex flex-col justify-between overflow-y-auto">
+            <div class="focus-card-face focus-card-back glass-card-backface rounded-4xl border border-mint-400/45 text-white p-6 sm:p-7 flex flex-col justify-between overflow-y-auto">
               <div class="min-w-0">
-                <div class="flex items-center justify-between gap-2 mb-2.5">
+                <div class="flex items-center justify-between gap-2 mb-3">
                   <span class="px-2.5 py-0.5 rounded-full bg-mint-400/15 backdrop-blur-md border border-mint-400/30 text-[10px] font-mono font-bold uppercase tracking-wider text-mint-300 truncate">
                     ${card.statusMetric || 'ACTIVE FOCUS'}
                   </span>
@@ -5414,14 +5621,14 @@
                   </span>
                 </div>
 
-                <h4 class="text-sm sm:text-base font-extrabold text-white tracking-tight leading-snug mb-2">
+                <h4 class="text-base sm:text-lg font-extrabold text-white tracking-tight leading-snug mb-2">
                   ${card.backTitle}
                 </h4>
-                <p class="text-[11px] sm:text-xs text-[#D4ECE2] leading-relaxed mb-3">
+                <p class="text-xs text-[#D4ECE2] leading-relaxed mb-4">
                   ${card.backSummary}
                 </p>
 
-                <ul class="space-y-1.5 text-[11px] sm:text-xs text-[#D4ECE2] leading-snug">
+                <ul class="space-y-2 text-xs text-[#D4ECE2] leading-snug">
                   ${(card.highlights || []).map((pt) => `
                     <li class="flex items-start gap-2">
                       <i class="fa-solid fa-check text-mint-300 mt-0.5 text-[10px] shrink-0" aria-hidden="true"></i>
@@ -5431,7 +5638,7 @@
                 </ul>
               </div>
 
-              <div class="pt-2.5 mt-3 border-t border-white/15 flex items-center justify-between text-[11px] font-mono font-semibold text-mint-300 shrink-0">
+              <div class="pt-3 mt-4 border-t border-white/15 flex items-center justify-between text-[11px] font-mono font-semibold text-mint-300 shrink-0">
                 <span>Select to flip back</span>
                 <i class="fa-solid fa-arrow-rotate-left text-[10px]" aria-hidden="true"></i>
               </div>
@@ -5486,7 +5693,7 @@
     }
 
     /* =====================================================================
-       DELIVERABLES CAROUSEL & 5-ROW ACCORDION (SCREENSHOT DESIGN)
+       DELIVERABLES CAROUSEL & 5-ROW ACCORDION
        ===================================================================== */
     function renderDeliverablesSlides(deliverables) {
       if (!deliverables || !deliverables.length) return;
@@ -5517,10 +5724,8 @@
       const d = study.deliverables[currentDeliverableSlide];
       const acc = d.accordion || {};
 
-      // 5 Accordion rows matching the screenshot design:
-      // 1. Project summary, 2. Business objectives, 3. Research, 4. Implementation, 5. Delivery
       const sections = [
-        { key: 'summary', label: 'Project summary', icon: 'fa-magnifying-glass', text: d.desc || '' },
+        { key: 'summary', label: 'Project summary', icon: 'fa-file-lines', text: d.desc || '' },
         { key: 'objectives', label: 'Business objectives', icon: 'fa-bullseye', text: acc.objectives || '' },
         { key: 'research', label: 'Research', icon: 'fa-magnifying-glass', text: acc.research || '' },
         { key: 'implementation', label: 'Implementation', icon: 'fa-code', text: acc.implementation || '' },
@@ -5530,9 +5735,7 @@
       accordionBox.innerHTML = sections.map((sec) => {
         const isOpen = activeAccordionSection === sec.key;
         const panelId = `acc-panel-${sec.key}`;
-        const leadingIndicator = isOpen
-          ? `<span aria-hidden="true" class="w-3 h-3 rounded-full bg-emerald-600 dark:bg-mint-400 shrink-0 shadow-sm"></span>`
-          : `<i class="fa-solid ${sec.icon} text-xs text-semantic-accent w-3.5 text-center shrink-0" aria-hidden="true"></i>`;
+        const leadingIndicator = `<i class="fa-solid ${sec.icon} text-xs text-semantic-accent w-3.5 text-center shrink-0" aria-hidden="true"></i>`;
 
         return `
           <div class="deliverable-acc-item rounded-2xl overflow-hidden ${isOpen ? 'is-open' : ''}">
@@ -5596,65 +5799,16 @@
           <text x="616" y="46" font-family="sans-serif" font-size="11" font-weight="700" fill="#6EE7B7" text-anchor="middle">Online</text>
           <text x="400" y="96" font-family="sans-serif" font-size="44" font-weight="800" fill="#FFFFFF" text-anchor="middle">Design System</text>
           <polygon points="604,88 604,132 615,122 623,138 630,134 622,118 635,118" fill="#FFFFFF"/>
-
           <rect x="48" y="144" width="340" height="270" rx="18" fill="#222C39" stroke="#394657" stroke-width="1.5"/>
           <text x="218" y="182" font-family="sans-serif" font-size="17" font-weight="800" fill="#FFFFFF" text-anchor="middle">CHALLENGES SOLVED</text>
           <line x1="68" y1="198" x2="368" y2="198" stroke="#394657" stroke-width="1.2"/>
-          <path d="M126 225 c-8-10 -22-4 -22 8 c0 14 22 26 22 26 s22-12 22-26 c0-12 -14-18 -22-8 z" fill="none" stroke="#4FD1A5" stroke-width="2.5"/>
-          <polyline points="119,231 126,240 133,231" fill="none" stroke="#4FD1A5" stroke-width="2.5" stroke-linecap="round"/>
-          <text x="172" y="232" font-family="sans-serif" font-size="15" font-weight="600" fill="#E2E8F0">Accessibility</text>
-          <text x="172" y="252" font-family="sans-serif" font-size="15" font-weight="600" fill="#E2E8F0">&amp; Inclusion</text>
-          <line x1="68" y1="272" x2="368" y2="272" stroke="#394657" stroke-width="1.2"/>
-          <polyline points="106,304 142,304 133,295" fill="none" stroke="#4FD1A5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <polyline points="142,320 106,320 115,329" fill="none" stroke="#4FD1A5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="172" y="232" font-family="sans-serif" font-size="15" font-weight="600" fill="#E2E8F0">Accessibility &amp; Inclusion</text>
           <text x="172" y="317" font-family="sans-serif" font-size="15" font-weight="600" fill="#E2E8F0">Design Consistency</text>
-          <line x1="68" y1="344" x2="368" y2="344" stroke="#394657" stroke-width="1.2"/>
-          <circle cx="124" cy="378" r="18" fill="none" stroke="#4FD1A5" stroke-width="2.2"/>
-          <ellipse cx="124" cy="378" rx="8" ry="18" fill="none" stroke="#4FD1A5" stroke-width="2"/>
-          <line x1="106" y1="378" x2="142" y2="378" stroke="#4FD1A5" stroke-width="2"/>
-          <text x="172" y="374" font-family="sans-serif" font-size="15" font-weight="600" fill="#E2E8F0">Digital</text>
-          <text x="172" y="394" font-family="sans-serif" font-size="15" font-weight="600" fill="#E2E8F0">Sustainability</text>
-
+          <text x="172" y="374" font-family="sans-serif" font-size="15" font-weight="600" fill="#E2E8F0">Digital Sustainability</text>
           <rect x="412" y="144" width="340" height="270" rx="18" fill="#222C39" stroke="#394657" stroke-width="1.5"/>
           <text x="582" y="182" font-family="sans-serif" font-size="17" font-weight="800" fill="#FFFFFF" text-anchor="middle">THE TOOLKIT</text>
-          <circle cx="514" cy="252" r="44" fill="#FACC15"/>
-          <line x1="496" y1="270" x2="532" y2="234" stroke="#1E2733" stroke-width="5" stroke-linecap="round"/>
-          <line x1="496" y1="234" x2="532" y2="270" stroke="#1E2733" stroke-width="5" stroke-linecap="round"/>
-          <rect x="594" y="198" width="112" height="108" rx="16" fill="none" stroke="#4FD1A5" stroke-width="2" stroke-dasharray="5 5"/>
-          <circle cx="650" cy="252" r="44" fill="#60A5FA"/>
-          <text x="650" y="261" font-family="monospace" font-size="24" font-weight="800" fill="#1E2733" text-anchor="middle">&lt;/&gt;</text>
-
-          <rect x="438" y="324" width="136" height="30" rx="15" fill="#6EE7B7"/>
-          <text x="506" y="344" font-family="sans-serif" font-size="13" font-weight="700" fill="#0F172A" text-anchor="middle">Documentation</text>
-          <rect x="590" y="324" width="136" height="30" rx="15" fill="#6EE7B7"/>
-          <text x="658" y="344" font-family="sans-serif" font-size="13" font-weight="700" fill="#0F172A" text-anchor="middle">Styling</text>
-          <rect x="438" y="364" width="136" height="30" rx="15" fill="#6EE7B7"/>
-          <text x="506" y="384" font-family="sans-serif" font-size="13" font-weight="700" fill="#0F172A" text-anchor="middle">Behaviours</text>
-          <rect x="590" y="364" width="136" height="30" rx="15" fill="#6EE7B7"/>
-          <text x="658" y="384" font-family="sans-serif" font-size="13" font-weight="700" fill="#0F172A" text-anchor="middle">Code</text>
-
           <rect x="48" y="434" width="704" height="138" rx="18" fill="#222C39" stroke="#394657" stroke-width="1.5"/>
           <text x="400" y="468" font-family="sans-serif" font-size="17" font-weight="800" fill="#FFFFFF" text-anchor="middle">IMPACT &amp; VALUE</text>
-
-          <text x="115" y="516" font-family="sans-serif" font-size="32" font-weight="800" fill="#6EE7B7" text-anchor="middle">26</text>
-          <text x="115" y="540" font-family="sans-serif" font-size="13" font-weight="600" fill="#E2E8F0" text-anchor="middle">Components</text>
-
-          <text x="225" y="516" font-family="sans-serif" font-size="32" font-weight="800" fill="#6EE7B7" text-anchor="middle">2</text>
-          <text x="225" y="540" font-family="sans-serif" font-size="13" font-weight="600" fill="#E2E8F0" text-anchor="middle">Themes</text>
-
-          <text x="325" y="516" font-family="sans-serif" font-size="32" font-weight="800" fill="#6EE7B7" text-anchor="middle">4</text>
-          <text x="325" y="540" font-family="sans-serif" font-size="13" font-weight="600" fill="#E2E8F0" text-anchor="middle">Squads</text>
-
-          <text x="425" y="516" font-family="sans-serif" font-size="32" font-weight="800" fill="#6EE7B7" text-anchor="middle">3</text>
-          <text x="425" y="540" font-family="sans-serif" font-size="13" font-weight="600" fill="#E2E8F0" text-anchor="middle">Products</text>
-
-          <text x="545" y="512" font-family="sans-serif" font-size="30" font-weight="800" fill="#6EE7B7" text-anchor="middle">30%</text>
-          <text x="545" y="534" font-family="sans-serif" font-size="12" font-weight="600" fill="#E2E8F0" text-anchor="middle">Less</text>
-          <text x="545" y="550" font-family="sans-serif" font-size="12" font-weight="600" fill="#E2E8F0" text-anchor="middle">Coding Time</text>
-
-          <text x="678" y="512" font-family="sans-serif" font-size="30" font-weight="800" fill="#6EE7B7" text-anchor="middle">20%</text>
-          <text x="678" y="534" font-family="sans-serif" font-size="12" font-weight="600" fill="#E2E8F0" text-anchor="middle">Less</text>
-          <text x="678" y="550" font-family="sans-serif" font-size="12" font-weight="600" fill="#E2E8F0" text-anchor="middle">Technical Debt</text>
         </svg>
       `);
 
@@ -5692,7 +5846,7 @@
         itemsContainer.innerHTML = (d.items || []).map(it => `
           <div class="flex items-center justify-between p-2.5 rounded-xl surface-inner border">
             <div class="flex items-center gap-2">
-              <div aria-hidden="true" class="w-2 h-2 rounded-full bg-mint-500"></div>
+              <div aria-hidden="true" class="w-2 h-2 rounded-full bg-semantic-accent"></div>
               <div>
                 <div class="text-semantic-primary font-bold text-[11px]">${it.label}</div>
                 <div class="text-[10px] text-semantic-secondary">${it.val}</div>
@@ -5708,7 +5862,6 @@
 
       renderDeliverableAccordion();
 
-      // Screenshot-matched bottom pill dots (elongated mint pill for active, small dots for inactive)
       const dotsBox = document.getElementById('showcase-dots');
       if (dotsBox) {
         dotsBox.innerHTML = deliverables.map((item, i) => `
@@ -5717,7 +5870,7 @@
             onclick="setDeliverableSlide(${i}, ${i > index ? 1 : -1})" 
             aria-current="${i === index ? 'true' : 'false'}"
             aria-label="Show deliverable ${i + 1}: ${item.title}"
-            class="${i === index ? 'w-7 h-2 rounded-full bg-emerald-600 dark:bg-mint-400' : 'w-2 h-2 rounded-full bg-emerald-950/25 dark:bg-spruce-700 hover:bg-emerald-600/60 dark:hover:bg-mint-400/60'} transition-all duration-300 cursor-pointer"
+            class="${i === index ? 'w-7 h-2 rounded-full bg-semantic-accent' : 'w-2 h-2 rounded-full bg-[#044E39]/25 dark:bg-spruce-700 hover:bg-[#044E39]/60 dark:hover:bg-mint-400/60'} transition-all duration-300 cursor-pointer"
           ></button>
         `).join('');
       }
@@ -5898,6 +6051,10 @@
     function initializePortfolioApp() {
       applyTheme(isDarkMode);
 
+      if (!prefersReducedMotion()) {
+        document.documentElement.classList.add('hero-intro-staged');
+      }
+
       let savedAccess = null;
       try { savedAccess = sessionStorage.getItem(ACCESS_STORAGE_KEY); } catch (e) {}
       isPortfolioUnlocked = savedAccess === 'unlocked';
@@ -5914,6 +6071,8 @@
         }
       } else if (savedAccess === 'unlocked' || savedAccess === 'basic') {
         closeAccessGateModal();
+        triggerHeroIntroAnimation();
+        initScrollRevealObserver();
       } else {
         openAccessGateModal(null);
       }
