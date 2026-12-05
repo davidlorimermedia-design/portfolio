@@ -17,13 +17,44 @@
   <nav aria-label="Main"><a class="hide-s" href="index.html#work">Work</a><a class="hide-s" href="index.html#career">Career</a><a class="btn pri" href="index.html#contact">Get in touch</a></nav>
 </div></header>
 <main>
-<section class="c-hero" id="intro"><div class="wrap">
-  <a class="back" href="index.html#work">← All work</a>
-  <p class="client"><i aria-hidden="true"></i>Diageo via AND Digital · 2022 to 2023</p>
-  <h1>Motion craft, brand systems and learning paths</h1>
+<section class="scrub" id="scrub" style="--sbg:#E4E5E4" aria-label="Diageo: building a brand system layer by layer" data-frames="94" data-path="img/glass/d/f{:03d}.webp" data-mpath="img/glass/m/f{:03d}.webp">
+ <div class="stage">
+  <canvas id="pump" aria-hidden="true"></canvas>
+  <img class="still" src="img/glass/d/f093.webp" alt="Cocktail glass, filled and garnished with orange peel" width="1600" height="900">
+  <div class="sc-top wrap"><a class="back" href="index.html#work">← All work</a><a class="skip" href="#intro">Skip animation ↓</a></div>
+  <div class="sc-copy wrap">
+   <p class="client"><i aria-hidden="true"></i>Diageo via AND Digital · 2022 to 2023</p>
+   <div class="caps"><div class="cap" data-s="0"><p class="big">Four teams, one brand language.</p><p class="sm">I aligned objectives, brand rules and stakeholders across four Diageo engagements.</p></div><div class="cap" data-s="1"><p class="big">Poured in layers.</p><p class="sm">Static and motion directions explored in Adobe CC.</p></div><div class="cap" data-s="2"><p class="big">Refined until it landed.</p><p class="sm">A/B-style tissue reviews in Miro to tune resonance and pacing.</p></div></div>
+   <div class="ttl" data-s="3"><h1>Motion craft, brand systems and learning paths</h1><p class="sm">Scroll for the case study ↓</p></div>
+  </div>
+  <ol class="sc-steps wrap" aria-hidden="true"><li data-s="0">Scope</li><li data-s="1">Concepts</li><li data-s="2">Workshops</li><li data-s="3">Rollout</li><span class="bar"><i id="scBar"></i></span></ol>
+ </div>
+</section>
+<script>
+{const sec=document.getElementById('scrub');if(document.documentElement.classList.contains('scrubbing')&&sec){
+const N=+sec.dataset.frames,P=innerWidth<820?sec.dataset.mpath:sec.dataset.path,cv=document.getElementById('pump'),cx=cv.getContext('2d'),imgs=[],caps=sec.querySelectorAll('[data-s]'),bar=document.getElementById('scBar');
+const src=i=>P.replace('{:03d}',String(i).padStart(3,'0'));
+for(let i=0;i<N;i++)imgs.push(new Image());const order=[];for(let st of [8,4,2,1])for(let i=0;i<N;i+=st)if(!order.includes(i))order.push(i);order.push(N-1);order.forEach(i=>{const im=imgs[i];if(im.src)return;im.decoding='async';im.onload=()=>{if(Math.abs(i-cur)<8)draw(cur)};im.src=src(i)});
+let cur=0,W=0,H=0,TB=0;const stg=sec.querySelector('.stage'),copy=sec.querySelector('.sc-copy'),stepsEl=sec.querySelector('.sc-steps');
+function measure(){const st=stg.getBoundingClientRect().top;let b=0;copy.querySelectorAll('.client,.cap,.ttl').forEach(el=>{const r=el.getBoundingClientRect();b=Math.max(b,r.bottom-st)});TB=b;const sr=stepsEl.getBoundingClientRect();SB=sr.top-st-28}let SB=0;
+function size(){measure();const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=Math.round(W*d);cv.height=Math.round(H*d);cx.setTransform(d,0,0,d,0,0);draw(cur)}
+function draw(i){let im=imgs[i];if(!im||!im.complete||!im.naturalWidth){for(let d=1;d<N;d++){const a=imgs[i-d],b=imgs[i+d];if(a&&a.complete&&a.naturalWidth){im=a;break}if(b&&b.complete&&b.naturalWidth){im=b;break}}}if(!im||!im.naturalWidth)return;
+ const ar=16/9,wide=W/H>1.15;let h=wide?H*.8:W/ar,w=h*ar;if(w>W*1.05){w=W*1.05;h=w/ar}let x=(W-w)/2,y=wide?Math.min(H-h-56,H*.58-h/2):(H-h)/2+48;if(!wide){const top=TB+12,avail=Math.max(80,SB-top);h=Math.min(W/ar,avail);w=h*ar;x=(W-w)/2;y=top+(avail-h)/2}
+ cx.globalCompositeOperation='source-over';cx.clearRect(0,0,W,H);cx.imageSmoothingQuality='high';cx.drawImage(im,x,y,w,h);
+ cx.globalCompositeOperation='destination-in';let g=cx.createLinearGradient(x,0,x+w,0);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.1,'#000');g.addColorStop(.9,'#000');g.addColorStop(1,'rgba(0,0,0,0)');cx.fillStyle=g;cx.fillRect(0,0,W,H);
+ g=cx.createLinearGradient(0,y,0,y+h);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.08,'#000');g.addColorStop(.92,'#000');g.addColorStop(1,'rgba(0,0,0,0)');cx.fillStyle=g;cx.fillRect(0,0,W,H);cx.globalCompositeOperation='source-over'}
+function tick(){const r=sec.getBoundingClientRect(),run=sec.offsetHeight-innerHeight,p=Math.min(1,Math.max(0,-r.top/run)),a=Math.min(1,p/.8),f=Math.round(a*(N-1));
+ if(f!==cur){cur=f;draw(f)}const s=p<.22?0:p<.46?1:p<.8?2:3;caps.forEach(el=>el.classList.toggle('on',+el.dataset.s===s));bar.style.transform='scaleX('+p.toFixed(3)+')';if(innerWidth>=820){const k=Math.min(1,Math.max(0,(p-.66)/.18));cv.style.transform='translateX('+(k*k*(3-2*k)*21).toFixed(2)+'%)'}else cv.style.transform='';}
+let q=false;addEventListener('scroll',()=>{if(!q){q=true;requestAnimationFrame(()=>{q=false;tick()})}},{passive:true});addEventListener('resize',()=>{size();tick()});size();tick();
+}}
+</script>
+<section class="c-hero after-scrub" id="intro"><div class="wrap">
+  
+  
+  
   <div class="c-intro"><p>Across four engagements with different Diageo teams I made motion graphics, modular branded systems and structured learning pathways to drive technology adoption across a complex multi-brand organisation.</p>
   <dl class="meta"><dt>Role</dt><dd>Senior UX/UI Designer</dd><dt>Client</dt><dd>Diageo, via AND Digital</dd><dt>Teams</dt><dd>Website Transformation, Prometheus, Connected Data</dd><dt>Tools</dt><dd>Illustrator, Photoshop, After Effects, Miro, Contentful</dd></dl></div>
-  <div class="banner"><img src="img/diageo.webp" alt="Shelves of Diageo spirits bottles" fetchpriority="high"></div>
+  
 </div></section>
 <section class="stats" aria-label="Key facts"><div class="wrap"><div><b>4</b><span>agile engagements</span></div><div><b>9+</b><span>asset formats shipped</span></div><div><b>A/B</b><span>tissue-tested concepts in Miro</span></div><div><b>CMS</b><span>novice-to-expert Contentful learning pathway</span></div></div></section>
 <section class="band"><div class="wrap role">
