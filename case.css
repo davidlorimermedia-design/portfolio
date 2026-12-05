@@ -157,3 +157,17 @@ header{position:sticky;top:0;z-index:50;background:var(--paper);box-shadow:0 1px
 .scrub .stage>.wrap{width:100%}
 
 @media(max-width:820px){.scrubbing .scrub{height:210vh}}
+/* mobile: tighter type so story text and pump both fit */
+@media(max-width:820px){
+ .scrubbing .scrub .sc-top{padding-top:14px}
+ .scrubbing .scrub .sc-copy{top:44px}
+ .scrubbing .scrub .client{font-size:14px}
+ .scrubbing .scrub .caps{margin-top:8px}
+ .scrubbing .scrub .cap .big{font-size:clamp(21px,6vw,26px);line-height:1.12}
+ .scrubbing .scrub .sm{font-size:15px;margin-top:6px;line-height:1.4}
+ .scrubbing .scrub .ttl{top:22px}
+ .scrubbing .scrub .ttl h1{font-size:clamp(25px,7.2vw,34px);line-height:1.05;max-width:none}
+ .scrubbing .scrub .sc-steps{bottom:14px;font-size:12px}
+ .scrub .bar{top:-10px}
+}
+@media(max-width:820px) and (max-height:700px){.scrubbing .scrub .cap .sm{display:none}.scrubbing .scrub .ttl .sm{font-size:14px}}

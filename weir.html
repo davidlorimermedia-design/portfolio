@@ -35,10 +35,11 @@
 const N=+sec.dataset.frames,P=innerWidth<820?sec.dataset.mpath:sec.dataset.path,cv=document.getElementById('pump'),cx=cv.getContext('2d'),imgs=[],caps=sec.querySelectorAll('[data-s]'),bar=document.getElementById('scBar');
 const src=i=>P.replace('{:03d}',String(i).padStart(3,'0'));
 for(let i=0;i<N;i++)imgs.push(new Image());const order=[];for(let st of [8,4,2,1])for(let i=0;i<N;i+=st)if(!order.includes(i))order.push(i);order.push(N-1);order.forEach(i=>{const im=imgs[i];if(im.src)return;im.decoding='async';im.onload=()=>{if(Math.abs(i-cur)<8)draw(cur)};im.src=src(i)});
-let cur=0,W=0,H=0;
-function size(){const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=Math.round(W*d);cv.height=Math.round(H*d);cx.setTransform(d,0,0,d,0,0);draw(cur)}
+let cur=0,W=0,H=0,TB=0;const stg=sec.querySelector('.stage'),copy=sec.querySelector('.sc-copy'),stepsEl=sec.querySelector('.sc-steps');
+function measure(){const st=stg.getBoundingClientRect().top;let b=0;copy.querySelectorAll('.client,.cap,.ttl').forEach(el=>{const r=el.getBoundingClientRect();b=Math.max(b,r.bottom-st)});TB=b;const sr=stepsEl.getBoundingClientRect();SB=sr.top-st-28}let SB=0;
+function size(){measure();const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=Math.round(W*d);cv.height=Math.round(H*d);cx.setTransform(d,0,0,d,0,0);draw(cur)}
 function draw(i){let im=imgs[i];if(!im||!im.complete||!im.naturalWidth){for(let d=1;d<N;d++){const a=imgs[i-d],b=imgs[i+d];if(a&&a.complete&&a.naturalWidth){im=a;break}if(b&&b.complete&&b.naturalWidth){im=b;break}}}if(!im||!im.naturalWidth)return;
- const ar=16/9,wide=W/H>1.15;let h=wide?H*.8:W/ar,w=h*ar;if(w>W*1.05){w=W*1.05;h=w/ar}const x=(W-w)/2,y=wide?Math.min(H-h-56,H*.58-h/2):(H-h)/2+48;
+ const ar=16/9,wide=W/H>1.15;let h=wide?H*.8:W/ar,w=h*ar;if(w>W*1.05){w=W*1.05;h=w/ar}let x=(W-w)/2,y=wide?Math.min(H-h-56,H*.58-h/2):(H-h)/2+48;if(!wide){const top=TB+12,avail=Math.max(80,SB-top);h=Math.min(W/ar,avail);w=h*ar;x=(W-w)/2;y=top+(avail-h)/2}
  cx.globalCompositeOperation='source-over';cx.clearRect(0,0,W,H);cx.imageSmoothingQuality='high';cx.drawImage(im,x,y,w,h);
  cx.globalCompositeOperation='destination-in';let g=cx.createLinearGradient(x,0,x+w,0);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.1,'#000');g.addColorStop(.9,'#000');g.addColorStop(1,'rgba(0,0,0,0)');cx.fillStyle=g;cx.fillRect(0,0,W,H);
  g=cx.createLinearGradient(0,y,0,y+h);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.08,'#000');g.addColorStop(.92,'#000');g.addColorStop(1,'rgba(0,0,0,0)');cx.fillStyle=g;cx.fillRect(0,0,W,H);cx.globalCompositeOperation='source-over'}
