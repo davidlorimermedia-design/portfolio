@@ -81,7 +81,7 @@ header.lined{box-shadow:0 1px 0 var(--line)}
   <div class="wrap hd">
     <a class="mark" href="#main"><i aria-hidden="true"></i>David Lorimer</a>
     <nav class="nav" id="nav" aria-label="Main">
-      <a href="#glance">At a glance</a><a href="#story">Story</a><a href="#work">Work</a><a href="#kind-words">References</a><a href="#contact">Contact</a>
+      <a href="#glance">At a glance</a><a href="#career">Career</a><a href="#work">Work</a><a href="#kind-words">References</a><a href="#contact">Contact</a>
     </nav>
     <a class="btn pri" href="#contact">Get in touch</a>
     <button class="menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
@@ -156,7 +156,7 @@ header.lined{box-shadow:0 1px 0 var(--line)}
 </style>
 <section class="glance band" id="glance" aria-labelledby="glTitle">
   <div class="wrap">
-    <div class="gl-head"><h2 id="glTitle">At a glance</h2><a class="btn sec" href="#experience">Full experience ↓</a></div>
+    <div class="gl-head"><h2 id="glTitle">At a glance</h2><a class="btn sec" href="#career">Walk through my career ↓</a></div>
     <div class="gl">
       <div><h3>Now</h3><p class="big">Lead</p><p>Product Designer, UX/UI &amp; Accessibility Lead at The Weir Group, since 2024.</p></div>
       <div><h3>Experience</h3><p class="big">8+ yrs</p><p>Four companies across regulated industries, from 2018.</p></div>
@@ -169,41 +169,61 @@ header.lined{box-shadow:0 1px 0 var(--line)}
   </div>
 </section>
 
-<!-- ============ STORY ============ -->
+<!-- ============ CAREER: THE LINE ============ -->
 <style>
-.story-head{max-width:760px}
-.story-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);margin-top:64px}
-.vis{position:sticky;top:96px;height:calc(100svh - 128px);max-height:720px;border-radius:4px;overflow:hidden}
-.plate{position:absolute;inset:0;opacity:0;transition:opacity .5s;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(24px,3vw,40px)}
-.plate.on{opacity:1}
-.plate .yr{font-size:clamp(72px,9vw,140px);font-weight:500;letter-spacing:-.06em;line-height:.9}
-.plate .wd{font-family:var(--s);font-style:italic;font-size:clamp(22px,2.2vw,30px);line-height:1.25;max-width:18ch}
-.plate img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.plate .tag{position:relative;z-index:1;align-self:flex-start;background:var(--paper);color:var(--ink);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500}
-.pl-butter{background:var(--butter);color:var(--onpop)}.pl-cobalt{background:var(--cobalt);color:var(--oncobalt)}.pl-orange{background:var(--orange);color:var(--onpop)}
-.rail{position:absolute;right:20px;top:50%;translate:0 -50%;display:flex;flex-direction:column;gap:8px;z-index:2}
-.rail i{width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.35;display:block;transition:opacity .3s,transform .3s}.rail i.on{opacity:1;transform:scale(1.4)}
-.chap{min-height:78svh;display:flex;flex-direction:column;justify-content:center;padding:40px 0;border-top:1px solid var(--line)}
-.chap:first-child{border-top:0}
-.chap .when{font-size:15px;color:var(--ink2);display:flex;gap:10px;align-items:center}
-.chap .when i{width:12px;height:12px;border-radius:6px 6px 0 0;display:block}
-.chap h3{font-size:clamp(28px,3vw,40px);line-height:1.12;letter-spacing:-.025em;font-weight:500;margin-top:14px;text-wrap:balance}
-.chap h3 em{font-family:var(--s);font-weight:400}
-.chap p{margin-top:16px;color:var(--ink2);max-width:52ch}
-.chap .learn{margin-top:22px;padding-left:18px;border-left:3px solid var(--line);font-family:var(--s);font-style:italic;font-size:20px;line-height:1.4;color:var(--ink)}
-.chap .inl{display:none}
-@media(max-width:900px){.story-grid{grid-template-columns:1fr;margin-top:40px}.vis{display:none}.chap{min-height:0;padding:48px 0}
-.chap .inl{display:block;margin-bottom:24px;aspect-ratio:16/10;border-radius:4px;overflow:hidden;position:relative}.chap .inl .plate{opacity:1}}
+.car-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.car{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);margin-top:56px}
+.route{position:relative;padding-left:56px}
+.route .track,.route .fill{position:absolute;left:15px;top:8px;width:6px;border-radius:3px}
+.route .track{bottom:0;background:var(--line)}
+.route .fill{height:0;background-repeat:no-repeat}
+.stop{position:relative;padding:0 0 clamp(56px,7vw,96px)}
+.stop .node{position:absolute;left:-56px;top:2px;width:36px;height:36px;border-radius:50%;background:var(--paper);border:6px solid var(--line);transition:border-color .3s,background .3s,transform .3s}
+.stop.past .node{border-color:var(--c);background:var(--c)}
+.stop.here .node{border-color:var(--c);background:var(--paper);transform:scale(1.15)}
+.stop .when{font-size:15px;color:var(--ink2)}
+.stop h3{font-size:clamp(28px,3.2vw,44px);letter-spacing:-.035em;line-height:1.05;font-weight:500;margin-top:6px}
+.stop .ro{font-size:17px;margin-top:6px}
+.stop .tl{font-family:var(--s);font-style:italic;font-size:clamp(20px,2vw,26px);line-height:1.3;margin-top:22px}
+.stop .tx{color:var(--ink2);margin-top:12px;max-width:58ch}
+.stop .got{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;align-items:center}
+.stop .got>span:first-child{font-size:14px;color:var(--ink2);margin-right:4px}
+.stop .ph{margin-top:24px;border-radius:4px;overflow:hidden;aspect-ratio:16/9;max-width:560px}.stop .ph img{width:100%;height:100%;object-fit:cover}
+.stop .cs{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.stop .cs a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;text-decoration:none;font-weight:500;font-size:15px;background:var(--cb);color:var(--cf);transition:transform .2s}
+.stop .cs a:hover{transform:translateY(-2px)}
+.stop.last .node{border-style:dashed}
+.route .end{position:absolute;left:15px;bottom:0;height:96px;width:6px;background:repeating-linear-gradient(var(--paper) 0 8px,transparent 8px 16px)}
+/* ticket */
+.ticket{position:sticky;top:104px;align-self:start;background:var(--paper2);border-radius:4px;padding:28px;display:grid;gap:22px}
+.ticket .tt{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;color:var(--ink2);border-bottom:1.5px dashed var(--line);padding-bottom:16px}
+.ticket .tt b{color:var(--ink);font-weight:600}
+.tk-now{display:flex;gap:14px;align-items:center}
+.tk-now i{width:18px;height:18px;border-radius:50%;background:var(--c,var(--ink));flex:none;transition:background .3s}
+.tk-now span{font-size:clamp(22px,2vw,28px);font-weight:500;letter-spacing:-.02em;line-height:1.15}
+.tk-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.tk-row small{display:block;font-size:14px;color:var(--ink2)}.tk-row b{font-size:clamp(32px,3vw,44px);font-weight:500;letter-spacing:-.04em;line-height:1.1}
+.tk-sk small{display:block;font-size:14px;color:var(--ink2);margin-bottom:10px}
+.tk-sk div{display:flex;flex-wrap:wrap;gap:6px}
+.tk-sk span{font-size:13px;padding:4px 10px;border-radius:999px;background:var(--paper);border:1px solid var(--line);animation:pop .35s ease-out}
+.tk-sk span.new{background:var(--butter);border-color:var(--butter);color:var(--onpop)}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+@media(max-width:960px){.car{grid-template-columns:1fr}.ticket{display:none}}
+@media(max-width:520px){.route{padding-left:44px}.stop .node{left:-44px;width:28px;height:28px;border-width:5px}.route .track,.route .fill,.route .end{left:11px;width:5px}}
 </style>
-<section class="band" id="story" aria-labelledby="storyTitle">
+<section class="band" id="career" aria-labelledby="carTitle">
   <div class="wrap">
-    <div class="story-head">
-      <h2 id="storyTitle">From spreadsheets to the shop floor</h2>
-      <p class="lede">Eight years, four teams and one habit: going to where the work happens before designing the thing that supports it.</p>
+    <div class="car-head">
+      <div><h2 id="carTitle">One line, four stops</h2><p class="lede">Eight years from pension forms to mine sites. Scroll the route to see what I did at each stop, and what I picked up along the way.</p></div>
     </div>
-    <div class="story-grid">
-      <div class="vis" id="vis" aria-hidden="true"><div class="rail" id="rail"></div></div>
-      <div id="chapters"></div>
+    <div class="car">
+      <div class="route" id="route"><span class="track" aria-hidden="true"></span><span class="fill" id="routeFill" aria-hidden="true"></span><span class="end" aria-hidden="true"></span><div id="stops"></div></div>
+      <aside class="ticket" id="ticket" aria-label="Career summary so far">
+        <p class="tt"><span>Career so far</span><b id="tkStop">Stop 1 of 5</b></p>
+        <p class="tk-now"><i id="tkDot"></i><span id="tkName"></span></p>
+        <div class="tk-row"><div><small>Years in design</small><b id="tkYrs">0</b></div><div><small>Sectors</small><b id="tkSec">0</b></div></div>
+        <div class="tk-sk"><small>Skills collected</small><div id="tkSkills"></div></div>
+      </aside>
     </div>
   </div>
 </section>
@@ -230,7 +250,7 @@ header.lined{box-shadow:0 1px 0 var(--line)}
 </style>
 <section class="band" id="work" aria-labelledby="workTitle" style="padding-top:0">
   <div class="wrap">
-    <div class="work-head"><h2 id="workTitle">Selected work</h2><p class="lede" style="margin:0;max-width:44ch">Public summaries. Full case studies are under NDA and shared on request.</p></div>
+    <div class="work-head"><h2 id="workTitle">Selected work</h2><p class="lede" style="margin:0;max-width:44ch">Four full case studies, plus earlier work. Some details are simplified to respect client NDAs.</p></div>
     <div class="feat">
       <div class="viewer">
         <div class="tabs" role="tablist" aria-label="Field inspection app views" id="tabs"></div>
@@ -243,7 +263,7 @@ header.lined{box-shadow:0 1px 0 var(--line)}
         <p>I joined a lower-maturity team with fragmented processes. The work started before any interface: researching shop floors, mine sites and dealer workflows to set repeatable foundations and a clear product direction.</p>
         <p>That led to a native ESCO bucket and G.E.T. inspection app, now in global pilot with internal technician groups, alongside the global DLA tracker, the ESCO Dealer Resource Centre and Asset Intelligence.</p>
         <dl class="facts"><dt>Role</dt><dd>Lead designer, UX/UI &amp; accessibility</dd><dt>Platforms</dt><dd>Native iPad, web, Power Apps</dd><dt>Standard</dt><dd>WCAG 2.2, EAA</dd><dt>Status</dt><dd>Inspection app in global pilot</dd></dl>
-        <a class="btn pri" href="#contact" data-req="The Weir Group">Request the full case study</a>
+        <a class="btn pri" href="weir.html">Read the Weir case study →</a>
       </div>
     </div>
   </div>
@@ -272,6 +292,7 @@ header.lined{box-shadow:0 1px 0 var(--line)}
       <p class="lede">I scaled a rough, early library into a multi-brand system that squads build from in Figma and in code, optimised for MCP so AI tools can use it too.</p>
       <div class="ds-stats"><div><b>85+</b><span>components</span></div><div><b>Multi</b><span>brand tokens</span></div></div>
       <p class="tip" id="tip" aria-live="polite">Select a marker on the board to explore it.</p>
+      <a class="btn" href="weir.html#dls" style="border-color:currentColor;color:inherit">See DLS in the Weir case study →</a>
     </div>
     <div class="board" id="board"><img src="img/dls.webp" alt="DLS overview board showing typography, colour, buttons, form fields, dropdowns and notifications" width="1536" height="1024" loading="lazy"></div>
   </div>
@@ -280,7 +301,7 @@ header.lined{box-shadow:0 1px 0 var(--line)}
 <!-- ============ WORK: INDEX ============ -->
 <style>
 .idx{margin-top:48px;border-top:1.5px solid var(--ink)}
-.row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr) minmax(0,1fr) auto;gap:24px;align-items:center;width:100%;padding:24px 0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.row{text-decoration:none;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr) minmax(0,1fr) auto;gap:24px;align-items:center;width:100%;padding:24px 0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
 .row .cl{display:flex;gap:12px;align-items:center;font-size:clamp(22px,2.2vw,28px);font-weight:500;letter-spacing:-.02em}
 .row .cl i{width:14px;height:14px;border-radius:7px 7px 0 0;flex:none}
 .row .tt{font-size:17px}.row .yy{color:var(--ink2);font-size:15px}.row .ar{font-size:22px;transition:transform .2s}
@@ -301,26 +322,11 @@ dialog::backdrop{background:rgba(10,10,9,.6)}
 </style>
 <section class="band" aria-labelledby="idxTitle">
   <div class="wrap">
-    <h2 id="idxTitle">More projects</h2>
+    <h2 id="idxTitle">More case studies</h2>
     <div class="idx" id="idx"></div>
   </div>
   <div class="peek" id="peek" aria-hidden="true"><img alt="" id="peekImg"></div>
   <dialog id="dlg" aria-labelledby="dlgTitle"><div id="dlgBody"></div></dialog>
-</section>
-
-<!-- ============ EXPERIENCE ============ -->
-<style>
-.exp{margin-top:40px;border-top:1.5px solid var(--ink)}
-.exp details{border-bottom:1px solid var(--line)}
-.exp summary{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.4fr) auto 32px;gap:20px;align-items:center;padding:22px 0;cursor:pointer;list-style:none}
-.exp summary::-webkit-details-marker{display:none}
-.exp .co{font-size:clamp(20px,2vw,24px);font-weight:500;letter-spacing:-.015em}.exp .ro{font-size:16px}.exp .dt{color:var(--ink2);font-size:15px;white-space:nowrap}
-.exp .pl{font-size:24px;text-align:right;transition:transform .2s}.exp details[open] .pl{transform:rotate(45deg)}
-.exp .bd{padding:0 0 28px;max-width:72ch;color:var(--ink2)}.exp .bd div{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-@media(max-width:700px){.exp summary{grid-template-columns:minmax(0,1fr) 32px;row-gap:4px}.exp .ro,.exp .dt{grid-column:1}.exp .pl{grid-row:1/4;grid-column:2}}
-</style>
-<section class="band" id="experience" aria-labelledby="expTitle" style="padding-top:0">
-  <div class="wrap"><h2 id="expTitle">Experience</h2><div class="exp" id="exp"></div></div>
 </section>
 
 <!-- ============ TESTIMONIALS ============ -->
@@ -378,7 +384,7 @@ textarea{min-height:140px;resize:vertical}
       <form id="form" novalidate>
         <label>Your name<input name="name" id="fName" autocomplete="name" required></label>
         <label>Work email<input name="email" id="fEmail" type="email" autocomplete="email" required></label>
-        <label>What's it about?<select name="topic" id="fTopic"><option>A role I'm hiring for</option><option>Full case study request</option><option>Speaking or mentoring</option><option>Something else</option></select></label>
+        <label>What's it about?<select name="topic" id="fTopic"><option>A role I'm hiring for</option><option>A project on this site</option><option>Speaking or mentoring</option><option>Something else</option></select></label>
         <label>Message<textarea name="message" id="fMsg" required></textarea></label>
         <div><button class="btn pri" type="submit" id="fBtn">Send message</button></div>
         <p class="fmsg" id="fMsgOut" role="status"></p>
@@ -421,25 +427,39 @@ const nav=$('#nav'),mb=$('#menuBtn');
 mb.addEventListener('click',()=>{const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.textContent=o?'Close':'Menu'});
 nav.addEventListener('click',e=>{if(e.target.tagName==='A'&&nav.classList.contains('open')){nav.classList.remove('open');mb.setAttribute('aria-expanded','false');mb.textContent='Menu'}});
 
-/* ---------- story ---------- */
-const CH=[
- {yr:'2018',c:'butter',co:'Standard Life Aberdeen',ro:'UX Designer & Business Analyst',h:'Started between <em>design and data</em>',p:'A hybrid role: redesigning ISA sites and customer flows while digging into Power BI usage to see what people actually did. I wrote the team\'s first UX guidelines and process docs.',l:'Evidence first. Opinions are cheaper than usage data.',w:'ISA flows, Power BI and the first guidelines'},
- {yr:'2021',c:'cobalt',co:'Beeks Financial Cloud',ro:'Lead UX Designer',h:'First time <em>owning the whole product</em>',p:'At a fintech cloud scale-up I defined the product vision, set the foundational UX patterns and design library, and led the self-service enterprise customer portal from first sketch to launch.',l:'A library is a product too. It needs a roadmap and users.',w:'Patterns, a library and a portal from zero'},
- {yr:'2022',c:'img',img:'img/offshore.webp',tag:'TotalEnergies',co:'AND Digital',ro:'Senior UX/UI Designer',h:'Learning to <em>lead across squads</em>',p:'Consulting for tier-1 clients. For TotalEnergies I built an award-nominated atomic MUI design system and live reporting tools for offshore teams. For Diageo, motion work and learning paths across four squads. I mentored designers along the way.',l:'Systems scale people, not just pixels.'},
- {yr:'2024',c:'img',img:'img/site.webp',tag:'On site at Weir',co:'The Weir Group',ro:'Senior Product Designer, UX/UI & Accessibility Lead',h:'Taking design <em>to the mine site</em>',p:'Research now happens on shop floors and mine sites. It shaped DLS, an 85+ component system, and a native inspection app designed for gloves, glare and patchy signal, now in global pilot.',l:'If it doesn\'t work in the field, it doesn\'t work.'},
- {yr:'Next',c:'orange',co:'Your team?',ro:'Lead or senior product design',h:'The next chapter is <em>a harder problem</em>',p:'I\'m looking for complex, high-stakes products where research, systems and accessibility all matter, and a team to grow with.',l:'',w:'Complex products, real constraints, good people',cta:true}
-];
-const plate=(c,i)=>c.c==='img'?'<div class="plate" data-i="'+i+'"><img src="'+c.img+'" alt="" loading="lazy"><span class="tag">'+esc(c.tag)+'</span></div>'
- :'<div class="plate pl-'+c.c+'" data-i="'+i+'"><span class="yr">'+c.yr+'</span><span class="wd">'+esc(c.w)+'</span></div>';
-const vis=$('#vis');vis.insertAdjacentHTML('afterbegin',CH.map(plate).join(''));
-$('#rail').innerHTML=CH.map(()=>'<i></i>').join('');
-const dotc={butter:'var(--butter)',cobalt:'var(--cobalt)',orange:'var(--orange)',img:'var(--ink)'};
-$('#chapters').innerHTML=CH.map((c,i)=>'<article class="chap" data-i="'+i+'"><div class="inl">'+plate(c,i)+'</div><p class="when"><i style="background:'+dotc[c.c]+'"></i>'+c.yr+' · '+esc(c.co)+'</p><h3>'+c.h+'</h3><p>'+esc(c.p)+'</p>'+(c.l?'<p class="learn">'+esc(c.l)+'</p>':'')+(c.cta?'<p style="margin-top:24px"><a class="btn pri" href="#contact">Start the conversation</a></p>':'')+'<p class="sr">Role: '+esc(c.ro)+'</p></article>').join('');
-const plates=vis.querySelectorAll('.plate'),dots=$('#rail').children;
-function setCh(i){plates.forEach((p,k)=>p.classList.toggle('on',k===i));[...dots].forEach((d,k)=>d.classList.toggle('on',k===i));$('#rail').style.color=CH[i].c==='cobalt'?'var(--oncobalt)':CH[i].c==='img'?'#fff':'var(--onpop)'}
-setCh(0);
-const chObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setCh(+e.target.dataset.i)}),{rootMargin:'-45% 0px -45% 0px'});
-document.querySelectorAll('.chap').forEach(c=>chObs.observe(c));
+/* ---------- career line ---------- */
+const ST=[
+ {yr:'2018 – 2021',city:'Edinburgh',co:'Standard Life Aberdeen',ro:'UX Designer & Business Analyst',c:'var(--butter)',cf:'var(--onpop)',yrs:'3',tl:'Started between design and data.',
+  tx:'A hybrid role: redesigning ISA sites and customer flows while analysing Power BI usage to see what people actually did. I wrote the team’s UX guidelines and process documentation.',sk:['UX design','Business analysis','Power BI','UX guidelines'],sec:['Financial services']},
+ {yr:'2021 – 2022',city:'Glasgow',co:'Beeks Financial Cloud',ro:'Lead UX Designer',c:'var(--cobalt)',cf:'var(--oncobalt)',yrs:'4',tl:'First time owning the whole product.',
+  tx:'At a fintech cloud scale-up I defined the product vision, set the foundational UX patterns and design library, and led the self-service enterprise customer portal from first sketch to launch.',sk:['Product vision','Design library','0 to 1 launch'],sec:['Fintech']},
+ {yr:'2022 – 2024',city:'Edinburgh',co:'AND Digital',ro:'Senior UX/UI Designer',c:'var(--ink)',cf:'var(--paper)',yrs:'6',tl:'Learning to lead across squads.',
+  tx:'Consulting for tier-1 clients. I led design and discovery across multi-squad engagements, embedded design systems and research in agile delivery, and mentored squad designers.',sk:['Design systems','Motion','Journey mapping','Multi-squad leadership','Mentoring'],sec:['Energy','Drinks','Insurance & pensions'],
+  cs:[['TotalEnergies','totalenergies.html','var(--cobalt)','var(--oncobalt)'],['Royal London','royal-london.html','var(--butter)','var(--onpop)'],['Diageo','diageo.html','var(--orange)','var(--onpop)']]},
+ {yr:'2024 – now',city:'Glasgow',co:'The Weir Group',ro:'Senior Product Designer, UX/UI & Accessibility Lead',c:'var(--orange)',cf:'var(--onpop)',yrs:'8+',tl:'Taking design to the mine site.',
+  tx:'Research now happens on shop floors and mine sites. It shaped DLS, an 85+ component system, and a native inspection app now in global pilot. I’m also Weir’s primary accessibility consultant, writing standards, policy and training.',sk:['Native field apps','Field research','Accessibility policy','MCP & AI workflows'],sec:['Mining & industrial'],
+  img:['img/site.webp','David in hi-vis on a Weir factory floor'],cs:[['The Weir Group','weir.html','var(--orange)','var(--onpop)']]},
+ {last:true,yr:'Next stop',city:'',co:'Your team?',ro:'Lead or senior product design',c:'var(--line)',cf:'var(--ink)',yrs:'8+',tl:'Complex products, real constraints, good people.',
+  tx:'I’m looking for high-stakes products where research, systems and accessibility all matter, and a team to grow with.',sk:[],sec:[]}];
+$('#stops').innerHTML=ST.map((s,i)=>'<article class="stop'+(s.last?' last':'')+'" data-i="'+i+'" style="--c:'+s.c+'"><span class="node" aria-hidden="true"></span><p class="when">'+esc(s.yr)+(s.city?' · '+esc(s.city):'')+'</p><h3>'+esc(s.co)+'</h3><p class="ro">'+esc(s.ro)+'</p><p class="tl">'+esc(s.tl)+'</p><p class="tx">'+esc(s.tx)+'</p>'
+ +(s.sk.length?'<div class="got"><span>Picked up here</span>'+s.sk.map(k=>'<span class="pill">'+esc(k)+'</span>').join('')+'</div>':'')
+ +(s.img?'<div class="ph"><img src="'+s.img[0]+'" alt="'+esc(s.img[1])+'" loading="lazy"></div>':'')
+ +(s.cs?'<div class="cs">'+s.cs.map(c=>'<a href="'+c[1]+'" style="--cb:'+c[2]+';--cf:'+c[3]+'">'+esc(c[0])+' case study →</a>').join('')+'</div>':'')
+ +(s.last?'<p style="margin-top:22px"><a class="btn pri" href="#contact">Start the conversation</a></p>':'')+'</article>').join('');
+const stops=[...document.querySelectorAll('.stop')],fill=$('#routeFill'),route=$('#route');
+let cur=-1;
+function setStop(i){if(i===cur)return;cur=i;const s=ST[i];
+ stops.forEach((el,k)=>{el.classList.toggle('past',k<i);el.classList.toggle('here',k===i)});
+ $('#tkStop').textContent=s.last?'Next stop':'Stop '+(i+1)+' of 4';$('#tkName').textContent=s.co;$('#tkDot').style.background=s.c;$('#tkYrs').textContent=s.yrs;
+ const seen=ST.slice(0,i+1);$('#tkSec').textContent=new Set(seen.flatMap(x=>x.sec)).size;
+ $('#tkSkills').innerHTML=seen.flatMap((x,k)=>x.sk.map(n=>'<span'+(k===i?' class="new"':'')+'>'+esc(n)+'</span>')).join('')}
+setStop(0);
+const stObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setStop(+e.target.dataset.i)}),{rootMargin:'-40% 0px -55% 0px'});
+stops.forEach(s=>stObs.observe(s));
+let ticking=false;
+function grad(){const H=route.offsetHeight,o=stops.map(el=>el.offsetTop);let g=[];ST.forEach((x,k)=>{const a=o[k]/H*100,b=(k+1<o.length?o[k+1]:H)/H*100;g.push((x.last?'var(--ink2)':x.c)+' '+a.toFixed(2)+'% '+b.toFixed(2)+'%')});fill.style.backgroundImage='linear-gradient('+g.join(',')+')';fill.style.backgroundSize='100% '+H+'px'}
+function prog(){ticking=false;const r=route.getBoundingClientRect(),mid=innerHeight*.45;fill.style.height=Math.max(0,Math.min(r.height-8,mid-r.top))+'px'}
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(prog)}},{passive:true});addEventListener('resize',()=>{grad();prog()});grad();prog();addEventListener('load',grad);
 
 /* ---------- featured viewer ---------- */
 const V=[
@@ -469,34 +489,24 @@ hs.forEach((b,i)=>b.addEventListener('click',()=>{const was=b.getAttribute('aria
 
 /* ---------- index + dialog ---------- */
 const P=[
- {cl:'TotalEnergies',via:'via AND Digital',yy:'2023',c:'cobalt',img:'img/offshore.webp',t:'MUI design system and field reporting',s:'Built an award-nominated atomic MUI design system, set up QA workflows, and shipped mobile and desktop prototypes for offshore live reporting and Smart Room operations.',tags:['Atomic MUI system','Mobile & desktop','Live reporting','UX maturity & QA']},
- {cl:'Diageo',via:'via AND Digital',yy:'2022–23',c:'butter',img:'img/diageo.webp',t:'Motion craft, brand systems and learning paths',s:'Crafted motion graphics, modular branded systems and Contentful learning pathways across four multi-squad engagements to speed up global platform adoption.',tags:['Motion','Adobe CC','Contentful','Workshops']},
- {cl:'Royal London',via:'',yy:'2023',c:'orange',img:'img/royal.webp',t:'Customer journey architecture and opportunity scoring',s:'Brought pensions, protection and wealth squads together around a macro-to-transactional journey taxonomy in TheyDo, with an evidence-led opportunity scoring framework.',tags:['CX strategy','Journey mapping','TheyDo','Opportunity scoring']},
- {cl:'Weir · Asset Intelligence',via:'',yy:'2024–',c:'orange',img:'img/pump.webp',t:'Telemetry for Warman slurry pumps',s:'UX for the Customer Asset Intelligence Platform, turning Warman pump telemetry into something engineers and customers can act on.',tags:['Industrial IoT','Dashboards','Accessibility']},
- {cl:'Beeks Financial Cloud',via:'',yy:'2021–22',c:'cobalt',img:'',t:'Self-service enterprise customer portal',s:'Defined the product vision, set foundational UX patterns and a design library, and led the end-to-end creation and launch of the self-service enterprise customer portal.',tags:['Fintech','0 to 1','Design library']}];
+ {cl:'TotalEnergies',yy:'2023',c:'cobalt',img:'img/offshore.webp',t:'Atomic MUI design system and offshore field reporting',href:'totalenergies.html'},
+ {cl:'Royal London',yy:'2023',c:'butter',img:'img/royal.webp',t:'Customer journey architecture and opportunity scoring',href:'royal-london.html'},
+ {cl:'Diageo',yy:'2022–23',c:'orange',img:'img/diageo.webp',t:'Motion craft, brand systems and learning paths',href:'diageo.html'},
+ {cl:'Beeks Financial Cloud',yy:'2021–22',c:'cobalt',img:'',t:'Self-service enterprise customer portal',s:'Defined the product vision, set foundational UX patterns and a design library, and led the end-to-end creation and launch of the self-service enterprise customer portal.',tags:['Fintech','0 to 1','Design library']}];
 const col=c=>'var(--'+c+')',onc=c=>c==='cobalt'?'var(--oncobalt)':'var(--onpop)';
-$('#idx').innerHTML=P.map((p,i)=>'<button type="button" class="row" data-i="'+i+'" aria-haspopup="dialog">'+(p.img?'<img class="th" src="'+p.img+'" alt="" loading="lazy">':'<span class="th" style="background:'+col(p.c)+'"></span>')+'<span class="cl"><i style="background:'+col(p.c)+'"></i>'+esc(p.cl)+'</span><span class="tt">'+esc(p.t)+'</span><span class="yy">'+esc(p.yy)+'</span><span class="ar" aria-hidden="true">→</span></button>').join('');
+const rowIn=p=>(p.img?'<img class="th" src="'+p.img+'" alt="" loading="lazy">':'<span class="th" style="background:'+col(p.c)+'"></span>')+'<span class="cl"><i style="background:'+col(p.c)+'"></i>'+esc(p.cl)+'</span><span class="tt">'+esc(p.t)+'</span><span class="yy">'+esc(p.yy)+(p.href?' · Case study':' · Summary')+'</span><span class="ar" aria-hidden="true">'+(p.href?'→':'+')+'</span>';
+$('#idx').innerHTML=P.map((p,i)=>p.href?'<a class="row" data-i="'+i+'" href="'+p.href+'">'+rowIn(p)+'</a>':'<button type="button" class="row" data-i="'+i+'" aria-haspopup="dialog">'+rowIn(p)+'</button>').join('');
 const peek=$('#peek'),pimg=$('#peekImg');
 document.querySelectorAll('.row').forEach(r=>{const p=P[r.dataset.i];
  r.addEventListener('mouseenter',()=>{if(!p.img)return;pimg.src=p.img;peek.classList.add('on')});
  r.addEventListener('mouseleave',()=>peek.classList.remove('on'));
  r.addEventListener('mousemove',e=>{peek.style.left=(e.clientX+24)+'px';peek.style.top=(e.clientY-120)+'px'});
- r.addEventListener('click',()=>openDlg(p))});
+ if(!p.href)r.addEventListener('click',()=>openDlg(p))});
 const dlg=$('#dlg');
 function openDlg(p){peek.classList.remove('on');
- $('#dlgBody').innerHTML=(p.img?'<img class="dlg-img" src="'+p.img+'" alt="">':'<div class="dlg-tile" style="background:'+col(p.c)+';color:'+onc(p.c)+'">'+esc(p.cl)+'</div>')+'<div class="dlg-b"><p style="margin:0;font-size:15px">'+esc(p.cl)+(p.via?' '+esc(p.via):'')+' · '+esc(p.yy)+'</p><h3 id="dlgTitle">'+esc(p.t)+'</h3><p>'+esc(p.s)+'</p><div class="tags">'+p.tags.map(t=>'<span class="pill">'+esc(t)+'</span>').join('')+'</div><div class="acts"><a class="btn pri" href="#contact" data-req="'+esc(p.cl)+'">Request the full case study</a><button class="btn sec" type="button" id="dlgClose">Close</button></div></div>';
+ $('#dlgBody').innerHTML='<div class="dlg-tile" style="background:'+col(p.c)+';color:'+onc(p.c)+'">'+esc(p.cl)+'</div><div class="dlg-b"><p style="margin:0;font-size:15px">'+esc(p.cl)+' · '+esc(p.yy)+'</p><h3 id="dlgTitle">'+esc(p.t)+'</h3><p>'+esc(p.s)+'</p><div class="tags">'+p.tags.map(t=>'<span class="pill">'+esc(t)+'</span>').join('')+'</div><div class="acts"><a class="btn pri" href="#contact" data-req="'+esc(p.cl)+'">Ask David about this project</a><button class="btn sec" type="button" id="dlgClose">Close</button></div></div>';
  dlg.showModal();$('#dlgClose').focus();$('#dlgClose').addEventListener('click',()=>dlg.close())}
-dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();const a=e.target.closest('[data-req]');if(a){reqCase(a.dataset.req);dlg.close()}});
-function reqCase(name){$('#fTopic').value='Full case study request';if(!$('#fMsg').value)$('#fMsg').value='Hi David, I\'d like to see the full '+name+' case study.'}
-document.querySelectorAll('.fx [data-req]').forEach(a=>a.addEventListener('click',()=>reqCase(a.dataset.req)));
-
-/* ---------- experience ---------- */
-const E=[
- {co:'The Weir Group',ro:'Senior Product Designer, UX/UI & Accessibility Lead',dt:'2024 – now',d:'Leading product design across native mobile apps and connected platforms, connecting research, product vision, AI-assisted workflows, a multi-brand design system and engineering. Primary accessibility consultant, writing standards, policy and training.',t:['Native apps','Design systems','Accessibility policy','Design-to-code']},
- {co:'AND Digital',ro:'Senior UX/UI Designer',dt:'2022 – 2024',d:'Led cross-functional design and discovery across multi-squad engagements for TotalEnergies, Diageo and other tier-1 clients. Embedded design systems and research into agile delivery, and mentored squad designers.',t:['Multi-squad','Design systems','Motion','Mentoring']},
- {co:'Beeks Financial Cloud',ro:'Lead UX Designer',dt:'2021 – 2022',d:'Defined the product vision, set foundational UX patterns and libraries, and launched the self-service enterprise customer portal.',t:['Fintech','Customer portal','Design library']},
- {co:'Standard Life Aberdeen',ro:'UX Designer & Business Analyst',dt:'2018 – 2021',d:'Redesigned ISA sites and customer flows, analysed Power BI usage, and set up UX guidelines and process documentation.',t:['ISA flows','Power BI','Guidelines']}];
-$('#exp').innerHTML=E.map((e,i)=>'<details'+(i?'':' open')+'><summary><span class="co">'+esc(e.co)+'</span><span class="ro">'+esc(e.ro)+'</span><span class="dt">'+esc(e.dt)+'</span><span class="pl" aria-hidden="true">+</span></summary><div class="bd"><p>'+esc(e.d)+'</p><div>'+e.t.map(t=>'<span class="pill">'+esc(t)+'</span>').join('')+'</div></div></details>').join('');
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();const a=e.target.closest('[data-req]');if(a){$('#fTopic').value='Something else';if(!$('#fMsg').value)$('#fMsg').value='Hi David, I\'d like to hear more about your '+a.dataset.req+' work.';dlg.close()}});
 
 /* ---------- testimonials ---------- */
 const Q=[
