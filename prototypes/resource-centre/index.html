@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dealer resource centre — demo prototype</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* NDA-safe concept demo: fictional dealer, products and courses. Designed for 1280×800. */
+:root{--bg:#F4F5F7;--card:#fff;--ink:#121620;--mute:#5A6272;--line:#E2E5EB;--brand:#0B3D91;--acc:#F2A900}
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);height:100vh;overflow:hidden;-webkit-font-smoothing:antialiased}
+button,input{font:inherit}button{cursor:pointer}
+.top{height:58px;background:var(--brand);color:#fff;display:flex;align-items:center;gap:26px;padding:0 24px}
+.top b{font-weight:600;letter-spacing:.02em}.top nav{display:flex;gap:4px}.top nav button{background:none;border:0;color:#C9D6F2;padding:8px 12px;border-radius:6px}
+.top nav button[aria-current=true]{color:#fff;background:rgba(255,255,255,.12)}.top .sp{flex:1}.top .me{font-size:13px;color:#C9D6F2}
+.hero{background:linear-gradient(90deg,#0B3D91,#164FB0);color:#fff;padding:20px 24px;display:flex;gap:28px;align-items:center}
+.hero h1{margin:0;font-size:24px;font-weight:600}.hero p{margin:4px 0 0;color:#C9D6F2}
+.stat{background:rgba(255,255,255,.1);border-radius:10px;padding:10px 16px;min-width:150px}.stat span{font-size:12px;color:#C9D6F2}.stat b{display:block;font-size:20px}
+.lvl{height:6px;background:rgba(255,255,255,.2);border-radius:3px;margin-top:6px;overflow:hidden}.lvl i{display:block;height:100%;background:var(--acc);transition:width .4s}
+.body{display:grid;grid-template-columns:220px 1fr;height:calc(100% - 58px - 96px)}
+.filters{background:var(--card);border-right:1px solid var(--line);padding:18px;overflow:auto}
+.filters h3{margin:0 0 10px;font-size:13px;color:var(--mute);font-weight:600}.filters label{display:flex;gap:8px;align-items:center;padding:6px 0}
+.filters input[type=checkbox]{width:18px;height:18px;accent-color:var(--brand)}
+.list{padding:18px 22px;overflow:auto}
+.bar{display:flex;gap:10px;margin-bottom:14px;align-items:center}.bar input{flex:1;height:40px;border:1.5px solid var(--line);border-radius:8px;padding:0 12px;background:#fff}
+.bar span{color:var(--mute);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.course{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-align:left;padding:0;display:flex;flex-direction:column}
+.course:hover{border-color:var(--brand)}
+.th{height:92px;display:flex;align-items:flex-end;padding:10px;color:#fff;font-weight:600;font-size:12px}
+.course .in{padding:12px;display:grid;gap:6px}.course b{font-size:15px}.course .m{font-size:12px;color:var(--mute)}
+.pb{height:5px;background:var(--line);border-radius:3px;overflow:hidden}.pb i{display:block;height:100%;background:var(--brand)}
+.detail{padding:22px;overflow:auto;display:none}.detail.on{display:block}
+.back{border:0;background:none;color:var(--brand);font-weight:500;padding:0;margin-bottom:12px}
+.mods{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-top:14px;max-width:760px}
+.mod{display:flex;gap:12px;align-items:center;padding:12px 16px;border-top:1px solid var(--line)}.mod:first-child{border:0}
+.mod .ck{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:13px;flex:none}
+.mod.done .ck{background:#1E7F4F;border-color:#1E7F4F;color:#fff}.mod .t{flex:1}.mod .t span{display:block;font-size:12px;color:var(--mute)}
+.btn{height:36px;border-radius:8px;border:0;background:var(--brand);color:#fff;font-weight:600;padding:0 14px}.btn.sec{background:#E8EEFA;color:var(--brand)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,100px);background:#121620;color:#fff;padding:11px 16px;border-radius:10px;transition:transform .3s}.toast.on{transform:translate(-50%,0)}
+.demo{position:fixed;right:10px;bottom:6px;font-size:11px;color:#8A92A2}
+</style></head><body>
+<div class="top"><b>DEALER HUB</b><nav aria-label="Sections"><button>Home</button><button>Content library</button><button aria-current="true">Training</button><button>Marketing expenses</button><button>Support</button></nav><span class="sp"></span><span class="me">Northline Equipment (demo)</span></div>
+<div class="hero"><div><h1>Training library</h1><p>Product training for every new release, at your own pace.</p></div><span style="flex:1"></span><div class="stat"><span>Your points</span><b id="pts">1,450</b></div><div class="stat"><span>Level</span><b id="lv">Silver</b><div class="lvl"><i id="lvb" style="width:58%"></i></div></div></div>
+<div class="body">
+ <aside class="filters"><h3>Application</h3><div id="fa"></div><h3 style="margin-top:16px">Product type</h3><div id="fp"></div></aside>
+ <div style="overflow:hidden;position:relative">
+  <section class="list" id="list"><div class="bar"><input id="q" placeholder="Search courses" aria-label="Search courses"><span id="n"></span></div><div class="grid" id="grid"></div></section>
+  <section class="detail" id="detail"></section>
+ </div>
+</div>
+<div class="toast" id="toast" role="status"></div><span class="demo">Concept demo · fictional data</span>
+<script>
+{
+const $=s=>document.querySelector(s);
+const K=[
+ {t:'Ground-engaging tools: the basics',a:'Mining',p:'Teeth & adaptors',c:'#0B3D91',m:['What GET does','Reading wear patterns','Choosing a tooth profile','Quiz'],d:1},
+ {t:'New bucket series launch',a:'Mining',p:'Buckets',c:'#7A2E8E',m:['What’s new','Sizing guide','Talking to customers'],d:0},
+ {t:'Safe tooth replacement',a:'Construction',p:'Teeth & adaptors',c:'#B4441B',m:['Tools you need','Step-by-step','Common mistakes','Quiz'],d:2},
+ {t:'Wear parts for quarries',a:'Quarrying',p:'Wear parts',c:'#0E7C86',m:['Quarry conditions','Product match','Case examples'],d:0},
+ {t:'Selling lifecycle value',a:'Mining',p:'Buckets',c:'#3D5A80',m:['Total cost of ownership','Objection handling','Role play'],d:1},
+ {t:'Shroud systems explained',a:'Construction',p:'Wear parts',c:'#5B6B00',m:['How shrouds protect','Fitting','Inspection'],d:0}];
+let pts=1450;const sel={a:new Set(),p:new Set()};
+const uniq=k=>[...new Set(K.map(x=>x[k]))];
+['a','p'].forEach(k=>{$('#f'+k).innerHTML=uniq(k).map(v=>`<label><input type="checkbox" value="${v}" data-k="${k}">${v}</label>`).join('')});
+document.querySelectorAll('.filters input').forEach(i=>i.onchange=()=>{i.checked?sel[i.dataset.k].add(i.value):sel[i.dataset.k].delete(i.value);grid()});
+$('#q').oninput=grid;
+function grid(){const q=$('#q').value.toLowerCase();const r=K.map((c,i)=>({...c,i})).filter(c=>(!sel.a.size||sel.a.has(c.a))&&(!sel.p.size||sel.p.has(c.p))&&c.t.toLowerCase().includes(q));
+ $('#n').textContent=r.length+' courses';
+ $('#grid').innerHTML=r.map(c=>`<button class="course" data-i="${c.i}"><span class="th" style="background:linear-gradient(135deg,${c.c},${c.c}bb)">${c.a} · ${c.p}</span><span class="in"><b>${c.t}</b><span class="m">${c.m.length} modules · ${c.d? c.d+' done':'Not started'}</span><span class="pb"><i style="width:${c.d/c.m.length*100}%"></i></span></span></button>`).join('')||'<p class="m">No courses match. Try clearing a filter.</p>';
+ document.querySelectorAll('.course').forEach(b=>b.onclick=()=>open(+b.dataset.i))}
+function open(i){const c=K[i];$('#list').style.display='none';const d=$('#detail');d.classList.add('on');
+ d.innerHTML=`<button class="back" id="bk">‹ All courses</button><h2 style="margin:0;font-size:22px">${c.t}</h2><p class="m" style="color:var(--mute);margin:4px 0 0">${c.a} · ${c.p} · ${c.d} of ${c.m.length} modules complete</p><div class="mods">${c.m.map((m,k)=>`<div class="mod ${k<c.d?'done':''}"><span class="ck">${k<c.d?'✓':k+1}</span><span class="t">${m}<span>${k<c.d?'Completed':'About 5 minutes'}</span></span>${k===c.d?`<button class="btn" data-k="${k}">Complete module</button>`:''}</div>`).join('')}</div>`;
+ $('#bk').onclick=()=>{d.classList.remove('on');$('#list').style.display='';grid()};
+ const b=d.querySelector('[data-k]');if(b)b.onclick=()=>{c.d++;pts+=50;$('#pts').textContent=pts.toLocaleString('en-GB');const pc=Math.min(100,58+(pts-1450)/10);$('#lvb').style.width=pc+'%';if(pc>=100)$('#lv').textContent='Gold';toast(c.d===c.m.length?'Course complete · +50 points':'+50 points');open(i)}}
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2000)}
+grid();
+}
+</script></body></html>

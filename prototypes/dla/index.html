@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Action tracker — demo prototype</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* NDA-safe concept demo: fictional sites, people and issues. Designed for 1280×800. */
+:root{--bg:#F5F5F8;--card:#fff;--ink:#16161D;--mute:#5E6070;--line:#E3E3EA;--brand:#5B2BD8;--saf:#D0402B;--qua:#0E7C86;--del:#7A3FD1;--cost:#B07A00}
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);height:100vh;overflow:hidden;-webkit-font-smoothing:antialiased}
+button,select,input,textarea{font:inherit}button{cursor:pointer}
+.top{height:60px;display:flex;align-items:center;gap:14px;padding:0 20px;background:var(--card);border-bottom:1px solid var(--line)}
+.top h1{font-size:18px;margin:0;font-weight:600}.sp{flex:1}
+select{height:40px;border:1.5px solid var(--line);border-radius:8px;padding:0 10px;background:#fff}
+.btn{height:40px;border:0;border-radius:8px;background:var(--brand);color:#fff;font-weight:600;padding:0 16px}
+.btn.sec{background:#EFEAFD;color:var(--brand)}
+.tier{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute)}
+.sub{display:flex;gap:10px;padding:12px 20px;color:var(--mute);font-size:13px;align-items:center}
+.sub b{color:var(--ink)}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:0 20px 20px;height:calc(100% - 108px)}
+.col{background:#ECECF2;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px;overflow:auto}
+.col h2{font-size:14px;margin:2px 4px 4px;display:flex;justify-content:space-between;font-weight:600}
+.card{background:var(--card);border-radius:10px;padding:12px;border:1px solid var(--line);display:grid;gap:8px}
+.tags{display:flex;gap:6px;flex-wrap:wrap}.tag{font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;color:#fff}
+.t-Safety{background:var(--saf)}.t-Quality{background:var(--qua)}.t-Delivery{background:var(--del)}.t-Cost{background:var(--cost)}
+.pri{font-size:12px;padding:2px 8px;border-radius:999px;background:#F1F1F5;color:var(--mute)}.esc{font-size:12px;padding:2px 8px;border-radius:999px;background:#FDECEA;color:#9B2C1C;font-weight:600}
+.card b{font-weight:600}.meta{font-size:12px;color:var(--mute)}
+.acts{display:flex;gap:6px}.acts button{height:32px;border-radius:7px;border:1.5px solid var(--line);background:#fff;padding:0 10px;font-size:13px}
+.acts button:hover{border-color:var(--brand);color:var(--brand)}
+dialog{border:0;border-radius:14px;padding:22px;width:440px;box-shadow:0 30px 60px -20px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(20,20,30,.4)}
+dialog h3{margin:0 0 14px;font-size:18px}
+dialog label{display:grid;gap:6px;margin-bottom:12px;font-weight:500;font-size:13px}
+dialog input,dialog textarea,dialog select{width:100%;border:1.5px solid var(--line);border-radius:8px;padding:9px 10px}
+.rule{font-size:12px;color:var(--mute);background:#F6F3FF;border-radius:8px;padding:8px 10px;margin-bottom:12px}
+.row{display:flex;gap:8px;justify-content:flex-end}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,100px);background:#16161D;color:#fff;padding:11px 16px;border-radius:10px;transition:transform .3s}.toast.on{transform:translate(-50%,0)}
+.demo{position:fixed;right:10px;bottom:6px;font-size:11px;color:#8A8C9C}
+</style></head><body>
+<div class="top"><h1>Action tracker</h1><span class="tier">Viewing as <select id="tier" aria-label="Your tier"><option value="1">Tier 1 · Team lead</option><option value="2">Tier 2 · Area manager</option><option value="3">Tier 3 · Site manager</option></select></span><span class="sp"></span><select id="cat" aria-label="Filter by category"><option value="">All categories</option><option>Safety</option><option>Quality</option><option>Delivery</option><option>Cost</option></select><button class="btn" id="new">+ Report issue</button></div>
+<div class="sub">Region <b>EMEA (demo)</b> · Site <b>Plant 3</b> · Daily meeting <b>08:30</b> · <span id="cnt"></span></div>
+<div class="board" id="board"></div>
+<dialog id="dlg"><form method="dialog" id="f"><h3>Report an issue</h3>
+ <label>Category<select id="fc"><option>Safety</option><option>Quality</option><option>Delivery</option><option>Cost</option></select></label>
+ <label>What's the issue?<input id="ft" required placeholder="e.g. Coolant leak at lathe 4"></label>
+ <label>Assign owner<select id="fo"></select></label>
+ <p class="rule" id="rule"></p>
+ <div class="row"><button class="btn sec" value="cancel" type="button" id="cancel">Cancel</button><button class="btn" id="add">Add to board</button></div></form></dialog>
+<div class="toast" id="toast" role="status"></div><span class="demo">Concept demo · fictional data</span>
+<script>
+{
+const $=s=>document.querySelector(s);
+const P={1:['Ana (Cell A)','Ben (Cell B)'],2:['Ana (Cell A)','Ben (Cell B)','Chloe (Machining)','Dev (Assembly)'],3:['Ana (Cell A)','Ben (Cell B)','Chloe (Machining)','Dev (Assembly)','Eva (Quality lead)','Finn (Logistics lead)']};
+let id=6,C=[
+ {id:1,c:'Safety',t:'Walkway marking worn by press 2',o:'Ana (Cell A)',p:'High',s:0,e:0},
+ {id:2,c:'Quality',t:'Casting porosity on batch 118',o:'Chloe (Machining)',p:'High',s:1,e:1},
+ {id:3,c:'Delivery',t:'Liner order waiting on inspection',o:'Dev (Assembly)',p:'Medium',s:0,e:0},
+ {id:4,c:'Cost',t:'Scrap rate up on line 2',o:'Ben (Cell B)',p:'Low',s:1,e:0},
+ {id:5,c:'Quality',t:'Gauge calibration overdue',o:'Ana (Cell A)',p:'Medium',s:2,e:0}];
+const S=['To do','In progress','Complete'];
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function render(){const f=$('#cat').value,tier=+$('#tier').value;
+ $('#board').innerHTML=S.map((n,si)=>{const cs=C.filter(c=>c.s===si&&(!f||c.c===f));return `<section class="col" aria-label="${n}"><h2>${n}<span>${cs.length}</span></h2>${cs.map(c=>`<article class="card"><div class="tags"><span class="tag t-${c.c}">${c.c}</span><span class="pri">${c.p}</span>${c.e?`<span class="esc">Escalated to tier ${c.e+1}</span>`:''}</div><b>${esc(c.t)}</b><span class="meta">Owner: ${esc(c.o)}</span><div class="acts">${si<2?`<button data-a="mv" data-id="${c.id}">${si?'Mark complete':'Start'}</button>`:''}${si<2&&c.e<2&&tier>c.e?`<button data-a="es" data-id="${c.id}">Escalate</button>`:''}</div></article>`).join('')||'<p class="meta" style="margin:4px">Nothing here</p>'}</section>`}).join('');
+ $('#cnt').textContent=C.filter(c=>c.s<2).length+' open actions'}
+$('#board').onclick=e=>{const b=e.target.closest('button');if(!b)return;const c=C.find(x=>x.id==b.dataset.id);
+ if(b.dataset.a==='mv'){c.s++;toast(c.s===2?'Action closed':'Action started')}else{c.e++;toast('Escalated to tier '+(c.e+1)+' for the next meeting')}render()};
+function owners(){const t=+$('#tier').value;$('#fo').innerHTML=P[t].map(p=>`<option>${p}</option>`).join('');
+ $('#rule').textContent=`Tier ${t} can assign to ${P[t].length} people. The higher your tier, the more people you can assign actions to.`}
+$('#tier').onchange=()=>{owners();render();toast('Now viewing as '+$('#tier').selectedOptions[0].text)};$('#cat').onchange=render;
+$('#new').onclick=()=>{owners();$('#ft').value='';$('#dlg').showModal();$('#ft').focus()};$('#cancel').onclick=()=>$('#dlg').close();
+$('#f').onsubmit=e=>{const t=$('#ft').value.trim();if(!t){e.preventDefault();$('#ft').focus();return}C.unshift({id:id++,c:$('#fc').value,t,o:$('#fo').value,p:'Medium',s:0,e:0});render();toast('Issue added to To do')};
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2000)}
+render();
+}
+</script></body></html>
