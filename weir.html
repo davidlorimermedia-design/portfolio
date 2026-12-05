@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&family=Gelasio:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="case.css">
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('scrubbing')</script>
 </head>
 <body class="">
 <header><div class="wrap hd">
@@ -16,13 +17,43 @@
   <nav aria-label="Main"><a class="hide-s" href="index.html#work">Work</a><a class="hide-s" href="index.html#career">Career</a><a class="btn pri" href="index.html#contact">Get in touch</a></nav>
 </div></header>
 <main>
-<section class="c-hero"><div class="wrap">
-  <a class="back" href="index.html#work">← All work</a>
-  <p class="client"><i aria-hidden="true"></i>The Weir Group · 2024 to now</p>
-  <h1>Industrial apps, field tools and a design system to hold them together</h1>
+<section class="scrub" id="scrub" aria-label="The Weir Group: from parts to one system" data-frames="64" data-path="img/pump/f{:02d}.webp">
+ <div class="stage">
+  <canvas id="pump" aria-hidden="true"></canvas>
+  <img class="still" src="img/pump/f63.webp" alt="Warman slurry pump, fully assembled" width="960" height="540">
+  <div class="sc-top wrap"><a class="back" href="index.html#work">← All work</a><a class="skip" href="#intro">Skip animation ↓</a></div>
+  <div class="sc-copy wrap">
+   <p class="client"><i aria-hidden="true"></i>The Weir Group · 2024 to now</p>
+   <div class="caps"><div class="cap" data-s="0"><p class="big">Lots of good parts. No shared system.</p><p class="sm">I joined a lower-maturity team with fragmented processes and a rough design library.</p></div><div class="cap" data-s="1"><p class="big">Research before pixels.</p><p class="sm">Shop floors, mine sites and dealer workflows across LATAM, APAC, NAM and EMEA.</p></div><div class="cap" data-s="2"><p class="big">Shared foundations.</p><p class="sm">A design system grown to 85+ components for web, native and industrial apps.</p></div></div>
+   <div class="ttl" data-s="3"><h1>Industrial apps, field tools and a design system to hold them together</h1><p class="sm">Scroll for the case study ↓</p></div>
+  </div>
+  <ol class="sc-steps wrap" aria-hidden="true"><li data-s="0">Parts</li><li data-s="1">Research</li><li data-s="2">Foundations</li><li data-s="3">One system</li><span class="bar"><i id="scBar"></i></span></ol>
+ </div>
+</section>
+<script>
+{const sec=document.getElementById('scrub');if(document.documentElement.classList.contains('scrubbing')&&sec){
+const N=+sec.dataset.frames,P=sec.dataset.path,cv=document.getElementById('pump'),cx=cv.getContext('2d'),imgs=[],caps=sec.querySelectorAll('[data-s]'),bar=document.getElementById('scBar');
+const src=i=>P.replace('{:02d}',String(i).padStart(2,'0'));
+for(let i=0;i<N;i++){const im=new Image();im.decoding='async';im.src=src(i);im.onload=()=>{if(i===cur)draw(cur)};imgs.push(im)}
+let cur=0,W=0,H=0;
+function size(){const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=Math.round(W*d);cv.height=Math.round(H*d);cx.setTransform(d,0,0,d,0,0);draw(cur)}
+function draw(i){let im=imgs[i];if(!im||!im.complete||!im.naturalWidth){for(let k=i;k>=0;k--)if(imgs[k].complete&&imgs[k].naturalWidth){im=imgs[k];break}}if(!im||!im.naturalWidth)return;
+ const ar=960/540,wide=W/H>1.15;let h=wide?H*.8:W/ar,w=h*ar;if(w>W*1.05){w=W*1.05;h=w/ar}const x=(W-w)/2,y=wide?Math.min(H-h-56,H*.58-h/2):(H-h)/2+48;
+ cx.globalCompositeOperation='source-over';cx.clearRect(0,0,W,H);cx.imageSmoothingQuality='high';cx.drawImage(im,x,y,w,h);
+ cx.globalCompositeOperation='destination-in';let g=cx.createLinearGradient(x,0,x+w,0);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.1,'#000');g.addColorStop(.9,'#000');g.addColorStop(1,'rgba(0,0,0,0)');cx.fillStyle=g;cx.fillRect(0,0,W,H);
+ g=cx.createLinearGradient(0,y,0,y+h);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.08,'#000');g.addColorStop(.92,'#000');g.addColorStop(1,'rgba(0,0,0,0)');cx.fillStyle=g;cx.fillRect(0,0,W,H);cx.globalCompositeOperation='source-over'}
+function tick(){const r=sec.getBoundingClientRect(),run=sec.offsetHeight-innerHeight,p=Math.min(1,Math.max(0,-r.top/run)),a=Math.min(1,p/.78),f=Math.round(a*(N-1));
+ if(f!==cur){cur=f;draw(f)}const s=p<.22?0:p<.46?1:p<.8?2:3;caps.forEach(el=>el.classList.toggle('on',+el.dataset.s===s));bar.style.transform='scaleX('+p.toFixed(3)+')';const k=Math.min(1,Math.max(0,(p-.7)/.14));cv.style.setProperty('--k',(k*k*(3-2*k)).toFixed(3))}
+let q=false;addEventListener('scroll',()=>{if(!q){q=true;requestAnimationFrame(()=>{q=false;tick()})}},{passive:true});addEventListener('resize',()=>{size();tick()});size();tick();
+}}
+</script>
+<section class="c-hero after-scrub" id="intro"><div class="wrap">
+  
+  
+  
   <div class="c-intro"><p>Over two years at Weir I scaled a low-maturity design system to 85+ components with MCP optimisation, and led UX across Asset Intelligence, the ESCO Dealer Resource Centre and the global Daily Layered Accountability tracker.</p>
   <dl class="meta"><dt>Role</dt><dd>Senior Product Designer, UX/UI &amp; Accessibility Lead</dd><dt>Client</dt><dd>The Weir Group (in-house)</dd><dt>Platforms</dt><dd>Native iPad, web, Power Apps</dd><dt>Standards</dt><dd>WCAG 2.2, EAA</dd></dl></div>
-  <div class="banner"><img src="img/bucket.webp" alt="Technician inspecting an ESCO mining bucket with the Asset Intelligence iPad app" fetchpriority="high"></div>
+  
 </div></section>
 <section class="stats" aria-label="Key facts"><div class="wrap"><div><b>85+</b><span>components in the DLS design system</span></div><div><b>4</b><span>regions researched: LATAM, APAC, NAM, EMEA</span></div><div><b>MCP</b><span>design system optimised for AI tools</span></div><div><b>Pilot</b><span>inspection app in global pilot</span></div></div></section>
 <section class="band"><div class="wrap role">
