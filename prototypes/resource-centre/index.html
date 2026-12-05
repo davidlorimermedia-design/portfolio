@@ -1165,13 +1165,18 @@
 
       const rawStageW = stage.clientWidth || stage.parentElement?.clientWidth || window.innerWidth || targetW;
       const availW = Math.max(260, rawStageW - 32);
-      const scale = Math.max(0.24, Math.min(1, availW / targetW));
+      /* Fixed container: every breakpoint fits inside the box the desktop frame needs */
+      const D = ESCO_DEVICE_DIMENSIONS.desktop;
+      const kd = Math.max(0.2, Math.min(1, availW / D.width));
+      const boxH = D.height * kd;
+      const scale = Math.min(1, availW / targetW, boxH / targetH);
+      const dy = Math.max(0, (boxH - targetH * scale) / 2);
 
       shell.style.transformOrigin = 'top center';
-      shell.style.transform = `scale(${scale.toFixed(4)})`;
+      shell.style.transform = `translateY(${dy.toFixed(1)}px) scale(${scale.toFixed(4)})`;
 
       outer.style.width = `${Math.round(targetW * scale)}px`;
-      outer.style.height = `${Math.round(targetH * scale)}px`;
+      outer.style.height = `${Math.round(boxH)}px`;
 
       if (zoomBadge) {
         zoomBadge.textContent = scale >= 0.99 ? '100%' : `Fit ${Math.round(scale * 100)}%`;

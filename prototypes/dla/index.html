@@ -329,8 +329,9 @@ window.App = {
       esc:s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),
       render(){App.render(PX.bp);requestAnimationFrame(scale)}};
     function scale(){const stage=$('px-stage'),outer=$('px-scale-outer'),shell=$('px-shell');const d=DIMS[PX.bp];
-      const w=stage.clientWidth||innerWidth;const k=Math.max(.24,Math.min(1,(w-32)/d.width));
-      shell.style.transform='scale('+k.toFixed(4)+')';outer.style.width=Math.round(d.width*k)+'px';outer.style.height=Math.round(d.height*k)+'px';
+      const w=stage.clientWidth||innerWidth;const D=DIMS.desktop;const kd=Math.max(.2,Math.min(1,(w-32)/D.width));const H=D.height*kd;
+      const k=Math.min(kd*D.width/d.width,1,H/d.height);const dy=Math.max(0,(H-d.height*k)/2);
+      shell.style.transform='translateY('+dy.toFixed(1)+'px) scale('+k.toFixed(4)+')';outer.style.width=Math.round(d.width*k)+'px';outer.style.height=Math.round(H)+'px';
       $('px-zoom').textContent=k>=.99?'100%':'Fit '+Math.round(k*100)+'%'}
     function setBp(bp){PX.bp=bp;$('px-shell').dataset.device=bp;const dk=bp==='desktop';
       document.querySelectorAll('.px-bp-btn').forEach(b=>{const on=b.dataset.bp===bp;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});
