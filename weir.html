@@ -17,10 +17,10 @@
   <nav aria-label="Main"><a class="hide-s" href="index.html#work">Work</a><a class="hide-s" href="index.html#career">Career</a><a class="btn pri" href="index.html#contact">Get in touch</a></nav>
 </div></header>
 <main>
-<section class="scrub" id="scrub" aria-label="The Weir Group: from parts to one system" data-frames="64" data-path="img/pump/f{:02d}.webp">
+<section class="scrub" id="scrub" aria-label="The Weir Group: from parts to one system" data-frames="94" data-path="img/pump/d/p{:03d}.webp" data-mpath="img/pump/m/p{:03d}.webp">
  <div class="stage">
   <canvas id="pump" aria-hidden="true"></canvas>
-  <img class="still" src="img/pump/f63.webp" alt="Warman slurry pump, fully assembled" width="960" height="540">
+  <img class="still" src="img/pump/d/p093.webp" alt="Warman slurry pump, fully assembled" width="1600" height="900">
   <div class="sc-top wrap"><a class="back" href="index.html#work">← All work</a><a class="skip" href="#intro">Skip animation ↓</a></div>
   <div class="sc-copy wrap">
    <p class="client"><i aria-hidden="true"></i>The Weir Group · 2024 to now</p>
@@ -32,18 +32,18 @@
 </section>
 <script>
 {const sec=document.getElementById('scrub');if(document.documentElement.classList.contains('scrubbing')&&sec){
-const N=+sec.dataset.frames,P=sec.dataset.path,cv=document.getElementById('pump'),cx=cv.getContext('2d'),imgs=[],caps=sec.querySelectorAll('[data-s]'),bar=document.getElementById('scBar');
-const src=i=>P.replace('{:02d}',String(i).padStart(2,'0'));
-for(let i=0;i<N;i++){const im=new Image();im.decoding='async';im.src=src(i);im.onload=()=>{if(i===cur)draw(cur)};imgs.push(im)}
+const N=+sec.dataset.frames,P=innerWidth<820?sec.dataset.mpath:sec.dataset.path,cv=document.getElementById('pump'),cx=cv.getContext('2d'),imgs=[],caps=sec.querySelectorAll('[data-s]'),bar=document.getElementById('scBar');
+const src=i=>P.replace('{:03d}',String(i).padStart(3,'0'));
+for(let i=0;i<N;i++)imgs.push(new Image());const order=[];for(let st of [8,4,2,1])for(let i=0;i<N;i+=st)if(!order.includes(i))order.push(i);order.push(N-1);order.forEach(i=>{const im=imgs[i];if(im.src)return;im.decoding='async';im.onload=()=>{if(Math.abs(i-cur)<8)draw(cur)};im.src=src(i)});
 let cur=0,W=0,H=0;
 function size(){const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=Math.round(W*d);cv.height=Math.round(H*d);cx.setTransform(d,0,0,d,0,0);draw(cur)}
-function draw(i){let im=imgs[i];if(!im||!im.complete||!im.naturalWidth){for(let k=i;k>=0;k--)if(imgs[k].complete&&imgs[k].naturalWidth){im=imgs[k];break}}if(!im||!im.naturalWidth)return;
- const ar=960/540,wide=W/H>1.15;let h=wide?H*.8:W/ar,w=h*ar;if(w>W*1.05){w=W*1.05;h=w/ar}const x=(W-w)/2,y=wide?Math.min(H-h-56,H*.58-h/2):(H-h)/2+48;
+function draw(i){let im=imgs[i];if(!im||!im.complete||!im.naturalWidth){for(let d=1;d<N;d++){const a=imgs[i-d],b=imgs[i+d];if(a&&a.complete&&a.naturalWidth){im=a;break}if(b&&b.complete&&b.naturalWidth){im=b;break}}}if(!im||!im.naturalWidth)return;
+ const ar=16/9,wide=W/H>1.15;let h=wide?H*.8:W/ar,w=h*ar;if(w>W*1.05){w=W*1.05;h=w/ar}const x=(W-w)/2,y=wide?Math.min(H-h-56,H*.58-h/2):(H-h)/2+48;
  cx.globalCompositeOperation='source-over';cx.clearRect(0,0,W,H);cx.imageSmoothingQuality='high';cx.drawImage(im,x,y,w,h);
  cx.globalCompositeOperation='destination-in';let g=cx.createLinearGradient(x,0,x+w,0);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.1,'#000');g.addColorStop(.9,'#000');g.addColorStop(1,'rgba(0,0,0,0)');cx.fillStyle=g;cx.fillRect(0,0,W,H);
  g=cx.createLinearGradient(0,y,0,y+h);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.08,'#000');g.addColorStop(.92,'#000');g.addColorStop(1,'rgba(0,0,0,0)');cx.fillStyle=g;cx.fillRect(0,0,W,H);cx.globalCompositeOperation='source-over'}
-function tick(){const r=sec.getBoundingClientRect(),run=sec.offsetHeight-innerHeight,p=Math.min(1,Math.max(0,-r.top/run)),a=Math.min(1,p/.78),f=Math.round(a*(N-1));
- if(f!==cur){cur=f;draw(f)}const s=p<.22?0:p<.46?1:p<.8?2:3;caps.forEach(el=>el.classList.toggle('on',+el.dataset.s===s));bar.style.transform='scaleX('+p.toFixed(3)+')';const k=Math.min(1,Math.max(0,(p-.7)/.14));cv.style.setProperty('--k',(k*k*(3-2*k)).toFixed(3))}
+function tick(){const r=sec.getBoundingClientRect(),run=sec.offsetHeight-innerHeight,p=Math.min(1,Math.max(0,-r.top/run)),a=Math.min(1,p/.8),f=Math.round(a*(N-1));
+ if(f!==cur){cur=f;draw(f)}const s=p<.22?0:p<.46?1:p<.8?2:3;caps.forEach(el=>el.classList.toggle('on',+el.dataset.s===s));bar.style.transform='scaleX('+p.toFixed(3)+')';if(innerWidth>=820){const k=Math.min(1,Math.max(0,(p-.66)/.18));cv.style.transform='translateX('+(k*k*(3-2*k)*21).toFixed(2)+'%)'}else cv.style.transform='';}
 let q=false;addEventListener('scroll',()=>{if(!q){q=true;requestAnimationFrame(()=>{q=false;tick()})}},{passive:true});addEventListener('resize',()=>{size();tick()});size();tick();
 }}
 </script>
