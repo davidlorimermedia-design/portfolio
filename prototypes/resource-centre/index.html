@@ -1,76 +1,2019 @@
 <!DOCTYPE html>
-<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dealer resource centre — demo prototype</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-/* NDA-safe concept demo: fictional dealer, products and courses. Designed for 1280×800. */
-:root{--bg:#F4F5F7;--card:#fff;--ink:#121620;--mute:#5A6272;--line:#E2E5EB;--brand:#0B3D91;--acc:#F2A900}
-*{box-sizing:border-box}body{margin:0;font:14px/1.45 Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);height:100vh;overflow:hidden;-webkit-font-smoothing:antialiased}
-button,input{font:inherit}button{cursor:pointer}
-.top{height:58px;background:var(--brand);color:#fff;display:flex;align-items:center;gap:26px;padding:0 24px}
-.top b{font-weight:600;letter-spacing:.02em}.top nav{display:flex;gap:4px}.top nav button{background:none;border:0;color:#C9D6F2;padding:8px 12px;border-radius:6px}
-.top nav button[aria-current=true]{color:#fff;background:rgba(255,255,255,.12)}.top .sp{flex:1}.top .me{font-size:13px;color:#C9D6F2}
-.hero{background:linear-gradient(90deg,#0B3D91,#164FB0);color:#fff;padding:20px 24px;display:flex;gap:28px;align-items:center}
-.hero h1{margin:0;font-size:24px;font-weight:600}.hero p{margin:4px 0 0;color:#C9D6F2}
-.stat{background:rgba(255,255,255,.1);border-radius:10px;padding:10px 16px;min-width:150px}.stat span{font-size:12px;color:#C9D6F2}.stat b{display:block;font-size:20px}
-.lvl{height:6px;background:rgba(255,255,255,.2);border-radius:3px;margin-top:6px;overflow:hidden}.lvl i{display:block;height:100%;background:var(--acc);transition:width .4s}
-.body{display:grid;grid-template-columns:220px 1fr;height:calc(100% - 58px - 96px)}
-.filters{background:var(--card);border-right:1px solid var(--line);padding:18px;overflow:auto}
-.filters h3{margin:0 0 10px;font-size:13px;color:var(--mute);font-weight:600}.filters label{display:flex;gap:8px;align-items:center;padding:6px 0}
-.filters input[type=checkbox]{width:18px;height:18px;accent-color:var(--brand)}
-.list{padding:18px 22px;overflow:auto}
-.bar{display:flex;gap:10px;margin-bottom:14px;align-items:center}.bar input{flex:1;height:40px;border:1.5px solid var(--line);border-radius:8px;padding:0 12px;background:#fff}
-.bar span{color:var(--mute);font-size:13px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.course{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-align:left;padding:0;display:flex;flex-direction:column}
-.course:hover{border-color:var(--brand)}
-.th{height:92px;display:flex;align-items:flex-end;padding:10px;color:#fff;font-weight:600;font-size:12px}
-.course .in{padding:12px;display:grid;gap:6px}.course b{font-size:15px}.course .m{font-size:12px;color:var(--mute)}
-.pb{height:5px;background:var(--line);border-radius:3px;overflow:hidden}.pb i{display:block;height:100%;background:var(--brand)}
-.detail{padding:22px;overflow:auto;display:none}.detail.on{display:block}
-.back{border:0;background:none;color:var(--brand);font-weight:500;padding:0;margin-bottom:12px}
-.mods{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-top:14px;max-width:760px}
-.mod{display:flex;gap:12px;align-items:center;padding:12px 16px;border-top:1px solid var(--line)}.mod:first-child{border:0}
-.mod .ck{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:13px;flex:none}
-.mod.done .ck{background:#1E7F4F;border-color:#1E7F4F;color:#fff}.mod .t{flex:1}.mod .t span{display:block;font-size:12px;color:var(--mute)}
-.btn{height:36px;border-radius:8px;border:0;background:var(--brand);color:#fff;font-weight:600;padding:0 14px}.btn.sec{background:#E8EEFA;color:var(--brand)}
-.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,100px);background:#121620;color:#fff;padding:11px 16px;border-radius:10px;transition:transform .3s}.toast.on{transform:translate(-50%,0)}
-.demo{position:fixed;right:10px;bottom:6px;font-size:11px;color:#8A92A2}
-</style></head><body>
-<div class="top"><b>DEALER HUB</b><nav aria-label="Sections"><button>Home</button><button>Content library</button><button aria-current="true">Training</button><button>Marketing expenses</button><button>Support</button></nav><span class="sp"></span><span class="me">Northline Equipment (demo)</span></div>
-<div class="hero"><div><h1>Training library</h1><p>Product training for every new release, at your own pace.</p></div><span style="flex:1"></span><div class="stat"><span>Your points</span><b id="pts">1,450</b></div><div class="stat"><span>Level</span><b id="lv">Silver</b><div class="lvl"><i id="lvb" style="width:58%"></i></div></div></div>
-<div class="body">
- <aside class="filters"><h3>Application</h3><div id="fa"></div><h3 style="margin-top:16px">Product type</h3><div id="fp"></div></aside>
- <div style="overflow:hidden;position:relative">
-  <section class="list" id="list"><div class="bar"><input id="q" placeholder="Search courses" aria-label="Search courses"><span id="n"></span></div><div class="grid" id="grid"></div></section>
-  <section class="detail" id="detail"></section>
- </div>
-</div>
-<div class="toast" id="toast" role="status"></div><span class="demo">Concept demo · fictional data</span>
-<script>
-{
-const $=s=>document.querySelector(s);
-const K=[
- {t:'Ground-engaging tools: the basics',a:'Mining',p:'Teeth & adaptors',c:'#0B3D91',m:['What GET does','Reading wear patterns','Choosing a tooth profile','Quiz'],d:1},
- {t:'New bucket series launch',a:'Mining',p:'Buckets',c:'#7A2E8E',m:['What’s new','Sizing guide','Talking to customers'],d:0},
- {t:'Safe tooth replacement',a:'Construction',p:'Teeth & adaptors',c:'#B4441B',m:['Tools you need','Step-by-step','Common mistakes','Quiz'],d:2},
- {t:'Wear parts for quarries',a:'Quarrying',p:'Wear parts',c:'#0E7C86',m:['Quarry conditions','Product match','Case examples'],d:0},
- {t:'Selling lifecycle value',a:'Mining',p:'Buckets',c:'#3D5A80',m:['Total cost of ownership','Objection handling','Role play'],d:1},
- {t:'Shroud systems explained',a:'Construction',p:'Wear parts',c:'#5B6B00',m:['How shrouds protect','Fitting','Inspection'],d:0}];
-let pts=1450;const sel={a:new Set(),p:new Set()};
-const uniq=k=>[...new Set(K.map(x=>x[k]))];
-['a','p'].forEach(k=>{$('#f'+k).innerHTML=uniq(k).map(v=>`<label><input type="checkbox" value="${v}" data-k="${k}">${v}</label>`).join('')});
-document.querySelectorAll('.filters input').forEach(i=>i.onchange=()=>{i.checked?sel[i.dataset.k].add(i.value):sel[i.dataset.k].delete(i.value);grid()});
-$('#q').oninput=grid;
-function grid(){const q=$('#q').value.toLowerCase();const r=K.map((c,i)=>({...c,i})).filter(c=>(!sel.a.size||sel.a.has(c.a))&&(!sel.p.size||sel.p.has(c.p))&&c.t.toLowerCase().includes(q));
- $('#n').textContent=r.length+' courses';
- $('#grid').innerHTML=r.map(c=>`<button class="course" data-i="${c.i}"><span class="th" style="background:linear-gradient(135deg,${c.c},${c.c}bb)">${c.a} · ${c.p}</span><span class="in"><b>${c.t}</b><span class="m">${c.m.length} modules · ${c.d? c.d+' done':'Not started'}</span><span class="pb"><i style="width:${c.d/c.m.length*100}%"></i></span></span></button>`).join('')||'<p class="m">No courses match. Try clearing a filter.</p>';
- document.querySelectorAll('.course').forEach(b=>b.onclick=()=>open(+b.dataset.i))}
-function open(i){const c=K[i];$('#list').style.display='none';const d=$('#detail');d.classList.add('on');
- d.innerHTML=`<button class="back" id="bk">‹ All courses</button><h2 style="margin:0;font-size:22px">${c.t}</h2><p class="m" style="color:var(--mute);margin:4px 0 0">${c.a} · ${c.p} · ${c.d} of ${c.m.length} modules complete</p><div class="mods">${c.m.map((m,k)=>`<div class="mod ${k<c.d?'done':''}"><span class="ck">${k<c.d?'✓':k+1}</span><span class="t">${m}<span>${k<c.d?'Completed':'About 5 minutes'}</span></span>${k===c.d?`<button class="btn" data-k="${k}">Complete module</button>`:''}</div>`).join('')}</div>`;
- $('#bk').onclick=()=>{d.classList.remove('on');$('#list').style.display='';grid()};
- const b=d.querySelector('[data-k]');if(b)b.onclick=()=>{c.d++;pts+=50;$('#pts').textContent=pts.toLocaleString('en-GB');const pc=Math.min(100,58+(pts-1450)/10);$('#lvb').style.width=pc+'%';if(pc>=100)$('#lv').textContent='Gold';toast(c.d===c.m.length?'Course complete · +50 points':'+50 points');open(i)}}
-let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2000)}
-grid();
-}
-</script></body></html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WEIR ESCO Resource Centre — Interactive Component Preview</title>
+
+  <!-- Typography: Plus Jakarta Sans, Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            spruce: {
+              950: '#061310',
+              900: '#0C231D',
+              850: '#102E27',
+              800: '#163B32',
+              750: '#1D493E',
+              700: '#265C4F',
+            },
+            mint: {
+              300: '#6EE7B7',
+              400: '#34D399',
+              500: '#10B981',
+              600: '#059669',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* =====================================================================
+       PORTFOLIO DESIGN TOKENS (SPRUCE & MINT GLASSMORPHISM)
+       ===================================================================== */
+    :root {
+      --bg-canvas: #F5F8F6;
+      --glass-surface-bg: #FFFFFF;
+      --glass-elevated-bg: #F5F8F6;
+      --bg-subtle: #E8EFEA;
+      --bg-subtle-hover: #D4E4DC;
+      --text-primary: #061310;
+      --text-secondary: #13352C;
+      --text-accent: #044E39;
+      --accent-green: #044E39;
+      --glass-border-outer: rgba(14, 56, 46, 0.14);
+      --glass-border-strong: rgba(4, 78, 57, 0.42);
+      --glass-specular-highlight: 0 0 0 0 transparent;
+      --shadow-surface: 0 14px 36px -8px rgba(12, 35, 29, 0.12), 0 4px 12px -2px rgba(12, 35, 29, 0.05);
+    }
+
+    html.dark {
+      --bg-canvas: #05110E;
+      --glass-surface-bg: rgba(12, 35, 29, 0.72);
+      --glass-elevated-bg: rgba(16, 46, 39, 0.62);
+      --bg-subtle: rgba(52, 211, 153, 0.16);
+      --bg-subtle-hover: rgba(52, 211, 153, 0.28);
+      --text-primary: #FFFFFF;
+      --text-secondary: #DAF0E7;
+      --text-accent: #6EE7B7;
+      --accent-green: #34D399;
+      --glass-border-outer: rgba(52, 211, 153, 0.25);
+      --glass-border-strong: rgba(110, 231, 183, 0.52);
+      --glass-specular-highlight: inset 0 1px 0 rgba(110, 231, 183, 0.24), inset 0 0 0 1px rgba(52, 211, 153, 0.10);
+      --shadow-surface: 0 24px 52px -12px rgba(0, 0, 0, 0.65), 0 8px 20px -4px rgba(0, 0, 0, 0.4);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .text-semantic-primary { color: var(--text-primary); }
+    .text-semantic-secondary { color: var(--text-secondary); }
+    .text-semantic-accent { color: var(--text-accent); }
+    .bg-semantic-accent { background-color: var(--accent-green); }
+
+    .semantic-badge {
+      background-color: var(--bg-subtle);
+      color: var(--text-accent);
+      border-color: var(--glass-border-outer);
+      backdrop-filter: blur(10px);
+    }
+
+    /* Portfolio Outer Toolbar Buttons — Tactile Hover, Active Pressed & Focus States */
+    .glass-showcase-btn {
+      background-color: var(--bg-subtle);
+      color: var(--text-accent);
+      border: 1px solid var(--glass-border-outer);
+      transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.14s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.18s ease;
+    }
+    .glass-showcase-btn:hover {
+      background-color: var(--bg-subtle-hover);
+      border-color: var(--glass-border-strong);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px -2px rgba(6, 19, 16, 0.14);
+    }
+    .glass-showcase-btn:active {
+      transform: scale(0.95) translateY(0);
+      box-shadow: inset 0 2px 4px rgba(6, 19, 16, 0.18);
+    }
+    .glass-showcase-btn:focus-visible {
+      outline: 2px solid #34D399;
+      outline-offset: 2px;
+    }
+
+    /* =====================================================================
+       WEIR ESCO RESOURCE CENTRE PROTOTYPE COMPONENT STYLES
+       ===================================================================== */
+    #esco-tl-embed-host {
+      display: block;
+      width: 100%;
+      height: auto;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--glass-surface-bg);
+      border-color: var(--glass-border-outer);
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      box-shadow: var(--shadow-surface), var(--glass-specular-highlight);
+    }
+
+    #esco-tl-embed-host .esco-proto-toolbar {
+      background-color: var(--glass-elevated-bg);
+      border-bottom: 1px solid var(--glass-border-outer);
+    }
+
+    #esco-tl-embed-host .esco-bp-group {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--glass-border-outer);
+    }
+
+    #esco-tl-embed-host .esco-bp-btn {
+      color: var(--text-secondary);
+      transition: background-color 0.18s ease, color 0.18s ease, transform 0.14s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.18s ease;
+    }
+
+    #esco-tl-embed-host .esco-bp-btn:hover:not(.active) {
+      color: var(--text-accent);
+      background-color: rgba(16, 185, 129, 0.12);
+    }
+
+    #esco-tl-embed-host .esco-bp-btn:active {
+      transform: scale(0.95);
+    }
+
+    #esco-tl-embed-host .esco-bp-btn:focus-visible {
+      outline: 2px solid #34D399;
+      outline-offset: 1px;
+    }
+
+    #esco-tl-embed-host .esco-bp-btn.active {
+      background-color: #044E39;
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(6, 19, 16, 0.22);
+    }
+
+    html.dark #esco-tl-embed-host .esco-bp-btn.active {
+      background-color: #34D399;
+      color: #061310;
+      box-shadow: 0 2px 10px rgba(52, 211, 153, 0.32);
+    }
+
+    #esco-tl-embed-host .esco-stage-canvas {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      width: 100%;
+      min-height: 520px;
+      height: auto;
+      overflow: visible;
+      background: radial-gradient(circle at 50% 20%, rgba(16, 185, 129, 0.08) 0%, rgba(232, 239, 234, 0.72) 100%);
+    }
+
+    html.dark #esco-tl-embed-host .esco-stage-canvas {
+      background: radial-gradient(circle at 50% 20%, rgba(52, 211, 153, 0.12) 0%, rgba(6, 19, 16, 0.92) 100%);
+    }
+
+    #esco-scale-outer {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      flex: 0 0 auto;
+      overflow: visible;
+    }
+
+    /* Realistic Hardware Device Frames — completely enveloping the whole UI */
+    #esco-tl-embed-host .device-shell {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      display: flex;
+      flex-direction: column;
+      flex: 0 0 auto;
+      flex-shrink: 0;
+      transition: width 0.25s cubic-bezier(0.16, 1, 0.3, 1), height 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-radius 0.25s ease;
+      box-shadow: 0 26px 60px -12px rgba(6, 19, 16, 0.44), 0 0 0 1.5px rgba(52, 211, 153, 0.26);
+      transform-origin: top center;
+      will-change: transform;
+    }
+
+    #esco-tl-embed-host .device-shell[data-device="desktop"] {
+      width: 1308px;
+      height: 816px;
+      border-radius: 20px;
+      padding: 14px 14px 0 14px;
+      background: linear-gradient(180deg, #163B32 0%, #0C231D 100%);
+    }
+
+    #esco-tl-embed-host .device-shell[data-device="tablet"] {
+      width: 804px;
+      height: 810px;
+      border-radius: 36px;
+      padding: 18px;
+      background: linear-gradient(145deg, #163B32 0%, #061310 100%);
+    }
+
+    #esco-tl-embed-host .device-shell[data-device="mobile"] {
+      width: 403px;
+      height: 806px;
+      border-radius: 44px;
+      padding: 14px;
+      background: linear-gradient(145deg, #1D493E 0%, #061310 100%);
+    }
+
+    /* Clipped Inner Glass Enclosure wrapping status bar + screen + home indicator */
+    #esco-device-glass-enclosure {
+      width: 100%;
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background-color: #F4F6F8;
+    }
+
+    #esco-tl-embed-host .device-shell[data-device="desktop"] #esco-device-glass-enclosure {
+      border-radius: 10px 10px 0 0;
+    }
+
+    #esco-tl-embed-host .device-shell[data-device="tablet"] #esco-device-glass-enclosure {
+      border-radius: 20px;
+      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.15);
+    }
+
+    #esco-tl-embed-host .device-shell[data-device="mobile"] #esco-device-glass-enclosure {
+      border-radius: 30px;
+      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.18);
+    }
+
+    /* Explicit un-squashed viewport inside the clipped glass enclosure */
+    #esco-device-screen {
+      width: 100%;
+      flex: 1 1 700px;
+      min-height: 680px;
+    }
+
+    /* Clipped Scroll Viewport inside the Device */
+    #esco-tl-viewport {
+      height: 100%;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(14, 56, 46, 0.25) transparent;
+    }
+
+    #esco-tl-viewport::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    #esco-tl-viewport::-webkit-scrollbar-thumb {
+      background-color: rgba(14, 56, 46, 0.25);
+      border-radius: 9999px;
+    }
+
+    /* =====================================================================
+       IN-APP TACTILE HOVER, ACTIVE PRESSED & FOCUS-VISIBLE INTERACTIONS
+       ===================================================================== */
+    #esco-device-screen button:focus-visible,
+    #esco-device-screen article:focus-visible,
+    #esco-device-screen input:focus-visible {
+      outline: 2px solid #004289;
+      outline-offset: 2px;
+    }
+
+    /* Training Module Cards */
+    .esco-module-card {
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease, border-color 0.22s ease, background-color 0.18s ease;
+    }
+    .esco-module-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(0, 66, 137, 0.45);
+      box-shadow: 0 12px 24px -8px rgba(0, 42, 92, 0.16), 0 4px 10px -2px rgba(0, 0, 0, 0.05);
+    }
+    .esco-module-card:active {
+      transform: translateY(0) scale(0.985);
+      background-color: #F8FAFC;
+      border-color: #004289;
+      box-shadow: 0 2px 6px rgba(0, 42, 92, 0.12);
+    }
+
+    /* Course Outline Lesson Rows */
+    .esco-lesson-row {
+      transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+    }
+    .esco-lesson-row:hover {
+      transform: translateX(3px);
+      background-color: #F0F6FC;
+      border-color: rgba(0, 66, 137, 0.42);
+      box-shadow: 0 6px 16px -6px rgba(0, 42, 92, 0.14);
+    }
+    .esco-lesson-row:active {
+      transform: translateX(1px) scale(0.988);
+      background-color: #E1EEF9;
+      border-color: #004289;
+    }
+
+    /* Primary WEIR Action Buttons */
+    .esco-btn-primary {
+      background-color: #004289;
+      color: #FFFFFF;
+      transition: background-color 0.16s ease, transform 0.14s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.16s ease;
+    }
+    .esco-btn-primary:hover:not(:disabled) {
+      background-color: #00336B;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 14px -4px rgba(0, 66, 137, 0.42);
+    }
+    .esco-btn-primary:active:not(:disabled) {
+      background-color: #00234A;
+      transform: scale(0.97) translateY(0);
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Secondary / Neutral Outlined Buttons */
+    .esco-btn-secondary {
+      background-color: #FFFFFF;
+      color: #374151;
+      border: 1px solid #D1D5DB;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.14s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .esco-btn-secondary:hover:not(:disabled) {
+      background-color: #F3F4F6;
+      border-color: #9CA3AF;
+      color: #111827;
+      transform: translateY(-1px);
+    }
+    .esco-btn-secondary:active:not(:disabled) {
+      background-color: #E5E7EB;
+      border-color: #6B7280;
+      transform: scale(0.97) translateY(0);
+    }
+
+    /* Category Filter Pills */
+    .esco-pill {
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.14s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.16s ease;
+    }
+    .esco-pill:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 3px 8px -2px rgba(0, 0, 0, 0.12);
+    }
+    .esco-pill:active {
+      transform: scale(0.95) translateY(0);
+    }
+
+    /* Quiz Answer Options */
+    .esco-quiz-option {
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.14s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.16s ease;
+    }
+    .esco-quiz-option:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px -4px rgba(0, 66, 137, 0.14);
+    }
+    .esco-quiz-option:active {
+      transform: scale(0.988) translateY(0);
+    }
+
+    /* Slide-Over / Bottom-Sheet Content Drawer Animations */
+    @keyframes escoSlideInRight {
+      from { transform: translateX(100%); opacity: 0.6; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    @keyframes escoSlideInUp {
+      from { transform: translateY(100%); opacity: 0.6; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .esco-sheet-right {
+      animation: escoSlideInRight 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .esco-sheet-bottom {
+      animation: escoSlideInUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="p-3 sm:p-6 md:p-8 flex flex-col items-center justify-start">
+
+  <!-- Ambient Dark Mode Orbs -->
+  <div aria-hidden="true" class="hidden dark:block fixed inset-0 pointer-events-none overflow-hidden z-0">
+    <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-mint-500/15 blur-3xl"></div>
+    <div class="absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-emerald-500/15 blur-3xl"></div>
+  </div>
+
+  <!-- =====================================================================
+       WEIR ESCO RESOURCE CENTRE — INTERACTIVE PROTOTYPE COMPONENT
+       ===================================================================== -->
+  <div
+    id="esco-tl-embed-host"
+    class="relative z-10 w-full max-w-6xl rounded-3xl overflow-hidden border select-none"
+    onpointerdown="event.stopPropagation()"
+    ontouchstart="event.stopPropagation()"
+    onmousedown="event.stopPropagation()"
+  >
+    <!-- Portfolio-Branded Breakpoint & Showcase Control Bar -->
+    <div class="esco-proto-toolbar px-4 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-2.5 shrink-0">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-semantic-accent animate-pulse" aria-hidden="true"></span>
+        <span class="text-[11px] font-mono font-extrabold uppercase tracking-wider text-semantic-primary">
+          Interactive Prototype
+        </span>
+        <span
+          id="esco-zoom-badge"
+          class="semantic-badge px-2.5 py-0.5 rounded-full border text-[10px] font-mono font-bold"
+        >
+          Fit 100%
+        </span>
+      </div>
+
+      <!-- Breakpoint Switcher Pills -->
+      <div
+        role="group"
+        aria-label="Switch prototype device breakpoint"
+        class="esco-bp-group p-1 rounded-full flex items-center gap-1"
+      >
+        <button
+          type="button"
+          data-bp="desktop"
+          onclick="escoSetBreakpoint('desktop')"
+          aria-pressed="true"
+          class="esco-bp-btn active px-3 py-1 rounded-full text-[11px] font-bold flex items-center gap-1.5 cursor-pointer"
+        >
+          <i class="fa-solid fa-desktop text-[10px]" aria-hidden="true"></i>
+          <span>Desktop</span>
+        </button>
+        <button
+          type="button"
+          data-bp="tablet"
+          onclick="escoSetBreakpoint('tablet')"
+          aria-pressed="false"
+          class="esco-bp-btn px-3 py-1 rounded-full text-[11px] font-bold flex items-center gap-1.5 cursor-pointer"
+        >
+          <i class="fa-solid fa-tablet-screen-button text-[10px]" aria-hidden="true"></i>
+          <span>Tablet</span>
+        </button>
+        <button
+          type="button"
+          data-bp="mobile"
+          onclick="escoSetBreakpoint('mobile')"
+          aria-pressed="false"
+          class="esco-bp-btn px-3 py-1 rounded-full text-[11px] font-bold flex items-center gap-1.5 cursor-pointer"
+        >
+          <i class="fa-solid fa-mobile-screen-button text-[10px]" aria-hidden="true"></i>
+          <span>Mobile</span>
+        </button>
+      </div>
+
+      <!-- Portfolio Theme Toggle & Reset Prototype State -->
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          id="esco-theme-toggle"
+          onclick="escoTogglePortfolioTheme()"
+          aria-label="Switch to dark theme"
+          class="glass-showcase-btn w-7 h-7 rounded-full flex items-center justify-center text-[11px] cursor-pointer"
+          title="Toggle Light / Dark Portfolio Frame"
+        >
+          <i class="fa-solid fa-moon" aria-hidden="true"></i>
+        </button>
+
+        <button
+          type="button"
+          onclick="escoResetPrototype()"
+          class="glass-showcase-btn px-3 py-1 rounded-full text-[11px] font-bold flex items-center gap-1.5 cursor-pointer"
+          title="Reset prototype progress and filters"
+        >
+          <i class="fa-solid fa-rotate-left text-[10px]" aria-hidden="true"></i>
+          <span>Reset</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Auto-Scaling Hardware Frame Stage -->
+    <div
+      id="esco-scale-stage"
+      class="esco-stage-canvas relative w-full p-4 sm:p-6"
+    >
+      <div id="esco-scale-outer">
+        <div
+          id="esco-device-shell"
+          class="device-shell"
+          data-device="desktop"
+        >
+          <!-- Desktop Monitor Top Bezel -->
+          <div id="esco-desktop-bezel-top" class="shrink-0 flex items-center justify-center pb-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-400/50 border border-white/20"></span>
+          </div>
+
+          <!-- Clipped Inner Glass Enclosure (Envelopes status bar / browser chrome + screen + home indicator) -->
+          <div id="esco-device-glass-enclosure">
+            <!-- Desktop Browser Chrome -->
+            <div id="esco-desktop-chrome" class="shrink-0 bg-[#0B1F1A] px-3.5 py-2 flex items-center justify-between border-b border-white/10">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400/80"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400/80"></span>
+              </div>
+              <div class="px-4 py-1 rounded-md bg-white/10 text-[11px] font-mono text-emerald-100/90 flex items-center gap-2">
+                <i class="fa-solid fa-lock text-[9px] text-mint-300" aria-hidden="true"></i>
+                <span>escoportal.weir/training-library</span>
+              </div>
+              <div class="w-10"></div>
+            </div>
+
+            <!-- Mobile / Tablet Sleek Dark Charcoal Hardware Status Bar -->
+            <div
+              id="esco-mobile-statusbar"
+              class="hidden shrink-0 bg-[#111827] text-white px-5 pt-2 pb-1.5 items-center justify-between text-[11px] font-bold border-b border-white/10 relative z-40"
+            >
+              <span class="w-12 text-left tracking-tight">9:41</span>
+              <div
+                id="esco-dynamic-island"
+                class="hidden w-24 h-4 bg-black rounded-full mx-auto shadow-inner items-center justify-end pr-2 border border-white/10"
+              >
+                <span class="w-1.5 h-1.5 rounded-full bg-[#1F2937]"></span>
+              </div>
+              <div class="w-12 flex items-center justify-end gap-1.5 text-[10px] text-gray-200">
+                <i class="fa-solid fa-signal" aria-hidden="true"></i>
+                <i class="fa-solid fa-wifi" aria-hidden="true"></i>
+                <i class="fa-solid fa-battery-full" aria-hidden="true"></i>
+              </div>
+            </div>
+
+            <!-- Clipped Application Glass Screen -->
+            <div
+              id="esco-device-screen"
+              class="relative bg-[#F4F6F8] text-[#111827] overflow-hidden flex flex-col"
+            >
+              <!-- Scrollable App Viewport -->
+              <div id="esco-tl-viewport" class="flex-1 overflow-y-auto overflow-x-hidden relative">
+                <!-- Sticky WEIR ESCO Utility & Navigation Header -->
+                <div class="sticky top-0 z-30 shadow-sm">
+                  <!-- Top Navy Brand Bar -->
+                  <div class="bg-[#004289] text-white px-4 sm:px-6 h-12 flex items-center justify-between">
+                    <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                      <!-- WEIR Stencil Wordmark SVG -->
+                      <button
+                        type="button"
+                        onclick="escoNavigate('library')"
+                        class="flex items-center gap-2.5 text-left cursor-pointer shrink-0 rounded px-1 py-0.5 transition-all hover:opacity-90 active:scale-95"
+                        title="Return to Training Library"
+                      >
+                        <svg class="h-5 w-auto fill-current" viewBox="0 0 112 28" aria-label="WEIR">
+                          <path d="M0 3h6.5l3.2 14.5L13.2 3h5.6l3.5 14.5L25.5 3H32l-6.2 22h-6.1l-3.7-14.2L12.3 25H6.2L0 3zm35 0h19v4.8H41.5v3.8h11v4.6h-11v4h12.8V25H35V3zm22.5 0H64v22h-6.5V3zm10.5 0h12.8c4.8 0 7.7 2.5 7.7 6.8 0 3.1-1.6 5.2-4.3 6.1L89.5 25h-7.3l-4.4-8.2H74.5V25H68V3zm6.5 4.6v4.8h5.4c1.6 0 2.6-.9 2.6-2.4s-1-2.4-2.6-2.4h-5.4z"/>
+                        </svg>
+                      </button>
+                      <span class="h-4 w-px bg-white/25 shrink-0"></span>
+                      <span class="text-[10px] sm:text-[11px] font-bold tracking-[0.11em] uppercase text-white/95 truncate">
+                        ESCO RESOURCE CENTRE
+                      </span>
+                    </div>
+
+                    <div class="flex items-center gap-2.5 sm:gap-3 text-xs shrink-0">
+                      <!-- UK Flag Locale Pill -->
+                      <span class="inline-flex items-center gap-1.5 px-2 py-1 rounded bg-white/10 hover:bg-white/20 border border-white/15 text-[10px] font-semibold transition-colors cursor-default" title="English (UK)">
+                        <span class="inline-flex items-center justify-center w-4 h-3 rounded-[1px] overflow-hidden">
+                          <svg viewBox="0 0 60 30" class="w-full h-full">
+                            <rect width="60" height="30" fill="#012169"/>
+                            <path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/>
+                            <path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/>
+                            <path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/>
+                          </svg>
+                        </span>
+                        <span class="hidden sm:inline">EN</span>
+                      </span>
+                      <span class="hidden sm:inline-flex items-center gap-1.5 text-white/90 hover:text-white font-semibold text-[11px] transition-colors cursor-default">
+                        <i class="fa-solid fa-grip" aria-hidden="true"></i> Apps
+                      </span>
+                      <span class="w-7 h-7 rounded-full bg-[#F59E0B] text-[#111827] font-extrabold text-[11px] flex items-center justify-center shadow-xs">
+                        MX
+                      </span>
+                    </div>
+                  </div>
+
+                  <!-- Secondary White Navigation Tabs -->
+                  <div class="bg-white border-b border-gray-200 px-4 sm:px-6 flex items-center justify-between gap-3">
+                    <nav aria-label="ESCO Portal Sections" class="flex items-center gap-4 sm:gap-6 text-xs font-semibold text-gray-600 overflow-x-auto">
+                      <span class="py-3 whitespace-nowrap text-gray-500 hover:text-gray-800 transition-colors cursor-default">Home</span>
+                      <span class="py-3 whitespace-nowrap text-gray-500 hover:text-gray-800 transition-colors cursor-default">Content library</span>
+                      <button
+                        type="button"
+                        onclick="escoNavigate('library')"
+                        class="py-3 whitespace-nowrap text-[#004289] hover:text-[#002D5E] active:scale-95 font-bold border-b-2 border-[#004289] transition-all cursor-pointer"
+                      >
+                        Training library
+                      </button>
+                      <span class="py-3 whitespace-nowrap text-gray-500 hover:text-gray-800 transition-colors cursor-default">Marketing expenses</span>
+                    </nav>
+                  </div>
+                </div>
+
+                <!-- Dynamic Prototype View Container (Catalog / Module Detail / Quiz) -->
+                <div id="esco-app-content" class="min-h-[540px]"></div>
+
+                <!-- Authentic WEIR Group PLC Footer -->
+                <footer class="bg-white border-t border-gray-200 px-4 sm:px-6 py-4 mt-8 text-[10px] text-gray-500 flex flex-wrap items-center justify-between gap-2">
+                  <span>© 2025 The Weir Group PLC, 1 West Regent Street, Glasgow, G2 1RW. Company Number SC002934.</span>
+                  <div class="flex flex-wrap items-center gap-3 underline">
+                    <span class="hover:text-gray-800 cursor-pointer">Privacy statement</span>
+                    <span class="hover:text-gray-800 cursor-pointer">Terms of use</span>
+                    <span class="hover:text-gray-800 cursor-pointer">Cookie policy</span>
+                    <span class="hover:text-gray-800 cursor-pointer">Modern slavery statement</span>
+                  </div>
+                </footer>
+              </div>
+
+              <!-- Slide-Over Filter Drawer (Tablet & Mobile Breakpoints) -->
+              <div
+                id="esco-filter-drawer-backdrop"
+                class="hidden absolute inset-0 z-40 bg-black/45 backdrop-blur-[1px] flex justify-end"
+                onclick="if(event.target===this) escoToggleFilterDrawer(false)"
+              >
+                <div class="esco-sheet-right w-[84%] max-w-[320px] h-full bg-white shadow-2xl flex flex-col justify-between">
+                  <div class="p-4 border-b border-gray-200 flex items-center justify-between">
+                    <h3 class="font-bold text-sm text-gray-900">Filters</h3>
+                    <button
+                      type="button"
+                      onclick="escoToggleFilterDrawer(false)"
+                      class="w-7 h-7 rounded-full hover:bg-gray-100 active:bg-gray-200 active:scale-90 flex items-center justify-center text-gray-600 transition-all cursor-pointer"
+                      aria-label="Close filters"
+                    >
+                      <i class="fa-solid fa-xmark text-xs" aria-hidden="true"></i>
+                    </button>
+                  </div>
+
+                  <div class="p-4 overflow-y-auto flex-1 space-y-4 text-xs">
+                    <div>
+                      <div class="font-bold text-gray-800 mb-2">Application</div>
+                      <label class="flex items-center gap-2 py-1.5 px-2 -mx-2 rounded-md hover:bg-gray-100 active:bg-gray-200 transition-colors cursor-pointer">
+                        <input type="checkbox" id="esco-drawer-mining" onchange="escoToggleAppFilter('Mining')" checked class="accent-[#004289]" />
+                        <span>Mining</span>
+                      </label>
+                      <label class="flex items-center gap-2 py-1.5 px-2 -mx-2 rounded-md hover:bg-gray-100 active:bg-gray-200 transition-colors cursor-pointer">
+                        <input type="checkbox" id="esco-drawer-construction" onchange="escoToggleAppFilter('Construction')" checked class="accent-[#004289]" />
+                        <span>Construction</span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <!-- Stacked Buttons on Mobile, Side-by-Side on Tablet -->
+                  <div id="esco-drawer-footer" class="p-4 border-t border-gray-200 bg-gray-50 flex flex-col gap-2">
+                    <button
+                      type="button"
+                      onclick="escoToggleFilterDrawer(false)"
+                      class="esco-btn-primary w-full py-2.5 px-4 rounded-md font-bold text-xs cursor-pointer"
+                    >
+                      Show <span id="esco-drawer-count">6</span> Results
+                    </button>
+                    <button
+                      type="button"
+                      onclick="escoClearFilters()"
+                      class="esco-btn-secondary w-full py-2 px-4 rounded-md font-bold text-xs cursor-pointer"
+                    >
+                      Clear all
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Slide-Over Side-Sheet / Mobile Bottom-Sheet Content Viewer -->
+              <div
+                id="esco-lesson-drawer"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="esco-sheet-title"
+                class="hidden absolute inset-0 z-50 bg-slate-950/55 backdrop-blur-[2px] flex justify-end items-end sm:items-stretch"
+                onclick="if(event.target===this) escoCloseLessonDrawer()"
+              >
+                <div
+                  id="esco-lesson-sheet-panel"
+                  class="esco-sheet-right bg-white shadow-2xl flex flex-col overflow-hidden w-full max-w-[540px] h-full border-l border-gray-200"
+                >
+                  <!-- Sticky Sheet Header -->
+                  <div class="px-4 sm:px-5 py-3.5 bg-[#004289] text-white flex items-center justify-between gap-3 shrink-0">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                      <span
+                        id="esco-sheet-badge"
+                        class="px-2.5 py-0.5 rounded-full bg-white/15 border border-white/25 text-[10px] font-bold uppercase tracking-wider shrink-0"
+                      >
+                        Video · 5 min
+                      </span>
+                      <span id="esco-sheet-step-counter" class="text-[11px] text-blue-100 font-mono truncate">
+                        Item 1 of 8
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      onclick="escoCloseLessonDrawer()"
+                      class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/25 active:bg-white/30 active:scale-90 flex items-center justify-center text-white transition-all cursor-pointer shrink-0"
+                      aria-label="Close content viewer"
+                    >
+                      <i class="fa-solid fa-xmark text-xs" aria-hidden="true"></i>
+                    </button>
+                  </div>
+
+                  <!-- Scrollable Rich Interactive Content Body -->
+                  <div id="esco-sheet-body" class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 bg-[#F8FAFC]"></div>
+
+                  <!-- Sticky Bottom Action Bar -->
+                  <div class="px-4 sm:px-5 py-3 bg-white border-t border-gray-200 flex flex-wrap items-center justify-between gap-2 shrink-0">
+                    <div class="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        id="esco-sheet-prev-btn"
+                        onclick="escoStepLesson(-1)"
+                        class="esco-btn-secondary px-3 py-2 rounded-md text-xs font-bold disabled:opacity-40 cursor-pointer flex items-center gap-1.5"
+                      >
+                        <i class="fa-solid fa-chevron-left text-[10px]" aria-hidden="true"></i>
+                        <span>Prev</span>
+                      </button>
+                      <button
+                        type="button"
+                        id="esco-sheet-next-btn"
+                        onclick="escoStepLesson(1)"
+                        class="esco-btn-secondary px-3 py-2 rounded-md text-xs font-bold cursor-pointer flex items-center gap-1.5"
+                      >
+                        <span>Next</span>
+                        <i class="fa-solid fa-chevron-right text-[10px]" aria-hidden="true"></i>
+                      </button>
+                    </div>
+
+                    <button
+                      type="button"
+                      id="esco-sheet-complete-btn"
+                      onclick="escoCompleteCurrentLesson()"
+                      class="esco-btn-primary px-4 py-2 rounded-md text-xs font-bold cursor-pointer flex items-center gap-2 shadow-xs"
+                    >
+                      <i class="fa-solid fa-circle-check text-[11px]" aria-hidden="true"></i>
+                      <span>Mark Complete (+25 pts)</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mobile / Tablet Home Indicator Bar Inside Clipped Enclosure -->
+            <div
+              id="esco-home-indicator"
+              class="hidden shrink-0 bg-white border-t border-gray-100 py-2.5 flex items-center justify-center"
+            >
+              <span class="w-32 h-1 rounded-full bg-gray-900/85"></span>
+            </div>
+          </div>
+
+          <!-- Desktop Monitor Chin & Stand -->
+          <div id="esco-desktop-stand" class="shrink-0 flex flex-col items-center">
+            <div class="w-full h-6 bg-[#0C231D] rounded-b-xl border-t border-white/10 flex items-center justify-center">
+              <span class="text-[9px] font-mono tracking-widest uppercase text-emerald-300/60">WEIR ESCO</span>
+            </div>
+            <div class="w-24 h-5 bg-gradient-to-b from-[#061310] to-[#163B32]"></div>
+            <div class="w-44 h-2 rounded-full bg-[#1D493E] shadow-md"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       PORTFOLIO LIGHT / DARK THEME TOGGLE FOR COMPONENT PREVIEW
+       ===================================================================== */
+    function escoTogglePortfolioTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      const btn = document.getElementById('esco-theme-toggle');
+      if (btn) {
+        btn.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
+        btn.innerHTML = isDark
+          ? '<i class="fa-solid fa-sun text-amber-300" aria-hidden="true"></i>'
+          : '<i class="fa-solid fa-moon" aria-hidden="true"></i>';
+      }
+    }
+
+    /* =====================================================================
+       MINING TECHNOLOGY PHOTOGRAPHY & RESILIENT SVG FALLBACKS
+       ===================================================================== */
+    const ESCO_MINING_MEDIA = {
+      hero: {
+        url: 'https://images.pexels.com/photos/257700/pexels-photo-257700.jpeg?auto=compress&cs=tinysrgb&w=1600',
+        alt: 'Modern terraced open-pit mining site with haulage benches and operations',
+        fallbackColor: '#182228',
+        fallbackLabel: 'MODERN OPEN-PIT MINING SITE'
+      },
+      ppe: {
+        url: 'https://images.pexels.com/photos/209235/pexels-photo-209235.jpeg?auto=compress&cs=tinysrgb&w=900',
+        alt: 'Industrial hard hat, protective safety goggles, and high-visibility safety equipment without people',
+        fallbackColor: '#92400E',
+        fallbackLabel: 'HEALTH & SAFETY · PPE EQUIPMENT'
+      },
+      excavator: {
+        url: 'https://images.pexels.com/photos/1078884/pexels-photo-1078884.jpeg?auto=compress&cs=tinysrgb&w=900',
+        alt: 'Hydraulic mining excavator bucket and ground-engaging tools working rock face',
+        fallbackColor: '#78350F',
+        fallbackLabel: 'EXCAVATOR BUCKET & GET'
+      },
+      quarry: {
+        url: 'https://images.pexels.com/photos/257700/pexels-photo-257700.jpeg?auto=compress&cs=tinysrgb&w=900',
+        alt: 'Terraced open-pit mine site and haulage benches',
+        fallbackColor: '#365314',
+        fallbackLabel: 'OPEN-PIT MINE SITE'
+      },
+      core: {
+        url: 'https://images.pexels.com/photos/162553/keys-workshop-mechanic-tools-162553.jpeg?auto=compress&cs=tinysrgb&w=900',
+        alt: 'Heavy-duty industrial inspection tools and maintenance gauges',
+        fallbackColor: '#451A03',
+        fallbackLabel: 'INSPECTION & SURVEY TOOLS'
+      },
+      mill: {
+        url: 'https://images.pexels.com/photos/2760241/pexels-photo-2760241.jpeg?auto=compress&cs=tinysrgb&w=900',
+        alt: 'Heavy industrial ore processing machinery and wear components',
+        fallbackColor: '#0F172A',
+        fallbackLabel: 'MINERAL PROCESSING PLANT'
+      },
+      team: {
+        url: 'https://images.pexels.com/photos/3760263/pexels-photo-3760263.jpeg?auto=compress&cs=tinysrgb&w=900',
+        alt: 'Industrial health and safety caution signage and hazard warning markers',
+        fallbackColor: '#B45309',
+        fallbackLabel: 'HEALTH & SAFETY SIGNAGE'
+      }
+    };
+
+    function escoCreateRichMiningBannerFallback() {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 400" width="1600" height="400">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#1E293B"/>
+            <stop offset="55%" stop-color="#334155"/>
+            <stop offset="100%" stop-color="#0F172A"/>
+          </linearGradient>
+          <linearGradient id="bench1" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#78350F"/>
+            <stop offset="100%" stop-color="#451A03"/>
+          </linearGradient>
+          <linearGradient id="bench2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#92400E"/>
+            <stop offset="100%" stop-color="#572408"/>
+          </linearGradient>
+        </defs>
+        <rect width="1600" height="400" fill="url(#sky)"/>
+        <polygon points="0,120 420,95 880,145 1340,85 1600,115 1600,400 0,400" fill="url(#bench2)"/>
+        <polygon points="0,185 360,165 760,210 1180,160 1600,195 1600,400 0,400" fill="url(#bench1)"/>
+        <polygon points="0,255 480,235 960,275 1420,230 1600,250 1600,400 0,400" fill="#291509"/>
+        <path d="M120 270 L680 245 L1240 285 L1600 265" stroke="#D97706" stroke-width="3" stroke-opacity="0.45" fill="none"/>
+        <path d="M80 205 L560 185 L1120 220 L1600 198" stroke="#F59E0B" stroke-width="2" stroke-opacity="0.35" fill="none"/>
+      </svg>`;
+      return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+    }
+
+    function escoCreatePpeEquipmentFallback() {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400">
+        <defs>
+          <linearGradient id="ppeBg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#1E293B"/>
+            <stop offset="100%" stop-color="#0F172A"/>
+          </linearGradient>
+        </defs>
+        <rect width="800" height="400" fill="url(#ppeBg)"/>
+        <rect x="0" y="368" width="800" height="32" fill="#F59E0B"/>
+        <path d="M0 368 L32 400 M64 368 L96 400 M128 368 L160 400 M192 368 L224 400 M256 368 L288 400 M320 368 L352 400 M384 368 L416 400 M448 368 L480 400 M512 368 L544 400 M576 368 L608 400 M640 368 L672 400 M704 368 L736 400 M768 368 L800 400" stroke="#111827" stroke-width="14"/>
+        <path d="M180 230 C180 140, 340 140, 340 230 Z" fill="#F97316"/>
+        <rect x="246" y="148" width="28" height="72" rx="6" fill="#FB923C"/>
+        <rect x="160" y="226" width="200" height="18" rx="9" fill="#EA580C"/>
+        <polygon points="540,105 630,260 450,260" fill="#FACC15" stroke="#111827" stroke-width="8" stroke-linejoin="round"/>
+        <rect x="534" y="155" width="12" height="58" rx="5" fill="#111827"/>
+        <circle cx="540" cy="233" r="8" fill="#111827"/>
+        <text x="400" y="325" font-family="sans-serif" font-weight="800" font-size="20" fill="#F8FAFC" text-anchor="middle" letter-spacing="3">HEALTH &amp; SAFETY · PPE</text>
+      </svg>`;
+      return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+    }
+
+    function escoCreateMediaFallbackUri(bgHex, label) {
+      const safeLabel = String(label || 'WEIR ESCO').replace(/[<>&"]/g, '');
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400"><rect width="800" height="400" fill="${bgHex}"/><path d="M0 300 L220 210 L460 275 L800 175 L800 400 L0 400 Z" fill="rgba(0,0,0,0.28)"/><text x="400" y="210" font-family="sans-serif" font-weight="800" font-size="22" fill="#FFFFFF" text-anchor="middle" letter-spacing="2">${safeLabel}</text></svg>`;
+      return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+    }
+
+    function escoRenderMiningPhoto(type, extraClass = '') {
+      const item = ESCO_MINING_MEDIA[type] || ESCO_MINING_MEDIA.excavator;
+      let fallbackUri;
+      if (type === 'hero') {
+        fallbackUri = escoCreateRichMiningBannerFallback();
+      } else if (type === 'ppe') {
+        fallbackUri = escoCreatePpeEquipmentFallback();
+      } else {
+        fallbackUri = escoCreateMediaFallbackUri(item.fallbackColor, item.fallbackLabel);
+      }
+      return `<img src="${item.url}" alt="${item.alt}" class="w-full h-full object-cover object-center ${extraClass}" onerror="this.onerror=null;this.src='${fallbackUri}';" />`;
+    }
+
+    /* =====================================================================
+       WEIR ESCO RESOURCE CENTRE PROTOTYPE CONTROLLER
+       ===================================================================== */
+    const ESCO_DEVICE_DIMENSIONS = {
+      desktop: { width: 1308, height: 816 },
+      tablet:  { width: 804,  height: 810 },
+      mobile:  { width: 403,  height: 806 }
+    };
+
+    const escoState = {
+      breakpoint: 'desktop',
+      view: 'library', // 'library' | 'module' | 'quiz'
+      search: '',
+      category: 'Onboarding',
+      apps: ['Mining', 'Construction'],
+      points: 1450,
+      selectedModuleId: 'safety',
+      activeLessonIdx: 0,
+      videoPlaying: false,
+      videoProgress: 34,
+      sheetTab: 'player', // 'player' | 'transcript'
+      pdfZoom: 100,
+      checklistChecks: [true, true, false, false],
+      quizIndex: 0,
+      quizAnswers: {},
+      quizSubmitted: false,
+      modules: [
+        {
+          id: 'safety',
+          badge: 'Mining module',
+          app: 'Mining',
+          category: 'Onboarding',
+          title: 'Onboarding - Safety essentials',
+          desc: 'Safety protocols, PPE requirements, and emergency procedures for all personnel.',
+          duration: '45 min',
+          art: 'ppe',
+          lessons: [
+            {
+              title: '1. Introduction to Site Safety',
+              type: 'Video',
+              mins: '5 min',
+              completed: true,
+              art: 'team',
+              summary: 'Overview of open-pit hazard zones, haul-truck blind-spot exclusion perimeters, and daily Take-5 safety briefings.',
+              keyTakeaways: [
+                'Maintain a minimum 30-meter exclusion zone around operating hydraulic excavators.',
+                'Always establish positive radio contact with the operator before approaching any machine.'
+              ]
+            },
+            {
+              title: '2. Personal Protective Equipment (PPE) Guide',
+              type: 'PDF',
+              mins: '6 min',
+              completed: true,
+              art: 'ppe',
+              docCode: 'SOP-PPE-2025-REV4',
+              summary: 'Mandatory high-visibility vests, ANSI Z87.1 impact eyewear, ANSI Level A4+ cut-resistant gloves, and dual hearing protection standards.',
+              keyTakeaways: [
+                'Inspect hard-hat suspension cradles for UV cracking prior to every shift.',
+                'Cut-resistant impact gloves are mandatory when handling ESCO ground-engaging tools (GET).'
+              ]
+            },
+            {
+              title: '3. Hazard Identification & Risk Assessment',
+              type: 'Checklist',
+              mins: '8 min',
+              completed: true,
+              art: 'core',
+              summary: 'Interactive Take-5 field risk assessment checklist prior to servicing ground-engaging tools on site.',
+              keyTakeaways: [
+                'Identify stored hydraulic energy and pinch points before removing locking pins.',
+                'Exercise Stop-Work Authority immediately if ground conditions change.'
+              ]
+            },
+            {
+              title: '4. Emergency Evacuation Procedures',
+              type: 'Video',
+              mins: '7 min',
+              completed: true,
+              art: 'team',
+              summary: 'Muster point protocols, emergency UHF radio channels, and pit slope alarm responses across active benches.',
+              keyTakeaways: [
+                'Proceed immediately to your designated upwind muster station on continuous siren.',
+                'Account for all crew members with the Pit Safety Warden before clearing.'
+              ]
+            },
+            {
+              title: '5. Equipment Safety & Lockout/Tagout',
+              type: 'PDF',
+              mins: '5 min',
+              completed: true,
+              art: 'excavator',
+              docCode: 'SOP-LOTO-108-GET',
+              summary: 'Zero-energy isolation steps before inspecting or replacing ESCO bucket teeth, adapters, and lip shrouds.',
+              keyTakeaways: [
+                'Lower the bucket flat onto level ground and bleed pilot accumulator pressure.',
+                'Attach your personal padlock and signed Danger Tag to the battery isolator.'
+              ]
+            },
+            {
+              title: '6. Working at Heights Protocol',
+              type: 'Video',
+              mins: '6 min',
+              completed: true,
+              art: 'quarry',
+              summary: 'Full-body harness anchor inspection and 100% tie-off guidelines on large hydraulic excavator booms and upper decks.',
+              keyTakeaways: [
+                'Use certified overhead fall-arrest anchors whenever working above 1.8 meters.',
+                'Never attach shock-absorbing lanyards to hydraulic hoses or non-rated handrails.'
+              ]
+            },
+            {
+              title: '7. Chemical Handling & MSDS',
+              type: 'Checklist',
+              mins: '4 min',
+              completed: false,
+              art: 'mill',
+              summary: 'Safe storage, spill containment, and Material Safety Data Sheet verification for industrial lubricants and wear compounds.',
+              keyTakeaways: [
+                'Verify Section 4 (First Aid) and Section 8 (PPE Controls) before opening containers.',
+                'Keep spill response kits within 10 meters of all maintenance bays.'
+              ]
+            },
+            {
+              title: '8. Safety Assessment Quiz',
+              type: 'Quiz',
+              mins: '4 min',
+              completed: false,
+              art: 'ppe',
+              summary: '3-question certification check to earn +50 Merch points toward Gold tier.'
+            }
+          ]
+        },
+        {
+          id: 'heavy-equip',
+          badge: 'Mining module',
+          app: 'Mining',
+          category: 'Onboarding',
+          title: 'Onboarding - Heavy Equipment Operations',
+          desc: 'Operating guidelines for excavators, loaders, and haul trucks on site.',
+          duration: '1.5 hrs',
+          art: 'excavator',
+          lessons: []
+        },
+        {
+          id: 'env-compliance',
+          badge: 'Mining module',
+          app: 'Mining',
+          category: 'Onboarding',
+          title: 'Onboarding - Environmental Compliance',
+          desc: 'Dust control, water management, and rehabilitation of excavated areas.',
+          duration: '50 min',
+          art: 'quarry',
+          lessons: []
+        },
+        {
+          id: 'geo-survey',
+          badge: 'Mining module',
+          app: 'Mining',
+          category: 'Onboarding',
+          title: 'Onboarding - Geological Surveying',
+          desc: 'Ore body mapping, sampling techniques, and resource estimation methods.',
+          duration: '2 hrs',
+          art: 'core',
+          lessons: []
+        },
+        {
+          id: 'vertasys',
+          badge: 'Mining module',
+          app: 'Mining',
+          category: 'Vertasys',
+          title: 'Vertasys® Lip & Tooth System',
+          desc: 'Hammerless locking pin installation, wear cap inspection, and shroud replacement.',
+          duration: '35 min',
+          art: 'excavator',
+          lessons: []
+        },
+        {
+          id: 'nexsys',
+          badge: 'Construction',
+          app: 'Construction',
+          category: 'Nexsys',
+          title: 'Nexsys® GET Wear Optimization',
+          desc: 'Maximizing dig efficiency and adapter life across high-abrasion aggregate sites.',
+          duration: '40 min',
+          art: 'mill',
+          lessons: []
+        }
+      ],
+      quizQuestions: [
+        {
+          q: 'What is the mandatory first step before replacing ESCO ground-engaging tools (GET) on an excavator bucket?',
+          options: [
+            'A. Lower the bucket firmly to level ground and execute Lockout/Tagout (LOTO)',
+            'B. Leave the hydraulic system pressurized for quick boom adjustment',
+            'C. Stand directly beneath the raised bucket lip to inspect pin wear',
+            'D. Remove locking pins before notifying the machine operator'
+          ],
+          correct: 0
+        },
+        {
+          q: 'Which of the following is the correct procedure for reporting a safety incident?',
+          options: [
+            'A. Notify your supervisor verbally within 48 hours',
+            'B. Submit an incident report form within 24 hours of the event',
+            'C. Send an email to the safety department at the end of the week',
+            'D. Wait until the next team meeting to bring it up'
+          ],
+          correct: 1
+        },
+        {
+          q: 'Which PPE combination is required at all times inside active open-pit maintenance bays?',
+          options: [
+            'A. Hard hat, high-visibility vest, safety glasses, steel-toe boots, and cut-resistant gloves',
+            'B. High-visibility vest and standard prescription glasses only',
+            'C. Ear defenders only when haul trucks are within 5 meters',
+            'D. Hard hat and canvas gloves without eye protection'
+          ],
+          correct: 0
+        }
+      ]
+    };
+
+    function escoUpdateScale() {
+      const stage = document.getElementById('esco-scale-stage');
+      const outer = document.getElementById('esco-scale-outer');
+      const shell = document.getElementById('esco-device-shell');
+      const zoomBadge = document.getElementById('esco-zoom-badge');
+      if (!stage || !outer || !shell) return;
+
+      const dims = ESCO_DEVICE_DIMENSIONS[escoState.breakpoint] || ESCO_DEVICE_DIMENSIONS.desktop;
+      const targetW = dims.width;
+      const targetH = dims.height;
+
+      const rawStageW = stage.clientWidth || stage.parentElement?.clientWidth || window.innerWidth || targetW;
+      const availW = Math.max(260, rawStageW - 32);
+      const scale = Math.max(0.24, Math.min(1, availW / targetW));
+
+      shell.style.transformOrigin = 'top center';
+      shell.style.transform = `scale(${scale.toFixed(4)})`;
+
+      outer.style.width = `${Math.round(targetW * scale)}px`;
+      outer.style.height = `${Math.round(targetH * scale)}px`;
+
+      if (zoomBadge) {
+        zoomBadge.textContent = scale >= 0.99 ? '100%' : `Fit ${Math.round(scale * 100)}%`;
+      }
+    }
+
+    function escoSetBreakpoint(bp) {
+      escoState.breakpoint = bp;
+      const shell = document.getElementById('esco-device-shell');
+      const deskBezelTop = document.getElementById('esco-desktop-bezel-top');
+      const deskChrome = document.getElementById('esco-desktop-chrome');
+      const deskStand = document.getElementById('esco-desktop-stand');
+      const mobStatus = document.getElementById('esco-mobile-statusbar');
+      const dynIsland = document.getElementById('esco-dynamic-island');
+      const homeInd = document.getElementById('esco-home-indicator');
+      const drawerFooter = document.getElementById('esco-drawer-footer');
+
+      if (shell) shell.setAttribute('data-device', bp);
+
+      document.querySelectorAll('#esco-tl-embed-host .esco-bp-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-bp') === bp;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+
+      const isDesktop = bp === 'desktop';
+      if (deskBezelTop) deskBezelTop.classList.toggle('hidden', !isDesktop);
+      if (deskChrome) deskChrome.classList.toggle('hidden', !isDesktop);
+      if (deskStand) deskStand.classList.toggle('hidden', !isDesktop);
+      if (mobStatus) {
+        mobStatus.classList.toggle('hidden', isDesktop);
+        mobStatus.classList.toggle('flex', !isDesktop);
+      }
+      if (dynIsland) {
+        dynIsland.classList.toggle('hidden', bp !== 'mobile');
+        dynIsland.classList.toggle('flex', bp === 'mobile');
+      }
+      if (homeInd) {
+        homeInd.classList.toggle('hidden', isDesktop);
+        homeInd.classList.toggle('flex', !isDesktop);
+      }
+      if (drawerFooter) {
+        drawerFooter.className = bp === 'mobile'
+          ? 'p-4 border-t border-gray-200 bg-gray-50 flex flex-col gap-2'
+          : 'p-4 border-t border-gray-200 bg-gray-50 flex flex-row-reverse gap-2';
+      }
+
+      escoRender();
+      if (!document.getElementById('esco-lesson-drawer')?.classList.contains('hidden')) {
+        escoRenderLessonSheet();
+      }
+      requestAnimationFrame(escoUpdateScale);
+    }
+
+    function escoGetFilteredModules() {
+      return escoState.modules.filter((m) => {
+        const matchCat = escoState.category === 'All' || m.category === escoState.category;
+        const matchApp = escoState.apps.length === 0 || escoState.apps.includes(m.app);
+        const q = escoState.search.trim().toLowerCase();
+        const matchSearch = !q || m.title.toLowerCase().includes(q) || m.desc.toLowerCase().includes(q);
+        return matchCat && matchApp && matchSearch;
+      });
+    }
+
+    function escoRender() {
+      const container = document.getElementById('esco-app-content');
+      if (!container) return;
+
+      const isMobile = escoState.breakpoint === 'mobile';
+      const isDesktop = escoState.breakpoint === 'desktop';
+      const goldTarget = 1700;
+      const remainingPts = Math.max(0, goldTarget - escoState.points);
+      const tierPct = Math.min(100, Math.round((escoState.points / goldTarget) * 100));
+
+      if (escoState.view === 'library') {
+        const filtered = escoGetFilteredModules();
+        const drawerCount = document.getElementById('esco-drawer-count');
+        if (drawerCount) drawerCount.textContent = String(filtered.length);
+
+        const pillsHtml = ['All', 'Onboarding', 'Vertasys', 'Nexsys'].map((cat) => {
+          const active = escoState.category === cat;
+          return `<button type="button" onclick="escoSetCategory('${cat}')" aria-pressed="${active}" class="esco-pill ${active ? 'bg-[#52525B] text-white border-[#52525B] hover:bg-[#3F3F46]' : 'bg-white text-gray-700 border-gray-300 hover:bg-gray-50 hover:border-gray-400'} px-3 py-1.5 rounded-full border text-[11px] font-semibold cursor-pointer whitespace-nowrap">${cat}</button>`;
+        }).join('');
+
+        const cardsHtml = filtered.map((m) => {
+          const totalItems = m.lessons.length || 8;
+          const doneItems = m.lessons.length ? m.lessons.filter((l) => l.completed).length : (m.id === 'heavy-equip' ? 3 : 6);
+          const pct = Math.round((doneItems / totalItems) * 100);
+          return `
+            <article
+              tabindex="0"
+              role="button"
+              onclick="escoOpenModule('${m.id}')"
+              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();escoOpenModule('${m.id}');}"
+              class="esco-module-card bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm cursor-pointer flex flex-col justify-between group"
+            >
+              <div>
+                <div class="relative h-36 bg-gray-900 overflow-hidden">
+                  ${escoRenderMiningPhoto(m.art, 'group-hover:scale-105 transition-transform duration-500')}
+                  <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/20"></div>
+                  <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-white/95 backdrop-blur-xs text-gray-900 text-[10px] font-bold shadow-sm">
+                    ${m.badge}
+                  </span>
+                </div>
+                <div class="p-4">
+                  <div class="flex items-center justify-between text-[11px] text-gray-500 mb-1.5">
+                    <span>${totalItems} items · ${m.duration}</span>
+                    <span class="font-mono text-[10px] text-gray-400">EN · ES · FR</span>
+                  </div>
+                  <h3 class="font-bold text-sm text-gray-900 group-hover:text-[#004289] transition-colors">${m.title}</h3>
+                  <p class="text-xs text-gray-600 mt-1 line-clamp-2 leading-relaxed">${m.desc}</p>
+                </div>
+              </div>
+              <div class="px-4 pb-4 pt-1">
+                <div class="flex items-center justify-between text-[11px] font-semibold text-gray-600 mb-1">
+                  <span>${doneItems} of ${totalItems} complete</span>
+                  <span class="text-[#004289] font-bold tabular-nums">${pct}%</span>
+                </div>
+                <div class="w-full h-1.5 bg-gray-200 rounded-full overflow-hidden">
+                  <div class="h-full bg-[#004289] rounded-full transition-all" style="width:${pct}%"></div>
+                </div>
+                <div class="mt-3 flex justify-end text-[#004289] text-xs">
+                  <span class="w-6 h-6 rounded-full group-hover:bg-[#004289] group-hover:text-white flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-arrow-right group-hover:translate-x-0.5 transition-transform" aria-hidden="true"></i>
+                  </span>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        container.innerHTML = `
+          <!-- Modern Mining Site Hero Banner with Dark Charcoal/Navy Overlay & High-Contrast "Training library" Title -->
+          <div class="relative ${isMobile ? 'h-[156px]' : 'h-[192px]'} w-full overflow-hidden bg-[#060F18] border-b border-gray-300/60">
+            <div class="absolute inset-0 z-0">
+              ${escoRenderMiningPhoto('hero', 'brightness-[0.55] contrast-110')}
+            </div>
+            <div
+              class="absolute inset-0 z-10"
+              style="background: linear-gradient(90deg, rgba(6, 15, 24, 0.88) 0%, rgba(6, 15, 24, 0.76) 55%, rgba(6, 15, 24, 0.65) 100%);"
+            ></div>
+            <div class="relative z-20 h-full max-w-[1200px] mx-auto px-4 sm:px-6 flex items-center">
+              <h1
+                class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight"
+                style="text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85), 0 1px 3px rgba(0, 0, 0, 0.9);"
+              >
+                Training library
+              </h1>
+            </div>
+          </div>
+
+          <div class="max-w-[1200px] mx-auto px-4 sm:px-6 pt-5">
+            <!-- Merch Points & Current Level Card -->
+            <div class="bg-white rounded-xl border border-gray-200 p-4 sm:p-5 shadow-sm mb-5">
+              ${isMobile ? `
+                <div class="grid grid-cols-2 gap-3 pb-3 border-b border-gray-100">
+                  <div>
+                    <div class="text-[11px] text-gray-500 font-semibold">Merch points</div>
+                    <div class="text-xl font-extrabold text-[#004289] tabular-nums mt-0.5">${escoState.points.toLocaleString()}</div>
+                    <div class="text-[10px] font-bold text-emerald-700">+150 this month</div>
+                  </div>
+                  <div class="flex items-start justify-end gap-2 text-right">
+                    <div>
+                      <div class="text-[11px] text-gray-500 font-semibold">Current level</div>
+                      <div class="text-base font-extrabold text-gray-900 mt-0.5">${remainingPts === 0 ? 'Gold' : 'Silver'}</div>
+                      <div class="text-[10px] text-gray-500">${remainingPts === 0 ? 'Gold tier unlocked' : 'Keep learning for Gold'}</div>
+                    </div>
+                    <span class="w-8 h-8 rounded-full bg-gray-200 text-gray-600 flex items-center justify-center shrink-0 mt-1">
+                      <i class="fa-regular fa-star text-xs" aria-hidden="true"></i>
+                    </span>
+                  </div>
+                </div>
+                <div class="pt-3">
+                  <div class="flex items-center justify-between text-[11px] font-semibold mb-1">
+                    <span class="text-gray-600">To next level (Gold)</span>
+                    <span class="font-bold text-gray-900 tabular-nums">${remainingPts} pts left</span>
+                  </div>
+                  <div class="w-full h-1.5 bg-gray-200 rounded-full overflow-hidden">
+                    <div class="h-full bg-[#004289] rounded-full" style="width:${tierPct}%"></div>
+                  </div>
+                </div>
+              ` : `
+                <div class="grid grid-cols-3 items-center gap-6">
+                  <div>
+                    <div class="text-xs text-gray-500 font-semibold">Merch points</div>
+                    <div class="flex items-baseline gap-2 mt-1">
+                      <span class="text-2xl font-extrabold text-[#004289] tabular-nums">${escoState.points.toLocaleString()}</span>
+                      <span class="text-xs font-bold text-emerald-700">+150 this month</span>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-3 sm:border-x sm:border-gray-200 sm:px-6">
+                    <span class="w-10 h-10 rounded-full bg-gray-200 text-gray-600 flex items-center justify-center shrink-0">
+                      <i class="fa-regular fa-star text-sm" aria-hidden="true"></i>
+                    </span>
+                    <div>
+                      <div class="text-xs text-gray-500 font-semibold">Current level</div>
+                      <div class="text-lg font-extrabold text-gray-900">${remainingPts === 0 ? 'Gold' : 'Silver'}</div>
+                      <div class="text-[11px] text-gray-500">Keep learning to reach Gold</div>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="flex items-center justify-between text-xs mb-1.5">
+                      <span class="text-gray-600 font-semibold">To next level (Gold)</span>
+                      <span class="text-base font-extrabold text-gray-900 tabular-nums">${remainingPts}</span>
+                    </div>
+                    <div class="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
+                      <div class="h-full bg-[#004289] rounded-full" style="width:${tierPct}%"></div>
+                    </div>
+                  </div>
+                </div>
+              `}
+            </div>
+
+            <!-- Catalog Layout: Sidebar on Desktop, Drawer Trigger on Tablet/Mobile -->
+            <div class="${isDesktop ? 'grid grid-cols-12 gap-6' : 'block'}">
+              ${isDesktop ? `
+                <aside class="col-span-3 space-y-4">
+                  <div class="bg-white rounded-xl border border-gray-200 p-4 shadow-sm">
+                    <div class="flex items-center justify-between pb-2.5 border-b border-gray-200">
+                      <span class="font-bold text-sm text-gray-900">Filters</span>
+                      <button type="button" onclick="escoClearFilters()" class="text-xs font-semibold text-[#004289] hover:underline active:opacity-70 cursor-pointer">Clear all</button>
+                    </div>
+                    <div class="pt-3 space-y-1 text-xs">
+                      <div class="font-bold text-gray-800 mb-1.5">Application</div>
+                      <label class="flex items-center gap-2 py-1.5 px-2 -mx-2 rounded-md hover:bg-gray-100 active:bg-gray-200 transition-colors cursor-pointer">
+                        <input type="checkbox" onchange="escoToggleAppFilter('Mining')" ${escoState.apps.includes('Mining') ? 'checked' : ''} class="accent-[#004289]" />
+                        <span>Mining</span>
+                      </label>
+                      <label class="flex items-center gap-2 py-1.5 px-2 -mx-2 rounded-md hover:bg-gray-100 active:bg-gray-200 transition-colors cursor-pointer">
+                        <input type="checkbox" onchange="escoToggleAppFilter('Construction')" ${escoState.apps.includes('Construction') ? 'checked' : ''} class="accent-[#004289]" />
+                        <span>Construction</span>
+                      </label>
+                    </div>
+                  </div>
+                </aside>
+              ` : ''}
+
+              <div class="${isDesktop ? 'col-span-9' : 'w-full'}">
+                <!-- Search Input -->
+                <div class="relative mb-3">
+                  <input
+                    type="text"
+                    value="${escoState.search}"
+                    oninput="escoSetSearch(this.value)"
+                    placeholder="Search training modules..."
+                    class="w-full bg-white border border-gray-300 hover:border-gray-400 rounded-lg pl-3.5 pr-9 py-2 text-xs text-gray-900 focus:outline-none focus:border-[#004289] transition-colors"
+                  />
+                  <i class="fa-solid fa-magnifying-glass text-gray-400 text-xs absolute right-3 top-1/2 -translate-y-1/2" aria-hidden="true"></i>
+                </div>
+
+                <!-- Non-Overlapping Category Pills + Filter Button -->
+                ${isMobile ? `
+                  <div class="space-y-2 mb-3">
+                    <div class="flex flex-wrap gap-1.5">${pillsHtml}</div>
+                    <button
+                      type="button"
+                      onclick="escoToggleFilterDrawer(true)"
+                      class="esco-btn-secondary w-full py-2 px-3 rounded-lg text-xs font-bold flex items-center justify-center gap-2 cursor-pointer"
+                    >
+                      <i class="fa-solid fa-sliders text-[11px]" aria-hidden="true"></i>
+                      <span>Filter</span>
+                    </button>
+                  </div>
+                ` : `
+                  <div class="flex items-center justify-between gap-2 mb-3">
+                    <div class="flex flex-wrap gap-1.5">${pillsHtml}</div>
+                    ${!isDesktop ? `
+                      <button
+                        type="button"
+                        onclick="escoToggleFilterDrawer(true)"
+                        class="esco-btn-secondary py-1.5 px-3.5 rounded-lg text-xs font-bold flex items-center gap-2 cursor-pointer shrink-0"
+                      >
+                        <i class="fa-solid fa-sliders text-[11px]" aria-hidden="true"></i>
+                        <span>Filter</span>
+                      </button>
+                    ` : ''}
+                  </div>
+                `}
+
+                <div class="flex items-center justify-between text-xs text-gray-500 mb-3">
+                  <span>Found ${filtered.length} results</span>
+                  <span>Sort by <strong class="text-gray-800">Newest ▾</strong></span>
+                </div>
+
+                <!-- Module Cards Grid -->
+                <div class="grid ${isMobile ? 'grid-cols-1' : 'grid-cols-2'} gap-4">
+                  ${cardsHtml || '<div class="col-span-full bg-white rounded-xl p-8 text-center text-xs text-gray-500 border border-gray-200">No training modules match your active filters.</div>'}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (escoState.view === 'module') {
+        const mod = escoState.modules.find((m) => m.id === escoState.selectedModuleId) || escoState.modules[0];
+        const lessons = mod.lessons.length ? mod.lessons : escoState.modules[0].lessons;
+        const completedCount = lessons.filter((l) => l.completed).length;
+        const pct = Math.round((completedCount / lessons.length) * 100);
+
+        container.innerHTML = `
+          <div class="max-w-[1200px] mx-auto px-4 sm:px-6 pt-4">
+            <!-- Breadcrumb -->
+            <div class="flex items-center gap-1.5 text-[11px] text-[#004289] font-semibold mb-3">
+              <button type="button" onclick="escoNavigate('library')" class="hover:underline active:opacity-70 cursor-pointer">Training library</button>
+              <span class="text-gray-400">▸</span>
+              <span class="text-gray-600 truncate">${mod.title}</span>
+            </div>
+
+            <!-- Split Module Hero Card -->
+            <div class="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm grid ${isMobile ? 'grid-cols-1' : 'grid-cols-12'} mb-5">
+              <div class="${isMobile ? '' : 'col-span-7'} p-5 sm:p-6 flex flex-col justify-between">
+                <div>
+                  <span class="inline-block px-2.5 py-0.5 rounded-full border border-gray-300 text-[10px] font-bold text-gray-700 mb-2">
+                    ${mod.badge}
+                  </span>
+                  <h1 class="text-xl sm:text-2xl font-extrabold text-gray-900">${mod.title}</h1>
+                  <p class="text-xs text-gray-600 mt-1.5 leading-relaxed">${mod.desc}</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-4 mt-4 pt-3 border-t border-gray-100 text-[11px] text-gray-600 font-semibold">
+                  <span><i class="fa-regular fa-file-lines mr-1 text-[#004289]" aria-hidden="true"></i>${lessons.length} safety items</span>
+                  <span><i class="fa-regular fa-clock mr-1 text-[#004289]" aria-hidden="true"></i>45 minutes total</span>
+                </div>
+              </div>
+              <div class="${isMobile ? 'h-40' : 'col-span-5 min-h-[190px]'} bg-gray-900 relative overflow-hidden">
+                ${escoRenderMiningPhoto(mod.art)}
+              </div>
+            </div>
+
+            <!-- Course Outline & Progress Sidebar -->
+            <div class="grid ${isDesktop ? 'grid-cols-12 gap-6' : 'grid-cols-1 gap-5'}">
+              <div class="${isDesktop ? 'col-span-8' : ''} space-y-2.5">
+                <h2 class="text-sm font-extrabold text-gray-900 mb-2">Module Course Outline</h2>
+                ${lessons.map((lesson, idx) => `
+                  <button
+                    type="button"
+                    onclick="escoOpenLesson(${idx})"
+                    class="esco-lesson-row group w-full bg-white rounded-xl border border-gray-200 p-3 flex items-center justify-between gap-3 text-left cursor-pointer"
+                  >
+                    <div class="flex items-center gap-3 min-w-0">
+                      <span class="w-6 h-6 rounded-full ${lesson.completed ? 'bg-[#15803D] text-white' : 'bg-gray-200 text-gray-600 group-hover:bg-[#004289] group-hover:text-white'} flex items-center justify-center text-[10px] transition-colors shrink-0">
+                        <i class="fa-solid ${lesson.completed ? 'fa-check' : 'fa-info'}" aria-hidden="true"></i>
+                      </span>
+                      <div class="w-14 h-10 rounded-md overflow-hidden bg-gray-900 shrink-0">
+                        ${escoRenderMiningPhoto(lesson.art, 'group-hover:scale-105 transition-transform duration-300')}
+                      </div>
+                      <div class="min-w-0">
+                        <div class="text-xs font-bold text-gray-900 group-hover:text-[#004289] transition-colors truncate">${lesson.title}</div>
+                        <div class="text-[11px] text-gray-500 mt-0.5">
+                          ${lesson.type} • ${lesson.mins} • <span class="${lesson.completed ? 'text-emerald-700 font-semibold' : ''}">${lesson.completed ? 'Completed ✓' : 'Not started'}</span>
+                        </div>
+                      </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-[10px] text-gray-400 group-hover:text-[#004289] group-hover:translate-x-0.5 transition-all shrink-0" aria-hidden="true"></i>
+                  </button>
+                `).join('')}
+              </div>
+
+              <aside class="${isDesktop ? 'col-span-4' : ''}">
+                <div class="bg-white rounded-xl border border-gray-200 p-5 shadow-sm">
+                  <h3 class="text-sm font-extrabold text-gray-900 mb-2">Your Progress</h3>
+                  <div class="flex items-center justify-between text-xs mb-1.5">
+                    <span class="text-gray-600">${completedCount} of ${lessons.length} items complete</span>
+                    <span class="font-bold text-[#004289] tabular-nums">${pct}%</span>
+                  </div>
+                  <div class="w-full h-2 bg-gray-200 rounded-full overflow-hidden mb-4">
+                    <div class="h-full bg-[#004289] rounded-full" style="width:${pct}%"></div>
+                  </div>
+                  <button
+                    type="button"
+                    onclick="escoNavigate('quiz')"
+                    class="esco-btn-primary w-full py-2.5 px-4 rounded-md font-bold text-xs flex items-center justify-center gap-2 cursor-pointer"
+                  >
+                    <span>Resume Safety Assessment</span>
+                    <i class="fa-solid fa-arrow-right text-[10px]" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </aside>
+            </div>
+          </div>
+        `;
+      } else if (escoState.view === 'quiz') {
+        const qObj = escoState.quizQuestions[escoState.quizIndex];
+        const totalQ = escoState.quizQuestions.length;
+        const selectedOpt = escoState.quizAnswers[escoState.quizIndex];
+        const progressPct = Math.round(((escoState.quizIndex + (escoState.quizSubmitted ? 1 : 0)) / totalQ) * 100);
+
+        if (escoState.quizSubmitted) {
+          const score = escoState.quizQuestions.reduce((acc, q, i) => acc + (escoState.quizAnswers[i] === q.correct ? 1 : 0), 0);
+          container.innerHTML = `
+            <div class="max-w-2xl mx-auto px-4 sm:px-6 pt-8">
+              <div class="bg-white rounded-xl border border-gray-200 p-6 sm:p-8 text-center shadow-sm">
+                <div class="w-12 h-12 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto mb-3 text-lg">
+                  <i class="fa-solid fa-award" aria-hidden="true"></i>
+                </div>
+                <h2 class="text-xl font-extrabold text-gray-900">Safety Assessment Complete</h2>
+                <p class="text-xs text-gray-600 mt-1.5">You scored <strong>${score} of ${totalQ}</strong> and earned <strong>+50 Merch points</strong>.</p>
+                <div class="mt-6 flex flex-wrap justify-center gap-3">
+                  <button type="button" onclick="escoNavigate('module')" class="esco-btn-secondary px-4 py-2 rounded-md text-xs font-bold cursor-pointer">Back to Module</button>
+                  <button type="button" onclick="escoNavigate('library')" class="esco-btn-primary px-4 py-2 rounded-md text-xs font-bold cursor-pointer">Return to Training Library</button>
+                </div>
+              </div>
+            </div>
+          `;
+          requestAnimationFrame(escoUpdateScale);
+          return;
+        }
+
+        container.innerHTML = `
+          <div class="max-w-3xl mx-auto px-4 sm:px-6 pt-5">
+            <div class="flex items-center gap-1.5 text-[11px] text-[#004289] font-semibold mb-3">
+              <button type="button" onclick="escoNavigate('module')" class="hover:underline active:opacity-70 cursor-pointer">Onboarding - Safety essentials</button>
+              <span class="text-gray-400">▸</span>
+              <span class="text-gray-600">Assessment quiz</span>
+            </div>
+
+            <div class="flex items-center justify-between mb-2">
+              <h1 class="text-base sm:text-lg font-extrabold text-gray-900">8. Safety Assessment Quiz</h1>
+              <div class="text-right text-[11px]">
+                <div class="font-bold text-[#004289]">Question ${escoState.quizIndex + 1} of ${totalQ}</div>
+                <div class="text-gray-500">${progressPct}% Complete</div>
+              </div>
+            </div>
+            <div class="w-full h-1.5 bg-gray-200 rounded-full overflow-hidden mb-5">
+              <div class="h-full bg-[#004289] rounded-full transition-all" style="width:${Math.max(20, progressPct)}%"></div>
+            </div>
+
+            <div class="bg-white rounded-xl border border-gray-200 p-5 sm:p-6 shadow-sm">
+              <div class="text-[11px] font-bold text-[#004289] mb-1">Question ${escoState.quizIndex + 1}</div>
+              <h2 class="text-sm sm:text-base font-bold text-gray-900 mb-4">${qObj.q}</h2>
+              <div class="space-y-2.5">
+                ${qObj.options.map((opt, oIdx) => {
+                  const chosen = selectedOpt === oIdx;
+                  return `
+                    <button
+                      type="button"
+                      onclick="escoSelectQuizOption(${oIdx})"
+                      aria-pressed="${chosen}"
+                      class="esco-quiz-option w-full text-left p-3 rounded-lg border text-xs flex items-center gap-3 cursor-pointer ${chosen ? 'border-[#004289] bg-blue-50/75 text-[#004289] font-semibold shadow-2xs' : 'border-gray-200 hover:bg-gray-50 hover:border-gray-300 active:bg-gray-100 text-gray-700'}"
+                    >
+                      <span class="w-4 h-4 rounded-full border flex items-center justify-center shrink-0 ${chosen ? 'border-[#004289]' : 'border-gray-400'}">
+                        ${chosen ? '<span class="w-2 h-2 rounded-full bg-[#004289]"></span>' : ''}
+                      </span>
+                      <span>${opt}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between mt-4">
+              <button
+                type="button"
+                onclick="escoQuizStep(-1)"
+                ${escoState.quizIndex === 0 ? 'disabled' : ''}
+                class="esco-btn-secondary px-4 py-2 rounded-md text-xs font-bold disabled:opacity-40 cursor-pointer"
+              >
+                Previous Question
+              </button>
+              <button
+                type="button"
+                onclick="escoQuizStep(1)"
+                class="esco-btn-primary px-5 py-2 rounded-md text-xs font-bold cursor-pointer"
+              >
+                ${escoState.quizIndex === totalQ - 1 ? 'Submit Assessment' : 'Next Question'}
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      requestAnimationFrame(escoUpdateScale);
+    }
+
+    function escoNavigate(view) {
+      escoState.view = view;
+      if (view === 'quiz') {
+        escoState.quizIndex = 0;
+        escoState.quizSubmitted = false;
+      }
+      escoRender();
+      const vp = document.getElementById('esco-tl-viewport');
+      if (vp) vp.scrollTop = 0;
+    }
+
+    function escoSetSearch(val) {
+      escoState.search = val;
+      escoRender();
+    }
+
+    function escoSetCategory(cat) {
+      escoState.category = cat;
+      escoRender();
+    }
+
+    function escoToggleAppFilter(app) {
+      const idx = escoState.apps.indexOf(app);
+      if (idx >= 0) escoState.apps.splice(idx, 1);
+      else escoState.apps.push(app);
+      escoRender();
+    }
+
+    function escoClearFilters() {
+      escoState.category = 'All';
+      escoState.search = '';
+      escoState.apps = ['Mining', 'Construction'];
+      escoRender();
+    }
+
+    function escoToggleFilterDrawer(open) {
+      const drawer = document.getElementById('esco-filter-drawer-backdrop');
+      if (drawer) drawer.classList.toggle('hidden', !open);
+    }
+
+    function escoOpenModule(id) {
+      escoState.selectedModuleId = id;
+      escoNavigate('module');
+    }
+
+    /* =====================================================================
+       SLIDE-OVER SIDE-SHEET / MOBILE BOTTOM-SHEET CONTENT VIEWER
+       ===================================================================== */
+    function escoOpenLesson(idx) {
+      const lessons = escoState.modules[0].lessons;
+      const lesson = lessons[idx];
+      if (!lesson) return;
+      if (lesson.type === 'Quiz') {
+        escoNavigate('quiz');
+        return;
+      }
+      escoState.activeLessonIdx = idx;
+      escoState.videoPlaying = false;
+      escoState.sheetTab = 'player';
+      escoState.pdfZoom = 100;
+      escoRenderLessonSheet();
+      const drawer = document.getElementById('esco-lesson-drawer');
+      if (drawer) drawer.classList.remove('hidden');
+    }
+
+    function escoCloseLessonDrawer() {
+      escoState.videoPlaying = false;
+      const drawer = document.getElementById('esco-lesson-drawer');
+      if (drawer) drawer.classList.add('hidden');
+    }
+
+    function escoStepLesson(delta) {
+      const lessons = escoState.modules[0].lessons;
+      const nextIdx = escoState.activeLessonIdx + delta;
+      if (nextIdx < 0 || nextIdx >= lessons.length) return;
+      if (lessons[nextIdx].type === 'Quiz') {
+        escoCloseLessonDrawer();
+        escoNavigate('quiz');
+        return;
+      }
+      escoState.activeLessonIdx = nextIdx;
+      escoState.videoPlaying = false;
+      escoState.sheetTab = 'player';
+      escoRenderLessonSheet();
+    }
+
+    function escoToggleVideoPlay() {
+      escoState.videoPlaying = !escoState.videoPlaying;
+      escoRenderLessonSheet();
+    }
+
+    function escoScrubVideo(pct) {
+      escoState.videoProgress = Math.max(5, Math.min(100, pct));
+      escoRenderLessonSheet();
+    }
+
+    function escoSetSheetTab(tab) {
+      escoState.sheetTab = tab;
+      escoRenderLessonSheet();
+    }
+
+    function escoAdjustPdfZoom(delta) {
+      escoState.pdfZoom = Math.max(85, Math.min(130, escoState.pdfZoom + delta));
+      escoRenderLessonSheet();
+    }
+
+    function escoToggleChecklistItem(i) {
+      escoState.checklistChecks[i] = !escoState.checklistChecks[i];
+      escoRenderLessonSheet();
+    }
+
+    function escoRenderLessonSheet() {
+      const lessons = escoState.modules[0].lessons;
+      const idx = escoState.activeLessonIdx;
+      const lesson = lessons[idx];
+      if (!lesson) return;
+
+      const isMobile = escoState.breakpoint === 'mobile';
+      const panel = document.getElementById('esco-lesson-sheet-panel');
+      if (panel) {
+        panel.className = isMobile
+          ? 'esco-sheet-bottom bg-white shadow-2xl flex flex-col overflow-hidden w-full h-[88%] rounded-t-2xl border-t border-gray-200'
+          : 'esco-sheet-right bg-white shadow-2xl flex flex-col overflow-hidden w-full max-w-[540px] h-full border-l border-gray-200';
+      }
+
+      const badge = document.getElementById('esco-sheet-badge');
+      const counter = document.getElementById('esco-sheet-step-counter');
+      const prevBtn = document.getElementById('esco-sheet-prev-btn');
+      const nextBtn = document.getElementById('esco-sheet-next-btn');
+      const completeBtn = document.getElementById('esco-sheet-complete-btn');
+      const body = document.getElementById('esco-sheet-body');
+
+      if (badge) badge.textContent = `${lesson.type} · ${lesson.mins}`;
+      if (counter) counter.textContent = `Item ${idx + 1} of ${lessons.length}`;
+      if (prevBtn) prevBtn.disabled = idx === 0;
+      if (nextBtn) {
+        nextBtn.innerHTML = idx === lessons.length - 2
+          ? '<span>Take Quiz</span><i class="fa-solid fa-arrow-right text-[10px]" aria-hidden="true"></i>'
+          : '<span>Next</span><i class="fa-solid fa-chevron-right text-[10px]" aria-hidden="true"></i>';
+      }
+      if (completeBtn) {
+        completeBtn.innerHTML = lesson.completed
+          ? '<i class="fa-solid fa-check text-[11px]" aria-hidden="true"></i><span>Completed ✓</span>'
+          : '<i class="fa-solid fa-circle-check text-[11px]" aria-hidden="true"></i><span>Mark Complete (+25 pts)</span>';
+        completeBtn.className = lesson.completed
+          ? 'px-4 py-2 rounded-md bg-emerald-700 hover:bg-emerald-800 active:scale-95 text-white text-xs font-bold transition-all cursor-pointer flex items-center gap-2'
+          : 'esco-btn-primary px-4 py-2 rounded-md text-xs font-bold cursor-pointer flex items-center gap-2 shadow-xs';
+      }
+
+      if (!body) return;
+
+      let formatViewerHtml = '';
+      if (lesson.type === 'Video') {
+        const secs = Math.round((escoState.videoProgress / 100) * 300);
+        const minsStr = `${String(Math.floor(secs / 60)).padStart(2, '0')}:${String(secs % 60).padStart(2, '0')}`;
+        formatViewerHtml = `
+          <div class="rounded-xl overflow-hidden border border-gray-300 bg-gray-950 shadow-sm">
+            <div class="relative h-48 sm:h-56 overflow-hidden">
+              ${escoRenderMiningPhoto(lesson.art, 'opacity-85')}
+              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent flex flex-col justify-between p-3.5">
+                <div class="flex items-center justify-between">
+                  <span class="px-2 py-0.5 rounded bg-black/65 text-white text-[10px] font-mono">HD 1080p · CC EN/ES/FR</span>
+                  <span class="px-2 py-0.5 rounded bg-[#004289] text-white text-[10px] font-bold">WEIR Field Training</span>
+                </div>
+                <button
+                  type="button"
+                  onclick="escoToggleVideoPlay()"
+                  class="mx-auto w-12 h-12 rounded-full bg-white/95 hover:bg-white hover:scale-105 active:scale-90 text-[#004289] flex items-center justify-center shadow-lg transition-all cursor-pointer"
+                  aria-label="${escoState.videoPlaying ? 'Pause video' : 'Play video'}"
+                >
+                  <i class="fa-solid ${escoState.videoPlaying ? 'fa-pause' : 'fa-play ml-0.5'} text-sm" aria-hidden="true"></i>
+                </button>
+                <div class="space-y-1.5">
+                  <div
+                    class="w-full h-1.5 bg-white/30 hover:h-2 rounded-full overflow-hidden transition-all cursor-pointer"
+                    onclick="escoScrubVideo(Math.round((event.offsetX / this.clientWidth) * 100))"
+                  >
+                    <div class="h-full bg-[#34D399] rounded-full transition-all" style="width:${escoState.videoProgress}%"></div>
+                  </div>
+                  <div class="flex items-center justify-between text-[10px] font-mono text-gray-200">
+                    <span>${escoState.videoPlaying ? 'Playing...' : 'Paused'} · ${minsStr} / 05:00</span>
+                    <span>1.0x</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 border-b border-gray-200 pb-2">
+            <button
+              type="button"
+              onclick="escoSetSheetTab('player')"
+              class="esco-pill px-3 py-1 rounded-full text-[11px] font-bold cursor-pointer ${escoState.sheetTab === 'player' ? 'bg-[#004289] text-white' : 'bg-gray-200 hover:bg-gray-300 text-gray-700'}"
+            >
+              Key Takeaways
+            </button>
+            <button
+              type="button"
+              onclick="escoSetSheetTab('transcript')"
+              class="esco-pill px-3 py-1 rounded-full text-[11px] font-bold cursor-pointer ${escoState.sheetTab === 'transcript' ? 'bg-[#004289] text-white' : 'bg-gray-200 hover:bg-gray-300 text-gray-700'}"
+            >
+              Field Transcript
+            </button>
+          </div>
+
+          ${escoState.sheetTab === 'transcript' ? `
+            <div class="bg-white rounded-xl border border-gray-200 p-3.5 text-xs text-gray-700 space-y-2 leading-relaxed">
+              <p><span class="font-mono text-[10px] text-[#004289] font-bold">[00:14]</span> Always confirm positive radio contact with the excavator operator before crossing the active bench perimeter.</p>
+              <p><span class="font-mono text-[10px] text-[#004289] font-bold">[02:08]</span> Verify the bucket is lowered flat on level ground and hydraulic pilot pressure is fully bled prior to inspecting ESCO tooth locks.</p>
+            </div>
+          ` : ''}
+        `;
+      } else if (lesson.type === 'PDF') {
+        formatViewerHtml = `
+          <div class="bg-white rounded-xl border border-gray-300 overflow-hidden shadow-xs">
+            <div class="bg-gray-100 px-3.5 py-2 border-b border-gray-200 flex items-center justify-between text-[11px]">
+              <span class="font-mono font-bold text-gray-700">${lesson.docCode || 'WEIR-SOP-2025'}</span>
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="escoAdjustPdfZoom(-15)" class="esco-btn-secondary w-6 h-6 rounded font-bold cursor-pointer">-</button>
+                <span class="font-mono text-[10px] text-gray-600 w-9 text-center">${escoState.pdfZoom}%</span>
+                <button type="button" onclick="escoAdjustPdfZoom(15)" class="esco-btn-secondary w-6 h-6 rounded font-bold cursor-pointer">+</button>
+              </div>
+            </div>
+            <div class="p-4 space-y-3" style="font-size:${escoState.pdfZoom}%">
+              <div class="h-32 rounded-lg overflow-hidden relative">
+                ${escoRenderMiningPhoto(lesson.art)}
+                <span class="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-black/75 text-white text-[10px] font-mono">FIGURE 1.2 · FIELD COMPLIANCE</span>
+              </div>
+              <div class="p-3 rounded-lg bg-amber-50 border border-amber-200 text-[11px] text-amber-950 flex items-start gap-2">
+                <i class="fa-solid fa-triangle-exclamation text-amber-600 mt-0.5" aria-hidden="true"></i>
+                <span><strong>Mandatory Field Control:</strong> Zero-energy isolation and personal LOTO tags must be verified before servicing any ground-engaging tool assembly.</span>
+              </div>
+            </div>
+          </div>
+        `;
+      } else {
+        const checklistItems = [
+          'Inspect hard hat shell, chin strap, and ANSI Z87.1 impact eyewear',
+          'Confirm radio check-in with Pit Supervisor and Excavator Operator',
+          'Verify bucket is grounded flat with personal LOTO padlock applied',
+          'Confirm ANSI Level A4+ cut-resistant gloves prior to pin removal'
+        ];
+        formatViewerHtml = `
+          <div class="bg-white rounded-xl border border-gray-200 p-4 space-y-2.5 shadow-xs">
+            <div class="flex items-center justify-between pb-2 border-b border-gray-100">
+              <span class="text-xs font-extrabold text-gray-900">Take-5 Field Verification Sheet</span>
+              <span class="text-[10px] font-mono font-bold text-[#004289]">${escoState.checklistChecks.filter(Boolean).length}/4 Checked</span>
+            </div>
+            ${checklistItems.map((itemText, cIdx) => `
+              <label class="flex items-start gap-2.5 p-2 rounded-lg hover:bg-gray-50 active:bg-gray-100 transition-colors cursor-pointer text-xs text-gray-800">
+                <input
+                  type="checkbox"
+                  onchange="escoToggleChecklistItem(${cIdx})"
+                  ${escoState.checklistChecks[cIdx] ? 'checked' : ''}
+                  class="mt-0.5 accent-[#004289]"
+                />
+                <span class="${escoState.checklistChecks[cIdx] ? 'line-through text-gray-400' : ''}">${itemText}</span>
+              </label>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      const takeawaysHtml = (lesson.keyTakeaways || []).map((pt) => `
+        <li class="flex items-start gap-2 text-xs text-gray-700">
+          <i class="fa-solid fa-check text-emerald-700 mt-0.5 text-[10px] shrink-0" aria-hidden="true"></i>
+          <span>${pt}</span>
+        </li>
+      `).join('');
+
+      body.innerHTML = `
+        <div>
+          <h3 id="esco-sheet-title" class="text-base sm:text-lg font-extrabold text-gray-900 leading-snug">
+            ${lesson.title}
+          </h3>
+          <p class="text-xs text-gray-600 mt-1 leading-relaxed">${lesson.summary}</p>
+        </div>
+
+        ${formatViewerHtml}
+
+        ${(lesson.type !== 'Video' || escoState.sheetTab === 'player') && takeawaysHtml ? `
+          <div class="bg-white rounded-xl border border-gray-200 p-3.5">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-gray-800 mb-2">
+              Safety Protocol Summary
+            </div>
+            <ul class="space-y-1.5">${takeawaysHtml}</ul>
+          </div>
+        ` : ''}
+      `;
+    }
+
+    function escoCompleteCurrentLesson() {
+      const lesson = escoState.modules[0].lessons[escoState.activeLessonIdx];
+      if (lesson && !lesson.completed) {
+        lesson.completed = true;
+        escoState.points += 25;
+      }
+      escoCloseLessonDrawer();
+      escoRender();
+    }
+
+    function escoSelectQuizOption(optIdx) {
+      escoState.quizAnswers[escoState.quizIndex] = optIdx;
+      escoRender();
+    }
+
+    function escoQuizStep(delta) {
+      const next = escoState.quizIndex + delta;
+      if (next < 0) return;
+      if (next >= escoState.quizQuestions.length) {
+        escoState.quizSubmitted = true;
+        const quizLesson = escoState.modules[0].lessons[7];
+        if (quizLesson && !quizLesson.completed) {
+          quizLesson.completed = true;
+          escoState.points += 50;
+        }
+      } else {
+        escoState.quizIndex = next;
+      }
+      escoRender();
+    }
+
+    function escoResetPrototype() {
+      escoCloseLessonDrawer();
+      escoState.category = 'Onboarding';
+      escoState.search = '';
+      escoState.apps = ['Mining', 'Construction'];
+      escoState.points = 1450;
+      escoState.quizAnswers = {};
+      escoState.quizSubmitted = false;
+      escoState.checklistChecks = [true, true, false, false];
+      escoState.modules[0].lessons[6].completed = false;
+      escoState.modules[0].lessons[7].completed = false;
+      escoNavigate('library');
+    }
+
+    /* Initialize Prototype & Responsive Scale Observer */
+    function initEscoPrototypeComponent() {
+      const host = document.getElementById('esco-tl-embed-host');
+      const stage = document.getElementById('esco-scale-stage');
+      if (!host || !stage) return;
+
+      if (typeof ResizeObserver !== 'undefined') {
+        const ro = new ResizeObserver(() => escoUpdateScale());
+        ro.observe(stage);
+        ro.observe(host);
+      }
+      window.addEventListener('resize', escoUpdateScale);
+      escoSetBreakpoint(escoState.breakpoint || 'desktop');
+      setTimeout(escoUpdateScale, 60);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initEscoPrototypeComponent);
+    } else {
+      initEscoPrototypeComponent();
+    }
+  </script>
+
+  <script>
+    /* Portfolio embed helper: transparent background inside the case study, and report height to the parent page */
+    (function(){
+      if (self === top) return;
+      document.body.style.padding = '0';
+      document.body.style.background = 'transparent';
+      document.documentElement.style.background = 'transparent';
+      var last = 0;
+      function post(){ var h = document.getElementById('esco-tl-embed-host'); var v = Math.ceil((h ? h.getBoundingClientRect().height : document.body.scrollHeight)); if (Math.abs(v-last) > 1) { last = v; parent.postMessage({ type: 'proto-height', height: v }, '*'); } }
+      if (typeof ResizeObserver !== 'undefined') new ResizeObserver(post).observe(document.body);
+      addEventListener('load', post); setInterval(post, 800); post();
+    })();
+  </script>
+</body>
+</html>

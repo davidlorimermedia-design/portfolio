@@ -1,73 +1,355 @@
 <!DOCTYPE html>
-<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Action tracker — demo prototype</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-/* NDA-safe concept demo: fictional sites, people and issues. Designed for 1280×800. */
-:root{--bg:#F5F5F8;--card:#fff;--ink:#16161D;--mute:#5E6070;--line:#E3E3EA;--brand:#5B2BD8;--saf:#D0402B;--qua:#0E7C86;--del:#7A3FD1;--cost:#B07A00}
-*{box-sizing:border-box}body{margin:0;font:14px/1.45 Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);height:100vh;overflow:hidden;-webkit-font-smoothing:antialiased}
-button,select,input,textarea{font:inherit}button{cursor:pointer}
-.top{height:60px;display:flex;align-items:center;gap:14px;padding:0 20px;background:var(--card);border-bottom:1px solid var(--line)}
-.top h1{font-size:18px;margin:0;font-weight:600}.sp{flex:1}
-select{height:40px;border:1.5px solid var(--line);border-radius:8px;padding:0 10px;background:#fff}
-.btn{height:40px;border:0;border-radius:8px;background:var(--brand);color:#fff;font-weight:600;padding:0 16px}
-.btn.sec{background:#EFEAFD;color:var(--brand)}
-.tier{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute)}
-.sub{display:flex;gap:10px;padding:12px 20px;color:var(--mute);font-size:13px;align-items:center}
-.sub b{color:var(--ink)}
-.board{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:0 20px 20px;height:calc(100% - 108px)}
-.col{background:#ECECF2;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px;overflow:auto}
-.col h2{font-size:14px;margin:2px 4px 4px;display:flex;justify-content:space-between;font-weight:600}
-.card{background:var(--card);border-radius:10px;padding:12px;border:1px solid var(--line);display:grid;gap:8px}
-.tags{display:flex;gap:6px;flex-wrap:wrap}.tag{font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;color:#fff}
-.t-Safety{background:var(--saf)}.t-Quality{background:var(--qua)}.t-Delivery{background:var(--del)}.t-Cost{background:var(--cost)}
-.pri{font-size:12px;padding:2px 8px;border-radius:999px;background:#F1F1F5;color:var(--mute)}.esc{font-size:12px;padding:2px 8px;border-radius:999px;background:#FDECEA;color:#9B2C1C;font-weight:600}
-.card b{font-weight:600}.meta{font-size:12px;color:var(--mute)}
-.acts{display:flex;gap:6px}.acts button{height:32px;border-radius:7px;border:1.5px solid var(--line);background:#fff;padding:0 10px;font-size:13px}
-.acts button:hover{border-color:var(--brand);color:var(--brand)}
-dialog{border:0;border-radius:14px;padding:22px;width:440px;box-shadow:0 30px 60px -20px rgba(0,0,0,.35)}
-dialog::backdrop{background:rgba(20,20,30,.4)}
-dialog h3{margin:0 0 14px;font-size:18px}
-dialog label{display:grid;gap:6px;margin-bottom:12px;font-weight:500;font-size:13px}
-dialog input,dialog textarea,dialog select{width:100%;border:1.5px solid var(--line);border-radius:8px;padding:9px 10px}
-.rule{font-size:12px;color:var(--mute);background:#F6F3FF;border-radius:8px;padding:8px 10px;margin-bottom:12px}
-.row{display:flex;gap:8px;justify-content:flex-end}
-.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,100px);background:#16161D;color:#fff;padding:11px 16px;border-radius:10px;transition:transform .3s}.toast.on{transform:translate(-50%,0)}
-.demo{position:fixed;right:10px;bottom:6px;font-size:11px;color:#8A8C9C}
-</style></head><body>
-<div class="top"><h1>Action tracker</h1><span class="tier">Viewing as <select id="tier" aria-label="Your tier"><option value="1">Tier 1 · Team lead</option><option value="2">Tier 2 · Area manager</option><option value="3">Tier 3 · Site manager</option></select></span><span class="sp"></span><select id="cat" aria-label="Filter by category"><option value="">All categories</option><option>Safety</option><option>Quality</option><option>Delivery</option><option>Cost</option></select><button class="btn" id="new">+ Report issue</button></div>
-<div class="sub">Region <b>EMEA (demo)</b> · Site <b>Plant 3</b> · Daily meeting <b>08:30</b> · <span id="cnt"></span></div>
-<div class="board" id="board"></div>
-<dialog id="dlg"><form method="dialog" id="f"><h3>Report an issue</h3>
- <label>Category<select id="fc"><option>Safety</option><option>Quality</option><option>Delivery</option><option>Cost</option></select></label>
- <label>What's the issue?<input id="ft" required placeholder="e.g. Coolant leak at lathe 4"></label>
- <label>Assign owner<select id="fo"></select></label>
- <p class="rule" id="rule"></p>
- <div class="row"><button class="btn sec" value="cancel" type="button" id="cancel">Cancel</button><button class="btn" id="add">Add to board</button></div></form></dialog>
-<div class="toast" id="toast" role="status"></div><span class="demo">Concept demo · fictional data</span>
-<script>
-{
-const $=s=>document.querySelector(s);
-const P={1:['Ana (Cell A)','Ben (Cell B)'],2:['Ana (Cell A)','Ben (Cell B)','Chloe (Machining)','Dev (Assembly)'],3:['Ana (Cell A)','Ben (Cell B)','Chloe (Machining)','Dev (Assembly)','Eva (Quality lead)','Finn (Logistics lead)']};
-let id=6,C=[
- {id:1,c:'Safety',t:'Walkway marking worn by press 2',o:'Ana (Cell A)',p:'High',s:0,e:0},
- {id:2,c:'Quality',t:'Casting porosity on batch 118',o:'Chloe (Machining)',p:'High',s:1,e:1},
- {id:3,c:'Delivery',t:'Liner order waiting on inspection',o:'Dev (Assembly)',p:'Medium',s:0,e:0},
- {id:4,c:'Cost',t:'Scrap rate up on line 2',o:'Ben (Cell B)',p:'Low',s:1,e:0},
- {id:5,c:'Quality',t:'Gauge calibration overdue',o:'Ana (Cell A)',p:'Medium',s:2,e:0}];
-const S=['To do','In progress','Complete'];
-const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function render(){const f=$('#cat').value,tier=+$('#tier').value;
- $('#board').innerHTML=S.map((n,si)=>{const cs=C.filter(c=>c.s===si&&(!f||c.c===f));return `<section class="col" aria-label="${n}"><h2>${n}<span>${cs.length}</span></h2>${cs.map(c=>`<article class="card"><div class="tags"><span class="tag t-${c.c}">${c.c}</span><span class="pri">${c.p}</span>${c.e?`<span class="esc">Escalated to tier ${c.e+1}</span>`:''}</div><b>${esc(c.t)}</b><span class="meta">Owner: ${esc(c.o)}</span><div class="acts">${si<2?`<button data-a="mv" data-id="${c.id}">${si?'Mark complete':'Start'}</button>`:''}${si<2&&c.e<2&&tier>c.e?`<button data-a="es" data-id="${c.id}">Escalate</button>`:''}</div></article>`).join('')||'<p class="meta" style="margin:4px">Nothing here</p>'}</section>`}).join('');
- $('#cnt').textContent=C.filter(c=>c.s<2).length+' open actions'}
-$('#board').onclick=e=>{const b=e.target.closest('button');if(!b)return;const c=C.find(x=>x.id==b.dataset.id);
- if(b.dataset.a==='mv'){c.s++;toast(c.s===2?'Action closed':'Action started')}else{c.e++;toast('Escalated to tier '+(c.e+1)+' for the next meeting')}render()};
-function owners(){const t=+$('#tier').value;$('#fo').innerHTML=P[t].map(p=>`<option>${p}</option>`).join('');
- $('#rule').textContent=`Tier ${t} can assign to ${P[t].length} people. The higher your tier, the more people you can assign actions to.`}
-$('#tier').onchange=()=>{owners();render();toast('Now viewing as '+$('#tier').selectedOptions[0].text)};$('#cat').onchange=render;
-$('#new').onclick=()=>{owners();$('#ft').value='';$('#dlg').showModal();$('#ft').focus()};$('#cancel').onclick=()=>$('#dlg').close();
-$('#f').onsubmit=e=>{const t=$('#ft').value.trim();if(!t){e.preventDefault();$('#ft').focus();return}C.unshift({id:id++,c:$('#fc').value,t,o:$('#fo').value,p:'Medium',s:0,e:0});render();toast('Issue added to To do')};
-let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2000)}
-render();
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WEIR DLA Manager — Interactive Prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class', theme: { extend: {
+      fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'], mono: ['"JetBrains Mono"', 'monospace'] },
+      colors: { spruce: { 950:'#061310',900:'#0C231D',850:'#102E27',800:'#163B32',750:'#1D493E',700:'#265C4F' }, mint: { 300:'#6EE7B7',400:'#34D399',500:'#10B981',600:'#059669' }, weir: { 900:'#00234A', 800:'#00336B', 700:'#004289', 100:'#E1EEF9', 50:'#F0F6FC' } } } } };
+  </script>
+  <style>
+    :root { --bg-canvas:#F5F8F6; --glass-surface-bg:#FFFFFF; --glass-elevated-bg:#F5F8F6; --bg-subtle:#E8EFEA; --bg-subtle-hover:#D4E4DC; --text-primary:#061310; --text-secondary:#13352C; --text-accent:#044E39; --accent-green:#044E39; --glass-border-outer:rgba(14,56,46,.14); --glass-border-strong:rgba(4,78,57,.42); --glass-specular-highlight:0 0 0 0 transparent; --shadow-surface:0 14px 36px -8px rgba(12,35,29,.12),0 4px 12px -2px rgba(12,35,29,.05); }
+    html.dark { --bg-canvas:#05110E; --glass-surface-bg:rgba(12,35,29,.72); --glass-elevated-bg:rgba(16,46,39,.62); --bg-subtle:rgba(52,211,153,.16); --bg-subtle-hover:rgba(52,211,153,.28); --text-primary:#FFFFFF; --text-secondary:#DAF0E7; --text-accent:#6EE7B7; --accent-green:#34D399; --glass-border-outer:rgba(52,211,153,.25); --glass-border-strong:rgba(110,231,183,.52); --glass-specular-highlight:inset 0 1px 0 rgba(110,231,183,.24),inset 0 0 0 1px rgba(52,211,153,.10); --shadow-surface:0 24px 52px -12px rgba(0,0,0,.65),0 8px 20px -4px rgba(0,0,0,.4); }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; background-color:var(--bg-canvas); color:var(--text-primary); font-family:'Plus Jakarta Sans',sans-serif; transition:background-color .3s ease,color .3s ease; }
+    .text-semantic-primary{color:var(--text-primary)} .bg-semantic-accent{background-color:var(--accent-green)}
+    .semantic-badge{background-color:var(--bg-subtle);color:var(--text-accent);border-color:var(--glass-border-outer);backdrop-filter:blur(10px)}
+    .glass-showcase-btn{background-color:var(--bg-subtle);color:var(--text-accent);border:1px solid var(--glass-border-outer);transition:background-color .18s ease,border-color .18s ease,transform .14s cubic-bezier(.16,1,.3,1),box-shadow .18s ease}
+    .glass-showcase-btn:hover{background-color:var(--bg-subtle-hover);border-color:var(--glass-border-strong);transform:translateY(-1px);box-shadow:0 4px 12px -2px rgba(6,19,16,.14)}
+    .glass-showcase-btn:active{transform:scale(.95) translateY(0);box-shadow:inset 0 2px 4px rgba(6,19,16,.18)}
+    .glass-showcase-btn:focus-visible{outline:2px solid #34D399;outline-offset:2px}
+    #px-host{display:block;width:100%;font-family:'Plus Jakarta Sans',sans-serif;background-color:var(--glass-surface-bg);border-color:var(--glass-border-outer);backdrop-filter:blur(22px) saturate(165%);-webkit-backdrop-filter:blur(22px) saturate(165%);box-shadow:var(--shadow-surface),var(--glass-specular-highlight)}
+    #px-host .px-toolbar{background-color:var(--glass-elevated-bg);border-bottom:1px solid var(--glass-border-outer)}
+    #px-host .px-bp-group{background-color:var(--bg-subtle);border:1px solid var(--glass-border-outer)}
+    #px-host .px-bp-btn{color:var(--text-secondary);transition:background-color .18s ease,color .18s ease,transform .14s cubic-bezier(.16,1,.3,1),box-shadow .18s ease}
+    #px-host .px-bp-btn:hover:not(.active){color:var(--text-accent);background-color:rgba(16,185,129,.12)}
+    #px-host .px-bp-btn:active{transform:scale(.95)}
+    #px-host .px-bp-btn:focus-visible{outline:2px solid #34D399;outline-offset:1px}
+    #px-host .px-bp-btn.active{background-color:#044E39;color:#FFFFFF;box-shadow:0 2px 8px rgba(6,19,16,.22)}
+    html.dark #px-host .px-bp-btn.active{background-color:#34D399;color:#061310;box-shadow:0 2px 10px rgba(52,211,153,.32)}
+    #px-host .px-stage{display:flex;justify-content:center;align-items:flex-start;width:100%;min-height:520px;background:radial-gradient(circle at 50% 20%,rgba(16,185,129,.08) 0%,rgba(232,239,234,.72) 100%)}
+    html.dark #px-host .px-stage{background:radial-gradient(circle at 50% 20%,rgba(52,211,153,.12) 0%,rgba(6,19,16,.92) 100%)}
+    #px-scale-outer{position:relative;display:flex;justify-content:center;align-items:flex-start;flex:0 0 auto}
+    #px-host .device-shell{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;display:flex;flex-direction:column;flex:0 0 auto;transition:width .25s cubic-bezier(.16,1,.3,1),height .25s cubic-bezier(.16,1,.3,1),border-radius .25s ease;box-shadow:0 26px 60px -12px rgba(6,19,16,.44),0 0 0 1.5px rgba(52,211,153,.26);transform-origin:top center;will-change:transform}
+    #px-host .device-shell[data-device="desktop"]{width:1308px;height:816px;border-radius:20px;padding:14px 14px 0 14px;background:linear-gradient(180deg,#163B32 0%,#0C231D 100%)}
+    #px-host .device-shell[data-device="tablet"]{width:804px;height:810px;border-radius:36px;padding:18px;background:linear-gradient(145deg,#163B32 0%,#061310 100%)}
+    #px-host .device-shell[data-device="mobile"]{width:403px;height:806px;border-radius:44px;padding:14px;background:linear-gradient(145deg,#1D493E 0%,#061310 100%)}
+    #px-glass{width:100%;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow:hidden;background-color:#F4F6F8}
+    #px-host .device-shell[data-device="desktop"] #px-glass{border-radius:10px 10px 0 0}
+    #px-host .device-shell[data-device="tablet"] #px-glass{border-radius:20px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+    #px-host .device-shell[data-device="mobile"] #px-glass{border-radius:30px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+    #px-screen{width:100%;flex:1 1 0;min-height:0}
+    #px-viewport{height:100%;scrollbar-width:thin;scrollbar-color:rgba(14,56,46,.25) transparent}
+    #px-viewport::-webkit-scrollbar{width:6px} #px-viewport::-webkit-scrollbar-thumb{background-color:rgba(14,56,46,.25);border-radius:9999px}
+    #px-screen button:focus-visible,#px-screen [tabindex]:focus-visible,#px-screen input:focus-visible,#px-screen select:focus-visible,#px-screen textarea:focus-visible{outline:2px solid #004289;outline-offset:2px}
+    /* shared in-app interaction styles (same as Resource Centre) */
+    .app-card{transition:transform .22s cubic-bezier(.16,1,.3,1),box-shadow .22s ease,border-color .22s ease,background-color .18s ease}
+    .app-card:hover{transform:translateY(-3px);border-color:rgba(0,66,137,.45);box-shadow:0 12px 24px -8px rgba(0,42,92,.16),0 4px 10px -2px rgba(0,0,0,.05)}
+    .app-card:active{transform:translateY(0) scale(.985);background-color:#F8FAFC;border-color:#004289}
+    .app-row{transition:transform .18s cubic-bezier(.16,1,.3,1),box-shadow .18s ease,border-color .18s ease,background-color .18s ease}
+    .app-row:hover{transform:translateX(3px);background-color:#F0F6FC;border-color:rgba(0,66,137,.42);box-shadow:0 6px 16px -6px rgba(0,42,92,.14)}
+    .app-row:active{transform:translateX(1px) scale(.988);background-color:#E1EEF9;border-color:#004289}
+    .btn-primary{background-color:#004289;color:#fff;transition:background-color .16s ease,transform .14s cubic-bezier(.16,1,.3,1),box-shadow .16s ease}
+    .btn-primary:hover:not(:disabled){background-color:#00336B;transform:translateY(-1px);box-shadow:0 6px 14px -4px rgba(0,66,137,.42)}
+    .btn-primary:active:not(:disabled){background-color:#00234A;transform:scale(.97);box-shadow:inset 0 2px 4px rgba(0,0,0,.25)}
+    .btn-secondary{background-color:#fff;color:#374151;border:1px solid #D1D5DB;transition:background-color .16s ease,border-color .16s ease,color .16s ease,transform .14s cubic-bezier(.16,1,.3,1)}
+    .btn-secondary:hover:not(:disabled){background-color:#F3F4F6;border-color:#9CA3AF;color:#111827;transform:translateY(-1px)}
+    .btn-secondary:active:not(:disabled){background-color:#E5E7EB;border-color:#6B7280;transform:scale(.97)}
+    .pill{transition:background-color .16s ease,border-color .16s ease,color .16s ease,transform .14s cubic-bezier(.16,1,.3,1),box-shadow .16s ease}
+    .pill:hover{transform:translateY(-1px);box-shadow:0 3px 8px -2px rgba(0,0,0,.12)} .pill:active{transform:scale(.95)}
+    @keyframes slideInRight{from{transform:translateX(100%);opacity:.6}to{transform:translateX(0);opacity:1}}
+    @keyframes slideInUp{from{transform:translateY(100%);opacity:.6}to{transform:translateY(0);opacity:1}}
+    @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+    .sheet-right{animation:slideInRight .28s cubic-bezier(.16,1,.3,1) forwards} .sheet-bottom{animation:slideInUp .28s cubic-bezier(.16,1,.3,1) forwards} .fade-in{animation:fadeIn .2s ease forwards}
+    .tabular-nums{font-variant-numeric:tabular-nums}
+    .toast{position:absolute;left:50%;bottom:22px;transform:translate(-50%,140%);opacity:0;pointer-events:none;transition:transform .3s cubic-bezier(.16,1,.3,1),opacity .2s;z-index:70}
+    .toast.on{transform:translate(-50%,0);opacity:1}
+    .btn-violet{background-color:#5B21B6;color:#fff;transition:background-color .16s ease,transform .14s cubic-bezier(.16,1,.3,1),box-shadow .16s ease}
+    .btn-violet:hover:not(:disabled){background-color:#4C1D95;transform:translateY(-1px);box-shadow:0 6px 14px -4px rgba(91,33,182,.42)}
+    .btn-violet:active:not(:disabled){background-color:#3B0F7A;transform:scale(.97)}
+    .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+  </style>
+</head>
+<body class="p-3 sm:p-6 md:p-8 flex flex-col items-center justify-start">
+  <div aria-hidden="true" class="hidden dark:block fixed inset-0 pointer-events-none overflow-hidden z-0">
+    <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-mint-500/15 blur-3xl"></div>
+    <div class="absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-emerald-500/15 blur-3xl"></div>
+  </div>
+  <div id="px-host" class="relative z-10 w-full max-w-6xl rounded-3xl overflow-hidden border select-none">
+    <div class="px-toolbar px-4 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-2.5 shrink-0">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-semantic-accent animate-pulse" aria-hidden="true"></span>
+        <span class="text-[11px] font-mono font-extrabold uppercase tracking-wider text-semantic-primary">Interactive Prototype</span>
+        <span id="px-zoom" class="semantic-badge px-2.5 py-0.5 rounded-full border text-[10px] font-mono font-bold">Fit 100%</span>
+      </div>
+      <div role="group" aria-label="Switch prototype device breakpoint" class="px-bp-group p-1 rounded-full flex items-center gap-1">
+        <button type="button" data-bp="desktop" aria-pressed="false" class="px-bp-btn px-3 py-1 rounded-full text-[11px] font-bold flex items-center gap-1.5 cursor-pointer"><i class="fa-solid fa-desktop text-[10px]" aria-hidden="true"></i><span>Desktop</span></button>
+        <button type="button" data-bp="tablet" aria-pressed="false" class="px-bp-btn px-3 py-1 rounded-full text-[11px] font-bold flex items-center gap-1.5 cursor-pointer"><i class="fa-solid fa-tablet-screen-button text-[10px]" aria-hidden="true"></i><span>Tablet</span></button>
+        <button type="button" data-bp="mobile" aria-pressed="false" class="px-bp-btn px-3 py-1 rounded-full text-[11px] font-bold flex items-center gap-1.5 cursor-pointer"><i class="fa-solid fa-mobile-screen-button text-[10px]" aria-hidden="true"></i><span>Mobile</span></button>
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" id="px-theme" aria-label="Switch to dark theme" class="glass-showcase-btn w-7 h-7 rounded-full flex items-center justify-center text-[11px] cursor-pointer" title="Toggle Light / Dark Portfolio Frame"><i class="fa-solid fa-moon" aria-hidden="true"></i></button>
+        <button type="button" id="px-reset" class="glass-showcase-btn px-3 py-1 rounded-full text-[11px] font-bold flex items-center gap-1.5 cursor-pointer" title="Reset prototype"><i class="fa-solid fa-rotate-left text-[10px]" aria-hidden="true"></i><span>Reset</span></button>
+      </div>
+    </div>
+    <div id="px-stage" class="px-stage relative w-full p-4 sm:p-6">
+      <div id="px-scale-outer">
+        <div id="px-shell" class="device-shell" data-device="desktop">
+          <div id="px-bezel-top" class="shrink-0 flex items-center justify-center pb-2"><span class="w-2 h-2 rounded-full bg-emerald-400/50 border border-white/20"></span></div>
+          <div id="px-glass">
+            <div id="px-chrome" class="shrink-0 bg-[#0B1F1A] px-3.5 py-2 flex items-center justify-between border-b border-white/10">
+              <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-400/80"></span><span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span><span class="w-2.5 h-2.5 rounded-full bg-emerald-400/80"></span></div>
+              <div class="px-4 py-1 rounded-md bg-white/10 text-[11px] font-mono text-emerald-100/90 flex items-center gap-2"><i class="fa-solid fa-lock text-[9px] text-mint-300" aria-hidden="true"></i><span>dla.weir/action-plan</span></div>
+              <div class="w-10"></div>
+            </div>
+            <div id="px-status" class="hidden shrink-0 bg-[#111827] text-white px-5 pt-2 pb-1.5 items-center justify-between text-[11px] font-bold border-b border-white/10 relative z-40">
+              <span class="w-12 text-left tracking-tight">9:41</span>
+              <div id="px-island" class="hidden w-24 h-4 bg-black rounded-full mx-auto shadow-inner items-center justify-end pr-2 border border-white/10"><span class="w-1.5 h-1.5 rounded-full bg-[#1F2937]"></span></div>
+              <div class="w-12 flex items-center justify-end gap-1.5 text-[10px] text-gray-200"><i class="fa-solid fa-signal" aria-hidden="true"></i><i class="fa-solid fa-wifi" aria-hidden="true"></i><i class="fa-solid fa-battery-full" aria-hidden="true"></i></div>
+            </div>
+            <div id="px-screen" class="relative bg-[#F4F6F8] text-[#111827] overflow-hidden flex flex-col">
+              <div id="px-viewport" class="flex-1 overflow-y-auto overflow-x-hidden relative">
+                <div id="app-header" class="sticky top-0 z-30"></div>
+                <div id="app-root"></div>
+              </div>
+              <div id="app-overlay"></div>
+              <div id="px-toast" class="toast bg-[#111827] text-white text-xs font-semibold px-4 py-2.5 rounded-lg shadow-lg flex items-center gap-2" role="status"></div>
+            </div>
+            <div id="px-home" class="hidden shrink-0 bg-white border-t border-gray-100 py-2.5 items-center justify-center"><span class="w-32 h-1 rounded-full bg-gray-900/85"></span></div>
+          </div>
+          <div id="px-stand" class="shrink-0 flex flex-col items-center">
+            <div class="w-full h-6 bg-[#0C231D] rounded-b-xl border-t border-white/10 flex items-center justify-center"><span class="text-[9px] font-mono tracking-widest uppercase text-emerald-300/60">WEIR DLA</span></div>
+            <div class="w-24 h-5 bg-gradient-to-b from-[#061310] to-[#163B32]"></div>
+            <div class="w-44 h-2 rounded-full bg-[#1D493E] shadow-md"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+/* =====================================================================
+   WEIR DLA MANAGER — DAILY LAYERED ACCOUNTABILITY PROTOTYPE
+   NDA-safe: sites, people, issues and figures are fictional.
+   ===================================================================== */
+const CAT = { Safety: 'bg-rose-600', Quality: 'bg-teal-600', Delivery: 'bg-violet-600', Cost: 'bg-amber-600' };
+const PRI = { High: 'border-rose-300 text-rose-700 bg-rose-50', Medium: 'border-amber-300 text-amber-800 bg-amber-50', Low: 'border-emerald-300 text-emerald-700 bg-emerald-50' };
+const COLS = [['todo', 'To do'], ['doing', 'In progress'], ['done', 'Complete']];
+const PEOPLE = {
+  1: [['AM', 'Ana Marsh', 'Cell lead'], ['BO', 'Ben Okafor', 'Cell lead']],
+  2: [['AM', 'Ana Marsh', 'Cell lead'], ['BO', 'Ben Okafor', 'Cell lead'], ['CR', 'Chloe Reid', 'Machining supervisor'], ['DP', 'Dev Patel', 'Assembly supervisor']],
+  3: [['AM', 'Ana Marsh', 'Cell lead'], ['BO', 'Ben Okafor', 'Cell lead'], ['CR', 'Chloe Reid', 'Machining supervisor'], ['DP', 'Dev Patel', 'Assembly supervisor'], ['EL', 'Eva Lind', 'Quality manager'], ['FG', 'Finn Grant', 'Site logistics']]
+};
+const TIERS = { 1: 'Tier 1 · Cell lead', 2: 'Tier 2 · Area manager', 3: 'Tier 3 · Site manager' };
+const seed = () => [
+  { id: 101, cat: 'Safety', pri: 'High', t: 'Walkway marking worn by press 2', eq: 'Press 2', area: 'Area A', st: 'todo', own: 'AM', esc: 1, cont: 'Cones placed', acts: [['Repaint walkway', 0], ['Check lighting', 1]], com: ['Raised at 08:30 meeting'] },
+  { id: 102, cat: 'Quality', pri: 'Medium', t: 'Review casting porosity, batch 118', eq: 'Unit 01', area: 'Area B', st: 'todo', own: 'CR', esc: 0, cont: 'N/A', acts: [['Section 3 samples', 0]], com: [] },
+  { id: 103, cat: 'Delivery', pri: 'Low', t: 'Confirm liner delivery timing', eq: 'Order 002', area: 'Area B', st: 'doing', own: 'DP', esc: 0, cont: 'N/A', acts: [['Call supplier', 1], ['Update plan', 0], ['Tell customer', 0]], com: ['Supplier promised Thursday'] },
+  { id: 104, cat: 'Cost', pri: 'High', t: 'Scrap rate up on line 2', eq: 'Line 2', area: 'Area C', st: 'doing', own: 'BO', esc: 2, cont: 'Containment: complete', acts: [['Root cause 5-whys', 1], ['Tooling check', 1]], com: [] },
+  { id: 105, cat: 'Quality', pri: 'Medium', t: 'Gauge calibration overdue', eq: 'Gauge G-14', area: 'Area A', st: 'done', own: 'AM', esc: 0, cont: 'Containment: complete', acts: [['Send to lab', 1]], com: [] },
+  { id: 106, cat: 'Safety', pri: 'Medium', t: 'Forklift lane blocked by pallets', eq: 'Bay 4', area: 'Area C', st: 'todo', own: 'BO', esc: 0, cont: 'Lane cleared', acts: [], com: [] }
+];
+const ARCHIVE = [['098', 'Quality', 'Burr on flange face', 'Closed 28 Nov'], ['097', 'Safety', 'Guard missing on drill 3', 'Closed 26 Nov'], ['094', 'Delivery', 'Late impeller castings', 'Closed 21 Nov'], ['091', 'Cost', 'Compressed air leak, bay 2', 'Closed 18 Nov']];
+const S = {};
+function init() { Object.assign(S, { tab: 'plan', tier: 2, cards: seed(), open: null, col: 'todo', form: false, cat: '', meet: null, nid: 107, drag: null }); }
+init();
+const who = id => Object.values(PEOPLE[3]).find(p => p[0] === id) || ['??', 'Unassigned', ''];
+const card = id => S.cards.find(c => c.id === id);
+const av = (id, sz) => `<span class="${sz || 'w-6 h-6 text-[9px]'} rounded-full bg-[#E1EEF9] text-[#004289] font-extrabold flex items-center justify-center shrink-0" title="${who(id)[1]}">${id}</span>`;
+
+function header(bp) {
+  const m = bp === 'mobile';
+  const tabs = [['overview', 'Overview'], ['plan', 'Action plan'], ['archive', 'Archive']].map(([k, l]) => `<button type="button" onclick="S.tab='${k}';PX.render();PX.top()" class="py-3 whitespace-nowrap cursor-pointer transition-all ${S.tab === k ? 'text-[#5B21B6] font-bold border-b-2 border-[#5B21B6]' : 'text-gray-500 hover:text-gray-800'}">${l}</button>`).join('');
+  return `
+  <div class="bg-[#004289] text-white px-4 sm:px-6 h-12 flex items-center justify-between shadow-sm">
+    <div class="flex items-center gap-2.5 min-w-0"><span class="flex items-center"><svg class="h-5 w-auto fill-current" viewBox="0 0 112 28" aria-label="WEIR"><path d="M0 3h6.5l3.2 14.5L13.2 3h5.6l3.5 14.5L25.5 3H32l-6.2 22h-6.1l-3.7-14.2L12.3 25H6.2L0 3zm35 0h19v4.8H41.5v3.8h11v4.6h-11v4h12.8V25H35V3zm22.5 0H64v22h-6.5V3zm10.5 0h12.8c4.8 0 7.7 2.5 7.7 6.8 0 3.1-1.6 5.2-4.3 6.1L89.5 25h-7.3l-4.4-8.2H74.5V25H68V3zm6.5 4.6v4.8h5.4c1.6 0 2.6-.9 2.6-2.4s-1-2.4-2.6-2.4h-5.4z"/></svg></span><span class="h-4 w-px bg-white/25"></span><span class="text-[10px] sm:text-[11px] font-bold tracking-[0.11em] uppercase">DLA Manager</span></div>
+    <label class="flex items-center gap-2 text-[11px]"><span class="${m ? 'sr-only' : 'text-white/80'}">Viewing as</span>
+      <select onchange="S.tier=+this.value;PX.render();PX.toast('Now viewing as '+this.options[this.selectedIndex].text,'fa-user-shield')" class="bg-white/10 border border-white/25 rounded-md px-2 py-1 text-[11px] font-semibold text-white cursor-pointer focus:outline-none">${[1, 2, 3].map(t => `<option value="${t}" class="text-gray-900" ${S.tier === t ? 'selected' : ''}>${m ? 'Tier ' + t : TIERS[t]}</option>`).join('')}</select>
+    </label>
+  </div>
+  <div class="bg-white border-b border-gray-200 px-4 sm:px-6 flex items-center justify-between gap-3">
+    <nav aria-label="DLA sections" class="flex items-center gap-4 sm:gap-6 text-xs font-semibold">${tabs}</nav>
+    <button type="button" onclick="openForm()" class="btn-violet my-1.5 px-3 py-1.5 rounded-md text-[11px] font-bold flex items-center gap-1.5 cursor-pointer shrink-0"><i class="fa-solid fa-plus text-[10px]" aria-hidden="true"></i>${m ? 'Report' : 'Report new issue'}</button>
+  </div>
+  <div class="bg-[#F8F7FC] border-b border-gray-200 px-4 sm:px-6 py-2 flex items-center gap-2 text-[11px] text-gray-600 overflow-x-auto whitespace-nowrap">
+    <i class="fa-solid fa-location-dot text-[#5B21B6]" aria-hidden="true"></i><strong class="text-gray-900">EMEA</strong><span class="text-gray-300">|</span>Plant 3 (demo)<span class="text-gray-300">|</span>Machining & assembly
+    <span class="ml-auto pl-3 text-gray-500"><i class="fa-regular fa-clock mr-1" aria-hidden="true"></i>Tier ${S.tier} meeting 08:30</span>
+  </div>`;
 }
-</script></body></html>
+
+function cardHtml(c, bp) {
+  const done = c.acts.filter(a => a[1]).length;
+  return `<article tabindex="0" role="button" draggable="${bp !== 'mobile'}" data-id="${c.id}" ondragstart="S.drag=${c.id};this.classList.add('opacity-50')" ondragend="this.classList.remove('opacity-50')" onclick="openCard(${c.id})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCard(${c.id})}"
+    class="app-card bg-white rounded-xl border border-gray-200 p-3 shadow-sm cursor-pointer space-y-2">
+    <div class="flex flex-wrap items-center gap-1.5"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold text-white ${CAT[c.cat]}">${c.cat}</span><span class="px-2 py-0.5 rounded-full border text-[10px] font-bold ${PRI[c.pri]}">${c.pri}</span>${c.esc ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-800"><i class="fa-solid fa-arrow-up text-[8px]" aria-hidden="true"></i> Tier ${c.esc + 1}</span>` : ''}</div>
+    <h3 class="text-xs font-bold text-gray-900 leading-snug">${PX.esc(c.t)}</h3>
+    <div class="text-[11px] text-gray-500">Equipment: ${PX.esc(c.eq)} · ${c.area}</div>
+    ${c.cont !== 'N/A' ? `<div class="text-[10px] font-semibold px-2 py-1 rounded-md border ${c.cont.includes('complete') ? 'border-emerald-200 bg-emerald-50 text-emerald-800' : 'border-sky-200 bg-sky-50 text-sky-800'}"><i class="fa-solid fa-shield-halved mr-1" aria-hidden="true"></i>${c.cont}</div>` : '<div class="text-[10px] font-semibold px-2 py-1 rounded-md border border-gray-200 text-gray-500">Containment: N/A</div>'}
+    <div class="flex items-center justify-between pt-1"><span class="text-[10px] font-semibold text-[#5B21B6]">${done}/${c.acts.length} action${c.acts.length === 1 ? '' : 's'}</span>${av(c.own)}</div>
+  </article>`;
+}
+
+function viewPlan(bp) {
+  const m = bp === 'mobile';
+  if (m) {
+    const seg = COLS.map(([k, l]) => `<button type="button" onclick="S.col='${k}';PX.render()" aria-pressed="${S.col === k}" class="pill flex-1 py-1.5 rounded-full text-[11px] font-bold cursor-pointer ${S.col === k ? 'bg-[#5B21B6] text-white' : 'text-gray-600'}">${l} <span class="opacity-70">${S.cards.filter(c => c.st === k).length}</span></button>`).join('');
+    return `<div class="px-4 pt-4 pb-8"><div class="bg-white border border-gray-200 rounded-full p-1 flex gap-1 mb-3">${seg}</div><div class="space-y-2.5">${S.cards.filter(c => c.st === S.col).map(c => cardHtml(c, bp)).join('') || '<p class="text-xs text-gray-500 text-center py-8">Nothing here</p>'}</div></div>`;
+  }
+  return `<div class="px-4 sm:px-6 pt-4 pb-8 grid grid-cols-3 gap-3">
+    ${COLS.map(([k, l]) => { const cs = S.cards.filter(c => c.st === k); return `<section aria-label="${l}" ondragover="event.preventDefault();this.classList.add('ring-2','ring-[#5B21B6]/40')" ondragleave="this.classList.remove('ring-2','ring-[#5B21B6]/40')" ondrop="this.classList.remove('ring-2','ring-[#5B21B6]/40');dropTo('${k}')" class="bg-[#EEF0F4] rounded-xl p-2.5 min-h-[420px] transition-all">
+      <h2 class="text-xs font-extrabold text-gray-800 px-1.5 py-1 mb-1.5 flex items-center justify-between">${l}<span class="text-[11px] font-bold text-gray-500 bg-white rounded-full px-2">${cs.length}</span></h2>
+      <div class="space-y-2.5">${cs.map(c => cardHtml(c, bp)).join('') || '<p class="text-[11px] text-gray-400 text-center py-6">Drop actions here</p>'}</div></section>`; }).join('')}
+  </div>`;
+}
+
+function viewOverview(bp) {
+  const m = bp === 'mobile', open = S.cards.filter(c => c.st !== 'done');
+  const kpi = Object.keys(CAT).map(k => { const n = open.filter(c => c.cat === k).length; return `<div class="bg-white rounded-xl border border-gray-200 p-3.5 shadow-sm"><div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full ${CAT[k]}"></span><span class="text-[11px] font-semibold text-gray-600">${k}</span></div><div class="text-2xl font-extrabold tabular-nums mt-1">${n}</div><div class="text-[10px] text-gray-500">open actions</div></div>`; }).join('');
+  const regions = [['LATAM', 14], ['APAC', 9], ['NAM', 11], ['EMEA', open.length + 6]], mx = Math.max(...regions.map(r => r[1]));
+  return `<div class="max-w-[1200px] mx-auto px-4 sm:px-6 pt-5 pb-8 space-y-4">
+    <div class="bg-white rounded-xl border border-gray-200 p-4 sm:p-5 shadow-sm flex ${m ? 'flex-col items-start' : 'items-center justify-between'} gap-3">
+      <div><div class="text-[11px] font-bold text-[#5B21B6] uppercase tracking-wider">Next meeting · 08:30</div><h1 class="text-lg font-extrabold text-gray-900">Tier ${S.tier} daily accountability</h1><p class="text-xs text-gray-600 mt-0.5">${open.length} open actions to review · 15 minute stand-up</p></div>
+      <button type="button" onclick="startMeeting()" class="btn-violet px-4 py-2.5 rounded-md text-xs font-bold cursor-pointer flex items-center gap-2"><i class="fa-solid fa-play text-[10px]" aria-hidden="true"></i>Start meeting mode</button>
+    </div>
+    <div class="grid ${m ? 'grid-cols-2' : 'grid-cols-4'} gap-3">${kpi}</div>
+    <div class="grid ${m ? 'grid-cols-1' : 'grid-cols-2'} gap-4">
+      <div class="bg-white rounded-xl border border-gray-200 p-4 shadow-sm"><h2 class="text-xs font-extrabold text-gray-900 mb-3">Open actions by region <span class="font-normal text-gray-400">(demo data)</span></h2>
+        <div class="space-y-2.5">${regions.map(([r, n]) => `<div class="grid grid-cols-[52px_1fr_28px] items-center gap-2 text-[11px]"><span class="font-semibold text-gray-700">${r}</span><div class="h-2.5 bg-gray-100 rounded-full overflow-hidden"><div class="h-full rounded-full ${r === 'EMEA' ? 'bg-[#5B21B6]' : 'bg-[#004289]/60'}" style="width:${n / mx * 100}%"></div></div><span class="text-right font-bold tabular-nums">${n}</span></div>`).join('')}</div>
+        <p class="text-[10px] text-gray-500 mt-3">First cross-regional KPI stream: every escalation lands here automatically.</p></div>
+      <div class="bg-white rounded-xl border border-gray-200 p-4 shadow-sm"><h2 class="text-xs font-extrabold text-gray-900 mb-3">Escalated to your tier</h2>
+        ${S.cards.filter(c => c.esc && c.st !== 'done').map(c => `<button type="button" onclick="openCard(${c.id})" class="app-row w-full text-left border border-gray-200 rounded-lg px-3 py-2.5 mb-2 flex items-center justify-between gap-2 cursor-pointer"><span class="flex items-center gap-2 min-w-0"><span class="w-2 h-2 rounded-full ${CAT[c.cat]} shrink-0"></span><span class="text-xs font-semibold truncate">${PX.esc(c.t)}</span></span><span class="text-[10px] font-bold text-rose-700 shrink-0">Tier ${c.esc + 1}</span></button>`).join('') || '<p class="text-xs text-gray-500">Nothing escalated.</p>'}</div>
+    </div></div>`;
+}
+
+function viewArchive(bp) {
+  const m = bp === 'mobile';
+  const rows = ARCHIVE.concat(S.cards.filter(c => c.st === 'done').map(c => [String(c.id), c.cat, c.t, 'Closed today']));
+  return `<div class="max-w-[1200px] mx-auto px-4 sm:px-6 pt-5 pb-8"><h1 class="text-lg font-extrabold text-gray-900 mb-3">Closed actions</h1>
+    <div class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">${m
+      ? rows.map(r => `<div class="px-4 py-3 border-b border-gray-100 last:border-0"><div class="flex items-center gap-2"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold text-white ${CAT[r[1]]}">${r[1]}</span><span class="text-[10px] text-gray-500 font-mono">#${r[0]}</span></div><div class="text-xs font-semibold mt-1">${PX.esc(r[2])}</div><div class="text-[10px] text-gray-500">${r[3]}</div></div>`).join('')
+      : `<table class="w-full text-xs"><thead class="bg-gray-50 text-gray-500 text-[11px]"><tr><th class="text-left font-semibold px-4 py-2.5">ID</th><th class="text-left font-semibold px-4 py-2.5">Category</th><th class="text-left font-semibold px-4 py-2.5">Issue</th><th class="text-left font-semibold px-4 py-2.5">Status</th></tr></thead><tbody>${rows.map(r => `<tr class="border-t border-gray-100 hover:bg-gray-50"><td class="px-4 py-2.5 font-mono text-gray-500">#${r[0]}</td><td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold text-white ${CAT[r[1]]}">${r[1]}</span></td><td class="px-4 py-2.5 font-semibold">${PX.esc(r[2])}</td><td class="px-4 py-2.5 text-emerald-700 font-semibold"><i class="fa-solid fa-check mr-1" aria-hidden="true"></i>${r[3]}</td></tr>`).join('')}</tbody></table>`}</div></div>`;
+}
+
+function sheet(bp, inner) {
+  const m = bp === 'mobile';
+  return `<div class="absolute inset-0 z-50 bg-slate-950/50 backdrop-blur-[1px] flex ${m ? 'items-end' : 'justify-end'}" onclick="if(event.target===this)closeAll()"><div role="dialog" aria-modal="true" class="${m ? 'sheet-bottom w-full h-[86%] rounded-t-2xl' : 'sheet-right w-full max-w-[460px] h-full border-l border-gray-200'} bg-white shadow-2xl flex flex-col overflow-hidden">${inner}</div></div>`;
+}
+
+function detail(bp) {
+  const c = card(S.open), canAssign = PEOPLE[S.tier];
+  const stBtns = COLS.map(([k, l]) => `<button type="button" onclick="moveCard(${c.id},'${k}')" aria-pressed="${c.st === k}" class="pill flex-1 py-1.5 rounded-md border text-[11px] font-bold cursor-pointer ${c.st === k ? 'bg-[#5B21B6] text-white border-[#5B21B6]' : 'bg-white text-gray-700 border-gray-300 hover:bg-gray-50'}">${l}</button>`).join('');
+  return sheet(bp, `
+    <div class="px-5 py-3.5 bg-[#5B21B6] text-white flex items-center justify-between gap-3 shrink-0"><div class="flex items-center gap-2"><span class="px-2.5 py-0.5 rounded-full bg-white/15 border border-white/25 text-[10px] font-bold">${c.cat} · ${c.pri}</span><span class="text-[11px] font-mono text-violet-100">#${c.id}</span></div><button type="button" onclick="closeAll()" aria-label="Close" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/25 active:scale-90 flex items-center justify-center transition-all cursor-pointer"><i class="fa-solid fa-xmark text-xs" aria-hidden="true"></i></button></div>
+    <div class="flex-1 overflow-y-auto p-5 space-y-4 bg-[#F8FAFC]">
+      <div><h3 class="text-base font-extrabold text-gray-900 leading-snug">${PX.esc(c.t)}</h3><p class="text-[11px] text-gray-500 mt-1">Equipment: ${PX.esc(c.eq)} · ${c.area} · ${c.cont}</p></div>
+      <div class="flex gap-1.5">${stBtns}</div>
+      <div class="bg-white rounded-xl border border-gray-200 p-3.5"><div class="text-[11px] font-extrabold text-gray-900 mb-2">Actions</div>
+        ${c.acts.map((a, i) => `<label class="flex items-center gap-2.5 py-1.5 text-xs cursor-pointer"><input type="checkbox" ${a[1] ? 'checked' : ''} onchange="card(${c.id}).acts[${i}][1]=this.checked?1:0;PX.render()" class="accent-[#5B21B6]"><span class="${a[1] ? 'line-through text-gray-400' : ''}">${PX.esc(a[0])}</span></label>`).join('') || '<p class="text-[11px] text-gray-500">No actions yet.</p>'}
+        <form onsubmit="event.preventDefault();const v=this.a.value.trim();if(v){card(${c.id}).acts.push([v,0]);PX.render()}" class="flex gap-2 mt-2"><input name="a" placeholder="Add an action" class="flex-1 bg-white border border-gray-300 rounded-md px-2.5 py-1.5 text-xs focus:outline-none focus:border-[#5B21B6]"><button class="btn-secondary px-3 rounded-md text-xs font-bold cursor-pointer">Add</button></form></div>
+      <div class="bg-white rounded-xl border border-gray-200 p-3.5"><label for="own" class="text-[11px] font-extrabold text-gray-900">Owner</label>
+        <select id="own" onchange="card(${c.id}).own=this.value;PX.render();PX.toast('Owner updated','fa-user-check')" class="mt-1.5 w-full bg-white border border-gray-300 rounded-md px-2.5 py-2 text-xs focus:outline-none focus:border-[#5B21B6]">${canAssign.map(p => `<option value="${p[0]}" ${c.own === p[0] ? 'selected' : ''}>${p[1]} · ${p[2]}</option>`).join('')}${canAssign.some(p => p[0] === c.own) ? '' : `<option selected disabled>${who(c.own)[1]} (outside your tier)</option>`}</select>
+        <p class="text-[10px] text-violet-800 bg-violet-50 border border-violet-100 rounded-md px-2.5 py-1.5 mt-2"><i class="fa-solid fa-circle-info mr-1" aria-hidden="true"></i>Tier ${S.tier} can assign to ${canAssign.length} people. The higher your tier, the more people you can assign actions to.</p></div>
+      <div class="bg-white rounded-xl border border-gray-200 p-3.5"><div class="text-[11px] font-extrabold text-gray-900 mb-2">Comments</div>${c.com.map(x => `<p class="text-xs text-gray-700 border-l-2 border-violet-300 pl-2 mb-1.5">${PX.esc(x)}</p>`).join('') || '<p class="text-[11px] text-gray-500">No comments.</p>'}
+        <form onsubmit="event.preventDefault();const v=this.c.value.trim();if(v){card(${c.id}).com.push(v);PX.render()}" class="flex gap-2 mt-2"><input name="c" placeholder="Add a comment" class="flex-1 bg-white border border-gray-300 rounded-md px-2.5 py-1.5 text-xs focus:outline-none focus:border-[#5B21B6]"><button class="btn-secondary px-3 rounded-md text-xs font-bold cursor-pointer">Post</button></form></div>
+    </div>
+    <div class="px-5 py-3 bg-white border-t border-gray-200 flex items-center justify-between gap-2 shrink-0">
+      <span class="text-[11px] text-gray-500">${c.esc ? 'Escalated to tier ' + (c.esc + 1) : 'Owned at tier 1'}</span>
+      <button type="button" onclick="escalate(${c.id})" ${c.esc >= 2 ? 'disabled' : ''} class="btn-violet px-4 py-2 rounded-md text-xs font-bold cursor-pointer disabled:opacity-40 flex items-center gap-1.5"><i class="fa-solid fa-arrow-up text-[10px]" aria-hidden="true"></i>${c.esc >= 2 ? 'At top tier' : 'Escalate to tier ' + (c.esc + 2)}</button>
+    </div>`);
+}
+
+function form(bp) {
+  const cats = Object.keys(CAT).map(k => `<button type="button" onclick="S.cat='${k}';PX.render()" aria-pressed="${S.cat === k}" class="pill py-2 rounded-lg border text-[11px] font-bold cursor-pointer ${S.cat === k ? 'text-white border-transparent ' + CAT[k] : 'bg-white text-gray-700 border-gray-300 hover:bg-gray-50'}">${k}</button>`).join('');
+  return sheet(bp, `
+    <div class="px-5 py-3.5 bg-[#5B21B6] text-white flex items-center justify-between shrink-0"><span class="text-sm font-bold">Report new issue</span><button type="button" onclick="closeAll()" aria-label="Close" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/25 flex items-center justify-center cursor-pointer"><i class="fa-solid fa-xmark text-xs" aria-hidden="true"></i></button></div>
+    <form id="nf" onsubmit="event.preventDefault();addIssue(this)" class="flex-1 overflow-y-auto p-5 space-y-4 bg-[#F8FAFC] text-xs">
+      <div><div class="font-extrabold text-gray-900 mb-1.5">Category</div><div class="grid grid-cols-4 gap-1.5">${cats}</div></div>
+      <label class="block"><span class="font-extrabold text-gray-900">What's the issue?</span><input name="t" required placeholder="e.g. Coolant leak at lathe 4" class="mt-1.5 w-full bg-white border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:border-[#5B21B6]"></label>
+      <div class="grid grid-cols-2 gap-3"><label class="block"><span class="font-extrabold text-gray-900">Equipment</span><input name="eq" placeholder="Lathe 4" class="mt-1.5 w-full bg-white border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:border-[#5B21B6]"></label>
+        <label class="block"><span class="font-extrabold text-gray-900">Priority</span><select name="p" class="mt-1.5 w-full bg-white border border-gray-300 rounded-md px-2.5 py-2 focus:outline-none focus:border-[#5B21B6]"><option>High</option><option selected>Medium</option><option>Low</option></select></label></div>
+      <label class="block"><span class="font-extrabold text-gray-900">Owner</span><select name="o" class="mt-1.5 w-full bg-white border border-gray-300 rounded-md px-2.5 py-2 focus:outline-none focus:border-[#5B21B6]">${PEOPLE[S.tier].map(p => `<option value="${p[0]}">${p[1]} · ${p[2]}</option>`).join('')}</select><span class="block text-[10px] text-violet-800 mt-1.5">Tier ${S.tier}: ${PEOPLE[S.tier].length} people available to assign.</span></label>
+      <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="cn" class="accent-[#5B21B6]">Containment already in place</label>
+      <p id="nerr" class="text-rose-700 font-semibold hidden">Choose a category first.</p>
+    </form>
+    <div class="px-5 py-3 bg-white border-t border-gray-200 flex flex-row-reverse gap-2 shrink-0"><button type="submit" form="nf" class="btn-violet px-4 py-2 rounded-md text-xs font-bold cursor-pointer">Add to To do</button><button type="button" onclick="closeAll()" class="btn-secondary px-4 py-2 rounded-md text-xs font-bold cursor-pointer">Cancel</button></div>`);
+}
+
+function meeting(bp) {
+  const list = S.cards.filter(c => c.st !== 'done'), c = list[S.meet.i];
+  if (!c) return `<div class="absolute inset-0 z-50 bg-[#1E1036]/95 text-white flex flex-col items-center justify-center text-center p-6 fade-in"><i class="fa-solid fa-flag-checkered text-3xl text-violet-300 mb-3" aria-hidden="true"></i><h2 class="text-xl font-extrabold">Meeting complete</h2><p class="text-xs text-violet-200 mt-1">${S.meet.esc} escalated · ${S.meet.closed} closed · ${S.meet.kept} carried over</p><button type="button" onclick="closeAll()" class="mt-5 bg-white text-[#5B21B6] px-5 py-2.5 rounded-md text-xs font-bold cursor-pointer hover:bg-violet-50">Back to the board</button></div>`;
+  const mm = Math.floor(S.meet.left / 60), ss = String(S.meet.left % 60).padStart(2, '0');
+  return `<div class="absolute inset-0 z-50 bg-[#1E1036]/95 text-white flex flex-col fade-in" role="dialog" aria-label="Meeting mode">
+    <div class="px-5 py-3 flex items-center justify-between border-b border-white/10"><span class="text-[11px] font-bold uppercase tracking-wider text-violet-200">Tier ${S.tier} meeting · item ${S.meet.i + 1} of ${list.length}</span><span class="font-mono text-sm font-bold tabular-nums ${S.meet.left < 60 ? 'text-rose-300' : ''}">${mm}:${ss}</span><button type="button" onclick="closeAll()" class="text-[11px] font-semibold text-violet-200 hover:text-white cursor-pointer">End</button></div>
+    <div class="flex-1 flex items-center justify-center p-5"><div class="w-full max-w-lg bg-white text-gray-900 rounded-2xl p-5 shadow-2xl">
+      <div class="flex gap-1.5 mb-2"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold text-white ${CAT[c.cat]}">${c.cat}</span><span class="px-2 py-0.5 rounded-full border text-[10px] font-bold ${PRI[c.pri]}">${c.pri}</span></div>
+      <h3 class="text-lg font-extrabold leading-snug">${PX.esc(c.t)}</h3><p class="text-xs text-gray-500 mt-1">${PX.esc(c.eq)} · ${c.area} · Owner ${who(c.own)[1]}</p>
+      <div class="grid grid-cols-3 gap-2 mt-5"><button type="button" onclick="meetAct('keep')" class="btn-secondary py-2.5 rounded-md text-xs font-bold cursor-pointer">Carry over</button><button type="button" onclick="meetAct('esc')" ${c.esc >= 2 ? 'disabled' : ''} class="btn-violet py-2.5 rounded-md text-xs font-bold cursor-pointer disabled:opacity-40">Escalate</button><button type="button" onclick="meetAct('close')" class="py-2.5 rounded-md text-xs font-bold cursor-pointer bg-emerald-700 hover:bg-emerald-800 text-white transition-colors">Close</button></div>
+    </div></div></div>`;
+}
+
+/* actions */
+window.S = S; window.card = card;
+window.openCard = id => { S.open = id; S.form = false; PX.render(); };
+window.openForm = () => { S.form = true; S.open = null; S.cat = ''; PX.render(); setTimeout(() => { const i = document.querySelector('#nf [name=t]'); if (i) i.focus(); }, 50); };
+window.closeAll = () => { S.open = null; S.form = false; if (S.meet) { clearInterval(S.meet.tm); S.meet = null; } PX.render(); };
+window.moveCard = (id, st) => { card(id).st = st; PX.render(); PX.toast(st === 'done' ? 'Action closed' : 'Moved to ' + COLS.find(c => c[0] === st)[1], 'fa-arrow-right'); };
+window.dropTo = st => { if (S.drag) { const c = card(S.drag); S.drag = null; if (c.st !== st) moveCard(c.id, st); } };
+window.escalate = id => { const c = card(id); if (c.esc >= 2) return; c.esc++; c.com.push('Escalated to tier ' + (c.esc + 1)); PX.render(); PX.toast('Escalated to tier ' + (c.esc + 1) + ' for the next meeting', 'fa-arrow-up'); };
+window.addIssue = f => { if (!S.cat) { document.getElementById('nerr').classList.remove('hidden'); return; } S.cards.unshift({ id: S.nid++, cat: S.cat, pri: f.p.value, t: f.t.value.trim(), eq: f.eq.value.trim() || 'Not set', area: 'Area A', st: 'todo', own: f.o.value, esc: 0, cont: f.cn.checked ? 'Containment in place' : 'N/A', acts: [], com: [] }); S.form = false; S.tab = 'plan'; S.col = 'todo'; PX.render(); PX.toast('Issue added to To do', 'fa-circle-check'); };
+window.startMeeting = () => { S.meet = { i: 0, left: 900, esc: 0, closed: 0, kept: 0 }; S.meet.tm = setInterval(() => { if (!S.meet) return; S.meet.left = Math.max(0, S.meet.left - 1); const t = document.querySelector('[aria-label="Meeting mode"] .font-mono'); if (t) { t.textContent = Math.floor(S.meet.left / 60) + ':' + String(S.meet.left % 60).padStart(2, '0'); } }, 1000); PX.render(); };
+window.meetAct = a => { const list = S.cards.filter(c => c.st !== 'done'), c = list[S.meet.i]; if (a === 'esc' && c.esc < 2) { c.esc++; S.meet.esc++; S.meet.i++; } else if (a === 'close') { c.st = 'done'; S.meet.closed++; } else { S.meet.kept++; S.meet.i++; } PX.render(); };
+
+window.App = {
+  render(bp) {
+    document.getElementById('app-header').innerHTML = header(bp);
+    document.getElementById('app-root').innerHTML = S.tab === 'overview' ? viewOverview(bp) : S.tab === 'archive' ? viewArchive(bp) : viewPlan(bp);
+    PX.overlay(S.meet ? meeting(bp) : S.open ? detail(bp) : S.form ? form(bp) : '');
+  },
+  reset() { if (S.meet) clearInterval(S.meet.tm); init(); }
+};
+
+  </script>
+
+  <script>
+  (function(){
+    const DIMS={desktop:{width:1308,height:816},tablet:{width:804,height:810},mobile:{width:403,height:806}};
+    const $=id=>document.getElementById(id);
+    window.PX={bp:'desktop',
+      toast(msg,icon){const t=$('px-toast');t.innerHTML=(icon?'<i class="fa-solid '+icon+' text-emerald-300" aria-hidden="true"></i>':'')+'<span></span>';t.querySelector('span').textContent=msg;t.classList.add('on');clearTimeout(PX._tt);PX._tt=setTimeout(()=>t.classList.remove('on'),2200)},
+      overlay(html){$('app-overlay').innerHTML=html||''},
+      top(){const v=$('px-viewport');if(v)v.scrollTop=0},
+      esc:s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),
+      render(){App.render(PX.bp);requestAnimationFrame(scale)}};
+    function scale(){const stage=$('px-stage'),outer=$('px-scale-outer'),shell=$('px-shell');const d=DIMS[PX.bp];
+      const w=stage.clientWidth||innerWidth;const k=Math.max(.24,Math.min(1,(w-32)/d.width));
+      shell.style.transform='scale('+k.toFixed(4)+')';outer.style.width=Math.round(d.width*k)+'px';outer.style.height=Math.round(d.height*k)+'px';
+      $('px-zoom').textContent=k>=.99?'100%':'Fit '+Math.round(k*100)+'%'}
+    function setBp(bp){PX.bp=bp;$('px-shell').dataset.device=bp;const dk=bp==='desktop';
+      document.querySelectorAll('.px-bp-btn').forEach(b=>{const on=b.dataset.bp===bp;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});
+      ['px-bezel-top','px-chrome','px-stand'].forEach(i=>$(i).classList.toggle('hidden',!dk));
+      $('px-status').classList.toggle('hidden',dk);$('px-status').classList.toggle('flex',!dk);
+      $('px-island').classList.toggle('hidden',bp!=='mobile');$('px-island').classList.toggle('flex',bp==='mobile');
+      $('px-home').classList.toggle('hidden',dk);$('px-home').classList.toggle('flex',!dk);
+      PX.render()}
+    document.querySelectorAll('.px-bp-btn').forEach(b=>b.addEventListener('click',()=>setBp(b.dataset.bp)));
+    $('px-theme').addEventListener('click',()=>{const d=document.documentElement.classList.toggle('dark');const b=$('px-theme');b.setAttribute('aria-label',d?'Switch to light theme':'Switch to dark theme');b.innerHTML=d?'<i class="fa-solid fa-sun text-amber-300" aria-hidden="true"></i>':'<i class="fa-solid fa-moon" aria-hidden="true"></i>'});
+    $('px-reset').addEventListener('click',()=>{PX.overlay('');App.reset();PX.top();PX.render()});
+    if(typeof ResizeObserver!=='undefined'){const ro=new ResizeObserver(scale);ro.observe($('px-stage'));ro.observe($('px-host'))}
+    addEventListener('resize',scale);
+    /* embed helper: transparent inside the case study, report height to the parent page */
+    if(self!==top){document.body.style.padding='0';document.body.style.background='transparent';document.documentElement.style.background='transparent';let last=0;
+      const post=()=>{const v=Math.ceil($('px-host').getBoundingClientRect().height);if(Math.abs(v-last)>1){last=v;parent.postMessage({type:'proto-height',height:v},'*')}};
+      if(typeof ResizeObserver!=='undefined')new ResizeObserver(post).observe(document.body);addEventListener('load',post);setInterval(post,800)}
+    const start=()=>{setBp(PX.bp);setTimeout(scale,60)};
+    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+  })();
+  </script>
+</body>
+</html>

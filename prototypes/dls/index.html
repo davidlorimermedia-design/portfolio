@@ -1,82 +1,299 @@
 <!DOCTYPE html>
-<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Design system playground — demo prototype</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-/* NDA-safe concept demo of a multi-brand design system. Tokens and brands are fictional. Designed for 1280×800. */
-:root{--ui:#16181D;--ui2:#5C6170;--uline:#E4E6EB;--ubg:#F6F7F9}
-[data-brand=a]{--primary:#1849C6;--primary-h:#123A9E;--primary-p:#0D2C78;--on-primary:#fff;--radius:6px;--font:'Inter';--surface:#fff;--info:#1849C6;--ok:#1E7F4F;--warn:#B57A00;--err:#C0352B}
-[data-brand=b]{--primary:#C2410C;--primary-h:#9A330A;--primary-p:#7A2808;--on-primary:#fff;--radius:999px;--font:'Inter';--surface:#FFFBF5;--info:#0F6CBD;--ok:#2E7D32;--warn:#A76B00;--err:#B3261E}
-[data-brand=c]{--primary:#0F766E;--primary-h:#0B5C56;--primary-p:#084540;--on-primary:#fff;--radius:2px;--font:'Inter';--surface:#F6FBFA;--info:#0F766E;--ok:#15803D;--warn:#A16207;--err:#B91C1C}
-*{box-sizing:border-box}body{margin:0;font:14px/1.45 Inter,system-ui,sans-serif;color:var(--ui);background:var(--ubg);height:100vh;overflow:hidden;-webkit-font-smoothing:antialiased}
-button,select,input{font:inherit}
-.app{display:grid;grid-template-columns:220px 1fr 300px;height:100%}
-nav{background:#fff;border-right:1px solid var(--uline);padding:18px 12px;display:flex;flex-direction:column;gap:2px}
-nav h1{font-size:15px;margin:0 8px 14px;font-weight:600}
-nav button{text-align:left;border:0;background:none;padding:10px 10px;border-radius:8px;color:var(--ui2);cursor:pointer}
-nav button[aria-current=true]{background:var(--ubg);color:var(--ui);font-weight:600}
-nav .n{margin-top:auto;font-size:12px;color:var(--ui2);padding:8px}
-main{padding:22px;display:flex;flex-direction:column;gap:16px;overflow:auto}
-main h2{margin:0;font-size:22px;font-weight:600}main .d{margin:-8px 0 0;color:var(--ui2)}
-.canvas{flex:1;min-height:300px;background:var(--surface);border:1px solid var(--uline);border-radius:12px;display:grid;place-items:center;padding:30px;background-image:radial-gradient(#E4E6EB 1px,transparent 1px);background-size:16px 16px}
-pre{margin:0;background:#16181D;color:#E6E8EE;border-radius:10px;padding:14px 16px;font:13px/1.6 'JetBrains Mono',monospace;overflow:auto}
-pre .k{color:#8AB4FF}pre .s{color:#9FE3B5}
-aside{background:#fff;border-left:1px solid var(--uline);padding:18px;display:flex;flex-direction:column;gap:16px;overflow:auto}
-aside h3{margin:0;font-size:13px;color:var(--ui2);font-weight:600}
-.ctl{display:grid;gap:6px}.ctl label{font-weight:500}
-.ctl select,.ctl input[type=text]{height:38px;border:1.5px solid var(--uline);border-radius:8px;padding:0 10px;background:#fff}
-.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{border:1.5px solid var(--uline);background:#fff;border-radius:999px;padding:6px 12px;cursor:pointer}
-.chips button[aria-pressed=true]{border-color:var(--ui);background:var(--ui);color:#fff}
-.tok{display:grid;grid-template-columns:22px 1fr auto;gap:8px;align-items:center;font:12px 'JetBrains Mono',monospace}.tok i{width:22px;height:22px;border-radius:6px;border:1px solid rgba(0,0,0,.08)}
-/* the components (use brand tokens only) */
-.c-btn{font-family:var(--font);font-weight:600;border-radius:var(--radius);border:2px solid transparent;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:background .15s}
-.c-btn.sm{height:32px;padding:0 12px;font-size:13px}.c-btn.md{height:40px;padding:0 16px}.c-btn.lg{height:48px;padding:0 22px;font-size:16px}
-.c-btn.primary{background:var(--primary);color:var(--on-primary)}.c-btn.primary:hover,.c-btn.primary.hover{background:var(--primary-h)}.c-btn.primary.pressed{background:var(--primary-p)}
-.c-btn.secondary{background:transparent;color:var(--primary);border-color:var(--primary)}.c-btn.secondary.hover,.c-btn.secondary:hover{background:color-mix(in srgb,var(--primary) 8%,transparent)}
-.c-btn.tertiary{background:none;color:var(--primary);text-decoration:underline;text-underline-offset:3px}
-.c-btn.destructive{background:var(--err);color:#fff}
-.c-btn:focus-visible,.c-btn.focus{outline:3px solid var(--primary);outline-offset:3px}
-.c-btn[disabled]{background:#E4E6EB;color:#9096A3;border-color:transparent;cursor:not-allowed}
-.c-field{display:grid;gap:6px;width:320px;font-family:var(--font)}.c-field label{font-weight:600}
-.c-field input{height:44px;border:1.5px solid #B8BDC8;border-radius:min(var(--radius),10px);padding:0 12px;font:inherit;background:#fff}
-.c-field input:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 25%,transparent)}
-.c-field.error input{border-color:var(--err)}.c-field .h{font-size:13px;color:#5C6170}.c-field.error .h{color:var(--err)}
-.c-note{width:380px;border-radius:min(var(--radius),10px);padding:14px 16px;display:grid;grid-template-columns:22px 1fr 20px;gap:10px;border:1.5px solid var(--nc);background:color-mix(in srgb,var(--nc) 7%,#fff);font-family:var(--font)}
-.c-note i{width:22px;height:22px;border-radius:50%;background:var(--nc);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:13px}.c-note b{display:block}.c-note span{color:#4A4F5C;font-size:13px}
-.c-note button{border:0;background:none;cursor:pointer;color:#5C6170;font-size:16px;line-height:1}
-.demo{position:fixed;right:10px;bottom:6px;font-size:11px;color:#8A8F9C}
-</style></head><body data-brand="a">
-<div class="app">
- <nav aria-label="Components"><h1>Design system</h1><button data-c="button" aria-current="true">Button</button><button data-c="field">Text field</button><button data-c="note">Notification</button><button data-c="tokens">Brand tokens</button><span class="n">85+ components in the real system. Three shown here.</span></nav>
- <main><h2 id="cT">Button</h2><p class="d" id="cD"></p><div class="canvas" id="canvas"></div><pre id="code" aria-label="Usage code"></pre></main>
- <aside><div class="ctl"><h3>Brand</h3><div class="chips" id="brands"><button data-b="a" aria-pressed="true">Brand A</button><button data-b="b" aria-pressed="false">Brand B</button><button data-b="c" aria-pressed="false">Brand C</button></div></div><div id="props"></div><div class="ctl"><h3>Tokens in use</h3><div id="toks" style="display:grid;gap:6px"></div></div></aside>
-</div><span class="demo">Concept demo · fictional brands and tokens</span>
-<script>
-{
-const $=s=>document.querySelector(s);let comp='button';
-const st={button:{variant:'primary',size:'md',state:'default',label:'Save inspection'},field:{state:'default',label:'Asset ID',value:''},note:{type:'info',title:'Report synced'}};
-const D={button:'Primary, secondary, tertiary and destructive, each with hover, pressed, focus and disabled states.',field:'Labelled input with help text, focus and error states. Built to WCAG 2.2.',note:'Info, success, warning and error messages with consistent icons and dismiss.',tokens:'Each brand swaps one token set. Components never use raw colours.'};
-const opt=(k,label,arr)=>`<div class="ctl"><label for="p-${k}">${label}</label><select id="p-${k}" data-k="${k}">${arr.map(v=>`<option ${st[comp][k]===v?'selected':''}>${v}</option>`).join('')}</select></div>`;
-const txt=(k,label)=>`<div class="ctl"><label for="p-${k}">${label}</label><input type="text" id="p-${k}" data-k="${k}" value="${st[comp][k].replace(/"/g,'&quot;')}"></div>`;
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function render(){const s=st[comp];$('#cT').textContent={button:'Button',field:'Text field',note:'Notification',tokens:'Brand tokens'}[comp];$('#cD').textContent=D[comp];
- let h='',code='',props='',toks=[];
- if(comp==='button'){h=`<button class="c-btn ${s.variant} ${s.size} ${s.state}" ${s.state==='disabled'?'disabled':''}>${esc(s.label)}</button>`;
-  code=`<span class="k">&lt;Button</span> variant=<span class="s">"${s.variant}"</span> size=<span class="s">"${s.size}"</span>${s.state==='disabled'?' disabled':''}<span class="k">&gt;</span>${esc(s.label)}<span class="k">&lt;/Button&gt;</span>`;
-  props=opt('variant','Variant',['primary','secondary','tertiary','destructive'])+opt('size','Size',['sm','md','lg'])+opt('state','State',['default','hover','pressed','focus','disabled'])+txt('label','Label');toks=['primary','primary-h','primary-p','on-primary','radius']}
- if(comp==='field'){h=`<div class="c-field ${s.state}"><label for="demo-in">${esc(s.label)}</label><input id="demo-in" placeholder="e.g. EX-204" value="${esc(s.value)}"><span class="h">${s.state==='error'?'Enter an asset ID like EX-204':'Found on the asset plate'}</span></div>`;
-  code=`<span class="k">&lt;TextField</span> label=<span class="s">"${esc(s.label)}"</span>${s.state==='error'?' error=<span class="s">"Enter an asset ID like EX-204"</span>':''} <span class="k">/&gt;</span>`;props=opt('state','State',['default','error'])+txt('label','Label');toks=['primary','err','radius']}
- if(comp==='note'){const m={info:['i','info','Report synced','All 6 teeth uploaded.'],success:['✓','ok','Inspection complete','Saved to EX-204.'],warning:['!','warn','Working offline','Changes will sync later.'],error:['×','err','Upload failed','Check your connection.']}[s.type];
-  h=`<div class="c-note" role="status" style="--nc:var(--${m[1]})"><i aria-hidden="true">${m[0]}</i><div><b>${m[2]}</b><span>${m[3]}</span></div><button aria-label="Dismiss">×</button></div>`;
-  code=`<span class="k">&lt;Notification</span> type=<span class="s">"${s.type}"</span> title=<span class="s">"${m[2]}"</span> <span class="k">/&gt;</span>`;props=opt('type','Type',['info','success','warning','error']);toks=[m[1]]}
- if(comp==='tokens'){toks=['primary','primary-h','primary-p','info','ok','warn','err','surface','radius'];h=`<div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center"><button class="c-btn primary md">Primary</button><button class="c-btn secondary md">Secondary</button><div class="c-note" style="--nc:var(--ok);width:280px"><i>✓</i><div><b>Same component</b><span>Different brand tokens.</span></div><span></span></div></div>`;
-  code=`<span class="k">:root[data-brand="${document.body.dataset.brand}"]</span> { --primary: ${getComputedStyle(document.body).getPropertyValue('--primary').trim()}; --radius: ${getComputedStyle(document.body).getPropertyValue('--radius').trim()}; }`}
- $('#canvas').innerHTML=h;$('#code').innerHTML=code;$('#props').innerHTML=props?'<h3 style="margin:0 0 10px;font-size:13px;color:var(--ui2)">Properties</h3><div style="display:grid;gap:12px">'+props+'</div>':'';
- const cs=getComputedStyle(document.body);$('#toks').innerHTML=toks.map(t=>{const v=cs.getPropertyValue('--'+t).trim();return `<div class="tok"><i style="background:${t==='radius'?'#fff':v};${t==='radius'?'border-radius:'+v:''}"></i><span>--${t}</span><span>${v}</span></div>`}).join('');
- $('#props').querySelectorAll('[data-k]').forEach(el=>el.oninput=()=>{st[comp][el.dataset.k]=el.value;const f=document.activeElement.id;render();if(f&&el.tagName==='INPUT'){const n=document.getElementById(f);n.focus();n.setSelectionRange(n.value.length,n.value.length)}});
- const di=$('#demo-in');if(di)di.oninput=()=>{st.field.value=di.value}}
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{comp=b.dataset.c;document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-current',x===b));render()});
-document.querySelectorAll('#brands button').forEach(b=>b.onclick=()=>{document.body.dataset.brand=b.dataset.b;document.querySelectorAll('#brands button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
-render();
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WEIR Design Language System — Interactive Prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class', theme: { extend: {
+      fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'], mono: ['"JetBrains Mono"', 'monospace'] },
+      colors: { spruce: { 950:'#061310',900:'#0C231D',850:'#102E27',800:'#163B32',750:'#1D493E',700:'#265C4F' }, mint: { 300:'#6EE7B7',400:'#34D399',500:'#10B981',600:'#059669' }, weir: { 900:'#00234A', 800:'#00336B', 700:'#004289', 100:'#E1EEF9', 50:'#F0F6FC' } } } } };
+  </script>
+  <style>
+    :root { --bg-canvas:#F5F8F6; --glass-surface-bg:#FFFFFF; --glass-elevated-bg:#F5F8F6; --bg-subtle:#E8EFEA; --bg-subtle-hover:#D4E4DC; --text-primary:#061310; --text-secondary:#13352C; --text-accent:#044E39; --accent-green:#044E39; --glass-border-outer:rgba(14,56,46,.14); --glass-border-strong:rgba(4,78,57,.42); --glass-specular-highlight:0 0 0 0 transparent; --shadow-surface:0 14px 36px -8px rgba(12,35,29,.12),0 4px 12px -2px rgba(12,35,29,.05); }
+    html.dark { --bg-canvas:#05110E; --glass-surface-bg:rgba(12,35,29,.72); --glass-elevated-bg:rgba(16,46,39,.62); --bg-subtle:rgba(52,211,153,.16); --bg-subtle-hover:rgba(52,211,153,.28); --text-primary:#FFFFFF; --text-secondary:#DAF0E7; --text-accent:#6EE7B7; --accent-green:#34D399; --glass-border-outer:rgba(52,211,153,.25); --glass-border-strong:rgba(110,231,183,.52); --glass-specular-highlight:inset 0 1px 0 rgba(110,231,183,.24),inset 0 0 0 1px rgba(52,211,153,.10); --shadow-surface:0 24px 52px -12px rgba(0,0,0,.65),0 8px 20px -4px rgba(0,0,0,.4); }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; background-color:var(--bg-canvas); color:var(--text-primary); font-family:'Plus Jakarta Sans',sans-serif; transition:background-color .3s ease,color .3s ease; }
+    .text-semantic-primary{color:var(--text-primary)} .bg-semantic-accent{background-color:var(--accent-green)}
+    .semantic-badge{background-color:var(--bg-subtle);color:var(--text-accent);border-color:var(--glass-border-outer);backdrop-filter:blur(10px)}
+    .glass-showcase-btn{background-color:var(--bg-subtle);color:var(--text-accent);border:1px solid var(--glass-border-outer);transition:background-color .18s ease,border-color .18s ease,transform .14s cubic-bezier(.16,1,.3,1),box-shadow .18s ease}
+    .glass-showcase-btn:hover{background-color:var(--bg-subtle-hover);border-color:var(--glass-border-strong);transform:translateY(-1px);box-shadow:0 4px 12px -2px rgba(6,19,16,.14)}
+    .glass-showcase-btn:active{transform:scale(.95) translateY(0);box-shadow:inset 0 2px 4px rgba(6,19,16,.18)}
+    .glass-showcase-btn:focus-visible{outline:2px solid #34D399;outline-offset:2px}
+    #px-host{display:block;width:100%;font-family:'Plus Jakarta Sans',sans-serif;background-color:var(--glass-surface-bg);border-color:var(--glass-border-outer);backdrop-filter:blur(22px) saturate(165%);-webkit-backdrop-filter:blur(22px) saturate(165%);box-shadow:var(--shadow-surface),var(--glass-specular-highlight)}
+    #px-host .px-toolbar{background-color:var(--glass-elevated-bg);border-bottom:1px solid var(--glass-border-outer)}
+    #px-host .px-bp-group{background-color:var(--bg-subtle);border:1px solid var(--glass-border-outer)}
+    #px-host .px-bp-btn{color:var(--text-secondary);transition:background-color .18s ease,color .18s ease,transform .14s cubic-bezier(.16,1,.3,1),box-shadow .18s ease}
+    #px-host .px-bp-btn:hover:not(.active){color:var(--text-accent);background-color:rgba(16,185,129,.12)}
+    #px-host .px-bp-btn:active{transform:scale(.95)}
+    #px-host .px-bp-btn:focus-visible{outline:2px solid #34D399;outline-offset:1px}
+    #px-host .px-bp-btn.active{background-color:#044E39;color:#FFFFFF;box-shadow:0 2px 8px rgba(6,19,16,.22)}
+    html.dark #px-host .px-bp-btn.active{background-color:#34D399;color:#061310;box-shadow:0 2px 10px rgba(52,211,153,.32)}
+    #px-host .px-stage{display:flex;justify-content:center;align-items:flex-start;width:100%;min-height:520px;background:radial-gradient(circle at 50% 20%,rgba(16,185,129,.08) 0%,rgba(232,239,234,.72) 100%)}
+    html.dark #px-host .px-stage{background:radial-gradient(circle at 50% 20%,rgba(52,211,153,.12) 0%,rgba(6,19,16,.92) 100%)}
+    #px-scale-outer{position:relative;display:flex;justify-content:center;align-items:flex-start;flex:0 0 auto}
+    #px-host .device-shell{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;display:flex;flex-direction:column;flex:0 0 auto;transition:width .25s cubic-bezier(.16,1,.3,1),height .25s cubic-bezier(.16,1,.3,1),border-radius .25s ease;box-shadow:0 26px 60px -12px rgba(6,19,16,.44),0 0 0 1.5px rgba(52,211,153,.26);transform-origin:top center;will-change:transform}
+    #px-host .device-shell[data-device="desktop"]{width:1308px;height:816px;border-radius:20px;padding:14px 14px 0 14px;background:linear-gradient(180deg,#163B32 0%,#0C231D 100%)}
+    #px-host .device-shell[data-device="tablet"]{width:804px;height:810px;border-radius:36px;padding:18px;background:linear-gradient(145deg,#163B32 0%,#061310 100%)}
+    #px-host .device-shell[data-device="mobile"]{width:403px;height:806px;border-radius:44px;padding:14px;background:linear-gradient(145deg,#1D493E 0%,#061310 100%)}
+    #px-glass{width:100%;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow:hidden;background-color:#F4F6F8}
+    #px-host .device-shell[data-device="desktop"] #px-glass{border-radius:10px 10px 0 0}
+    #px-host .device-shell[data-device="tablet"] #px-glass{border-radius:20px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+    #px-host .device-shell[data-device="mobile"] #px-glass{border-radius:30px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+    #px-screen{width:100%;flex:1 1 0;min-height:0}
+    #px-viewport{height:100%;scrollbar-width:thin;scrollbar-color:rgba(14,56,46,.25) transparent}
+    #px-viewport::-webkit-scrollbar{width:6px} #px-viewport::-webkit-scrollbar-thumb{background-color:rgba(14,56,46,.25);border-radius:9999px}
+    #px-screen button:focus-visible,#px-screen [tabindex]:focus-visible,#px-screen input:focus-visible,#px-screen select:focus-visible,#px-screen textarea:focus-visible{outline:2px solid #004289;outline-offset:2px}
+    /* shared in-app interaction styles (same as Resource Centre) */
+    .app-card{transition:transform .22s cubic-bezier(.16,1,.3,1),box-shadow .22s ease,border-color .22s ease,background-color .18s ease}
+    .app-card:hover{transform:translateY(-3px);border-color:rgba(0,66,137,.45);box-shadow:0 12px 24px -8px rgba(0,42,92,.16),0 4px 10px -2px rgba(0,0,0,.05)}
+    .app-card:active{transform:translateY(0) scale(.985);background-color:#F8FAFC;border-color:#004289}
+    .app-row{transition:transform .18s cubic-bezier(.16,1,.3,1),box-shadow .18s ease,border-color .18s ease,background-color .18s ease}
+    .app-row:hover{transform:translateX(3px);background-color:#F0F6FC;border-color:rgba(0,66,137,.42);box-shadow:0 6px 16px -6px rgba(0,42,92,.14)}
+    .app-row:active{transform:translateX(1px) scale(.988);background-color:#E1EEF9;border-color:#004289}
+    .btn-primary{background-color:#004289;color:#fff;transition:background-color .16s ease,transform .14s cubic-bezier(.16,1,.3,1),box-shadow .16s ease}
+    .btn-primary:hover:not(:disabled){background-color:#00336B;transform:translateY(-1px);box-shadow:0 6px 14px -4px rgba(0,66,137,.42)}
+    .btn-primary:active:not(:disabled){background-color:#00234A;transform:scale(.97);box-shadow:inset 0 2px 4px rgba(0,0,0,.25)}
+    .btn-secondary{background-color:#fff;color:#374151;border:1px solid #D1D5DB;transition:background-color .16s ease,border-color .16s ease,color .16s ease,transform .14s cubic-bezier(.16,1,.3,1)}
+    .btn-secondary:hover:not(:disabled){background-color:#F3F4F6;border-color:#9CA3AF;color:#111827;transform:translateY(-1px)}
+    .btn-secondary:active:not(:disabled){background-color:#E5E7EB;border-color:#6B7280;transform:scale(.97)}
+    .pill{transition:background-color .16s ease,border-color .16s ease,color .16s ease,transform .14s cubic-bezier(.16,1,.3,1),box-shadow .16s ease}
+    .pill:hover{transform:translateY(-1px);box-shadow:0 3px 8px -2px rgba(0,0,0,.12)} .pill:active{transform:scale(.95)}
+    @keyframes slideInRight{from{transform:translateX(100%);opacity:.6}to{transform:translateX(0);opacity:1}}
+    @keyframes slideInUp{from{transform:translateY(100%);opacity:.6}to{transform:translateY(0);opacity:1}}
+    @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+    .sheet-right{animation:slideInRight .28s cubic-bezier(.16,1,.3,1) forwards} .sheet-bottom{animation:slideInUp .28s cubic-bezier(.16,1,.3,1) forwards} .fade-in{animation:fadeIn .2s ease forwards}
+    .tabular-nums{font-variant-numeric:tabular-nums}
+    .toast{position:absolute;left:50%;bottom:22px;transform:translate(-50%,140%);opacity:0;pointer-events:none;transition:transform .3s cubic-bezier(.16,1,.3,1),opacity .2s;z-index:70}
+    .toast.on{transform:translate(-50%,0);opacity:1}
+    
+  </style>
+</head>
+<body class="p-3 sm:p-6 md:p-8 flex flex-col items-center justify-start">
+  <div aria-hidden="true" class="hidden dark:block fixed inset-0 pointer-events-none overflow-hidden z-0">
+    <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-mint-500/15 blur-3xl"></div>
+    <div class="absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-emerald-500/15 blur-3xl"></div>
+  </div>
+  <div id="px-host" class="relative z-10 w-full max-w-6xl rounded-3xl overflow-hidden border select-none">
+    <div class="px-toolbar px-4 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-2.5 shrink-0">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-semantic-accent animate-pulse" aria-hidden="true"></span>
+        <span class="text-[11px] font-mono font-extrabold uppercase tracking-wider text-semantic-primary">Interactive Prototype</span>
+        <span id="px-zoom" class="semantic-badge px-2.5 py-0.5 rounded-full border text-[10px] font-mono font-bold">Fit 100%</span>
+      </div>
+      <div role="group" aria-label="Switch prototype device breakpoint" class="px-bp-group p-1 rounded-full flex items-center gap-1">
+        <button type="button" data-bp="desktop" aria-pressed="false" class="px-bp-btn px-3 py-1 rounded-full text-[11px] font-bold flex items-center gap-1.5 cursor-pointer"><i class="fa-solid fa-desktop text-[10px]" aria-hidden="true"></i><span>Desktop</span></button>
+        <button type="button" data-bp="tablet" aria-pressed="false" class="px-bp-btn px-3 py-1 rounded-full text-[11px] font-bold flex items-center gap-1.5 cursor-pointer"><i class="fa-solid fa-tablet-screen-button text-[10px]" aria-hidden="true"></i><span>Tablet</span></button>
+        <button type="button" data-bp="mobile" aria-pressed="false" class="px-bp-btn px-3 py-1 rounded-full text-[11px] font-bold flex items-center gap-1.5 cursor-pointer"><i class="fa-solid fa-mobile-screen-button text-[10px]" aria-hidden="true"></i><span>Mobile</span></button>
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" id="px-theme" aria-label="Switch to dark theme" class="glass-showcase-btn w-7 h-7 rounded-full flex items-center justify-center text-[11px] cursor-pointer" title="Toggle Light / Dark Portfolio Frame"><i class="fa-solid fa-moon" aria-hidden="true"></i></button>
+        <button type="button" id="px-reset" class="glass-showcase-btn px-3 py-1 rounded-full text-[11px] font-bold flex items-center gap-1.5 cursor-pointer" title="Reset prototype"><i class="fa-solid fa-rotate-left text-[10px]" aria-hidden="true"></i><span>Reset</span></button>
+      </div>
+    </div>
+    <div id="px-stage" class="px-stage relative w-full p-4 sm:p-6">
+      <div id="px-scale-outer">
+        <div id="px-shell" class="device-shell" data-device="desktop">
+          <div id="px-bezel-top" class="shrink-0 flex items-center justify-center pb-2"><span class="w-2 h-2 rounded-full bg-emerald-400/50 border border-white/20"></span></div>
+          <div id="px-glass">
+            <div id="px-chrome" class="shrink-0 bg-[#0B1F1A] px-3.5 py-2 flex items-center justify-between border-b border-white/10">
+              <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-400/80"></span><span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span><span class="w-2.5 h-2.5 rounded-full bg-emerald-400/80"></span></div>
+              <div class="px-4 py-1 rounded-md bg-white/10 text-[11px] font-mono text-emerald-100/90 flex items-center gap-2"><i class="fa-solid fa-lock text-[9px] text-mint-300" aria-hidden="true"></i><span>dls.weir/components</span></div>
+              <div class="w-10"></div>
+            </div>
+            <div id="px-status" class="hidden shrink-0 bg-[#111827] text-white px-5 pt-2 pb-1.5 items-center justify-between text-[11px] font-bold border-b border-white/10 relative z-40">
+              <span class="w-12 text-left tracking-tight">9:41</span>
+              <div id="px-island" class="hidden w-24 h-4 bg-black rounded-full mx-auto shadow-inner items-center justify-end pr-2 border border-white/10"><span class="w-1.5 h-1.5 rounded-full bg-[#1F2937]"></span></div>
+              <div class="w-12 flex items-center justify-end gap-1.5 text-[10px] text-gray-200"><i class="fa-solid fa-signal" aria-hidden="true"></i><i class="fa-solid fa-wifi" aria-hidden="true"></i><i class="fa-solid fa-battery-full" aria-hidden="true"></i></div>
+            </div>
+            <div id="px-screen" class="relative bg-[#F4F6F8] text-[#111827] overflow-hidden flex flex-col">
+              <div id="px-viewport" class="flex-1 overflow-y-auto overflow-x-hidden relative">
+                <div id="app-header" class="sticky top-0 z-30"></div>
+                <div id="app-root"></div>
+              </div>
+              <div id="app-overlay"></div>
+              <div id="px-toast" class="toast bg-[#111827] text-white text-xs font-semibold px-4 py-2.5 rounded-lg shadow-lg flex items-center gap-2" role="status"></div>
+            </div>
+            <div id="px-home" class="hidden shrink-0 bg-white border-t border-gray-100 py-2.5 items-center justify-center"><span class="w-32 h-1 rounded-full bg-gray-900/85"></span></div>
+          </div>
+          <div id="px-stand" class="shrink-0 flex flex-col items-center">
+            <div class="w-full h-6 bg-[#0C231D] rounded-b-xl border-t border-white/10 flex items-center justify-center"><span class="text-[9px] font-mono tracking-widest uppercase text-emerald-300/60">WEIR DLS</span></div>
+            <div class="w-24 h-5 bg-gradient-to-b from-[#061310] to-[#163B32]"></div>
+            <div class="w-44 h-2 rounded-full bg-[#1D493E] shadow-md"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+/* =====================================================================
+   WEIR DLS — DESIGN LANGUAGE SYSTEM DOCUMENTATION PROTOTYPE
+   NDA-safe: tokens, brands B/C, and the MCP session are illustrative.
+   ===================================================================== */
+const BRANDS = {
+  weir: { name: 'Weir', primary: '#004289', hover: '#00336B', pressed: '#00234A', accent: '#F59E0B', surface: '#FFFFFF', radius: 6 },
+  b: { name: 'Brand B', primary: '#B4441B', hover: '#92370F', pressed: '#6F2A0B', accent: '#0E7490', surface: '#FFFBF5', radius: 999 },
+  c: { name: 'Brand C', primary: '#0F766E', hover: '#0B5C56', pressed: '#084540', accent: '#7C3AED', surface: '#F6FBFA', radius: 2 }
+};
+const STATUS = { info: '#0B63CE', success: '#15803D', warning: '#B45309', error: '#C0262D' };
+const NAV = [
+  ['Start', [['overview', 'Overview']]],
+  ['Foundations', [['colour', 'Colour'], ['type', 'Typography']]],
+  ['Components', [['button', 'Button'], ['field', 'Text field'], ['select', 'Dropdown'], ['note', 'Notification']]],
+  ['AI', [['mcp', 'Build with MCP']]]
+];
+const S = {};
+function init() { Object.assign(S, { page: 'overview', brand: 'weir', nav: false, tab: 'preview', btn: { variant: 'primary', size: 'md', state: 'default', icon: true, label: 'Save inspection' }, field: { val: '', touched: false }, sel: { open: false, val: 'Excavator bucket', hi: 0 }, note: 'success', code: 'react', mcp: { step: 0, prompt: 'Build an offline inspection form with a wear slider and a save button', running: false } }); }
+init();
+const B = () => BRANDS[S.brand];
+function lum(h) { const c = h.replace('#', '').match(/../g).map(x => { x = parseInt(x, 16) / 255; return x <= .03928 ? x / 12.92 : Math.pow((x + .055) / 1.055, 2.4); }); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; }
+function ratio(a, b) { const l1 = lum(a), l2 = lum(b); return ((Math.max(l1, l2) + .05) / (Math.min(l1, l2) + .05)); }
+
+function header(bp) {
+  const m = bp !== 'desktop';
+  return `<div class="bg-[#004289] text-white px-4 sm:px-6 h-12 flex items-center justify-between shadow-sm">
+    <div class="flex items-center gap-2.5 min-w-0">${m ? `<button type="button" onclick="S.nav=true;PX.render()" aria-label="Open navigation" class="w-8 h-8 -ml-1 rounded-md hover:bg-white/10 active:scale-95 flex items-center justify-center cursor-pointer"><i class="fa-solid fa-bars text-sm" aria-hidden="true"></i></button>` : ''}<button type="button" onclick="go('overview')" class="flex items-center hover:opacity-90 cursor-pointer"><svg class="h-5 w-auto fill-current" viewBox="0 0 112 28" aria-label="WEIR"><path d="M0 3h6.5l3.2 14.5L13.2 3h5.6l3.5 14.5L25.5 3H32l-6.2 22h-6.1l-3.7-14.2L12.3 25H6.2L0 3zm35 0h19v4.8H41.5v3.8h11v4.6h-11v4h12.8V25H35V3zm22.5 0H64v22h-6.5V3zm10.5 0h12.8c4.8 0 7.7 2.5 7.7 6.8 0 3.1-1.6 5.2-4.3 6.1L89.5 25h-7.3l-4.4-8.2H74.5V25H68V3zm6.5 4.6v4.8h5.4c1.6 0 2.6-.9 2.6-2.4s-1-2.4-2.6-2.4h-5.4z"/></svg></button><span class="h-4 w-px bg-white/25"></span><span class="text-[10px] sm:text-[11px] font-bold tracking-[0.11em] uppercase truncate">${bp === 'mobile' ? 'DLS' : 'Design Language System'}</span></div>
+    <div class="flex items-center gap-2"><span class="text-[10px] text-white/70 ${bp === 'mobile' ? 'hidden' : ''}">Brand</span><div class="flex bg-white/10 border border-white/20 rounded-full p-0.5">${Object.entries(BRANDS).map(([k, v]) => `<button type="button" onclick="S.brand='${k}';PX.render();PX.toast('${v.name} tokens applied','fa-swatchbook')" aria-pressed="${S.brand === k}" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold cursor-pointer transition-colors ${S.brand === k ? 'bg-white text-[#004289]' : 'text-white/85 hover:text-white'}">${bp === 'mobile' ? v.name.replace('Brand ', '') : v.name}</button>`).join('')}</div><span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/10 ${bp === 'mobile' ? 'hidden' : ''}">v4.2 · 85+ components</span></div>
+  </div>`;
 }
-</script></body></html>
+function navList() {
+  return NAV.map(([g, items]) => `<div class="mb-4"><div class="text-[10px] font-bold uppercase tracking-wider text-gray-400 px-2.5 mb-1">${g}</div>${items.map(([k, l]) => `<button type="button" onclick="go('${k}')" aria-current="${S.page === k ? 'page' : 'false'}" class="w-full text-left px-2.5 py-1.5 rounded-md text-xs cursor-pointer transition-colors ${S.page === k ? 'bg-[#E1EEF9] text-[#004289] font-bold' : 'text-gray-700 hover:bg-gray-100'}">${l}${k === 'mcp' ? ' <span class="ml-1 px-1.5 py-px rounded bg-violet-100 text-violet-700 text-[9px] font-bold">NEW</span>' : ''}</button>`).join('')}</div>`).join('');
+}
+
+/* ---------- components rendered with live brand tokens ---------- */
+function btnHtml(o) {
+  const b = B(), r = b.radius + 'px', sz = { sm: 'h-8 px-3 text-xs', md: 'h-10 px-4 text-sm', lg: 'h-12 px-6 text-base' }[o.size];
+  const bg = o.state === 'disabled' ? '#E5E7EB' : o.variant === 'primary' ? (o.state === 'hover' ? b.hover : o.state === 'pressed' ? b.pressed : b.primary) : o.variant === 'destructive' ? STATUS.error : o.variant === 'secondary' && o.state === 'hover' ? b.primary + '14' : 'transparent';
+  const fg = o.state === 'disabled' ? '#9CA3AF' : (o.variant === 'primary' || o.variant === 'destructive') ? '#fff' : b.primary;
+  const bd = o.variant === 'secondary' && o.state !== 'disabled' ? '2px solid ' + b.primary : '2px solid transparent';
+  const ring = o.state === 'focus' ? `box-shadow:0 0 0 3px #fff,0 0 0 6px ${b.primary};` : '';
+  return `<button type="button" ${o.state === 'disabled' ? 'disabled' : ''} class="${sz} inline-flex items-center gap-2 font-semibold transition-all ${o.variant === 'tertiary' ? 'underline underline-offset-4' : ''}" style="background:${bg};color:${fg};border:${bd};border-radius:${r};${ring}" onclick="PX.toast('Button pressed','fa-hand-pointer')">${o.icon ? '<i class="fa-solid fa-floppy-disk text-[0.85em]" aria-hidden="true"></i>' : ''}${PX.esc(o.label)}</button>`;
+}
+function noteHtml(t, title, body) {
+  const c = STATUS[t], ic = { info: 'fa-circle-info', success: 'fa-circle-check', warning: 'fa-triangle-exclamation', error: 'fa-circle-xmark' }[t];
+  return `<div role="status" class="w-full max-w-sm flex items-start gap-3 px-4 py-3 border-l-4 bg-white shadow-sm" style="border-color:${c};border-radius:${Math.min(B().radius, 10)}px"><i class="fa-solid ${ic} mt-0.5" style="color:${c}" aria-hidden="true"></i><div class="flex-1"><div class="text-sm font-bold text-gray-900">${title}</div><div class="text-xs text-gray-600 mt-0.5">${body}</div></div><button type="button" aria-label="Dismiss" class="text-gray-400 hover:text-gray-700 cursor-pointer"><i class="fa-solid fa-xmark text-xs" aria-hidden="true"></i></button></div>`;
+}
+function fieldHtml() {
+  const b = B(), v = S.field.val, err = S.field.touched && !/^[A-Z]{2}-\d{3}$/.test(v);
+  return `<div class="w-full max-w-xs"><label for="aid" class="block text-sm font-semibold text-gray-900 mb-1">Asset ID</label>
+    <input id="aid" value="${PX.esc(v)}" oninput="S.field.val=this.value.toUpperCase();this.value=S.field.val" onblur="S.field.touched=true;PX.render()" placeholder="e.g. EX-204" aria-invalid="${err}" aria-describedby="aid-h" class="w-full h-11 px-3 text-sm bg-white border-2 outline-none transition-all" style="border-color:${err ? STATUS.error : '#9CA3AF'};border-radius:${Math.min(b.radius, 10)}px" onfocus="this.style.borderColor='${b.primary}';this.style.boxShadow='0 0 0 3px ${b.primary}33'">
+    <p id="aid-h" class="text-xs mt-1.5 ${err ? 'font-semibold' : 'text-gray-500'}" style="${err ? 'color:' + STATUS.error : ''}">${err ? '<i class="fa-solid fa-circle-exclamation mr-1" aria-hidden="true"></i>Use two letters, a dash and three numbers' : 'Found on the asset plate'}</p></div>`;
+}
+function selectHtml() {
+  const b = B(), opts = ['Excavator bucket', 'Loader bucket', 'Dragline bucket', 'Slurry pump'];
+  return `<div class="w-full max-w-xs relative"><label class="block text-sm font-semibold text-gray-900 mb-1" id="sl">Asset type</label>
+    <button type="button" aria-haspopup="listbox" aria-expanded="${S.sel.open}" aria-labelledby="sl" onclick="S.sel.open=!S.sel.open;PX.render()" onkeydown="selKey(event)" class="w-full h-11 px-3 text-sm bg-white border-2 flex items-center justify-between cursor-pointer" style="border-color:${S.sel.open ? b.primary : '#9CA3AF'};border-radius:${Math.min(b.radius, 10)}px"><span>${S.sel.val}</span><i class="fa-solid fa-chevron-down text-xs text-gray-500 transition-transform ${S.sel.open ? 'rotate-180' : ''}" aria-hidden="true"></i></button>
+    ${S.sel.open ? `<ul role="listbox" class="absolute left-0 right-0 mt-1 bg-white border border-gray-200 shadow-lg z-10 py-1" style="border-radius:${Math.min(b.radius, 10)}px">${opts.map((o, i) => `<li role="option" aria-selected="${S.sel.val === o}" onclick="S.sel.val='${o}';S.sel.open=false;PX.render()" class="px-3 py-2 text-sm cursor-pointer flex items-center justify-between ${i === S.sel.hi ? 'bg-gray-100' : ''}" onmouseenter="S.sel.hi=${i}">${o}${S.sel.val === o ? `<i class="fa-solid fa-check text-xs" style="color:${b.primary}" aria-hidden="true"></i>` : ''}</li>`).join('')}</ul>` : ''}
+    <p class="text-xs text-gray-500 mt-1.5">Try the keyboard: Enter to open, arrows to move.</p></div>`;
+}
+
+/* ---------- page scaffolding ---------- */
+function stage(inner, note) { return `<div class="rounded-xl border border-gray-200 overflow-hidden"><div class="min-h-[180px] flex items-center justify-center p-6" style="background:${B().surface};background-image:radial-gradient(#E5E7EB 1px,transparent 1px);background-size:14px 14px">${inner}</div>${note ? `<div class="px-4 py-2 border-t border-gray-200 bg-gray-50 text-[11px] text-gray-600">${note}</div>` : ''}</div>`; }
+function codeBlock(map) {
+  const tabs = Object.keys(map).map(k => `<button type="button" onclick="S.code='${k}';PX.render()" class="px-2.5 py-1 rounded-md text-[11px] font-bold cursor-pointer ${S.code === k ? 'bg-white/15 text-white' : 'text-gray-400 hover:text-white'}">${{ react: 'React', figma: 'Figma', mcp: 'MCP prompt' }[k]}</button>`).join('');
+  const cur = map[S.code] ? S.code : Object.keys(map)[0];
+  return `<div class="rounded-xl bg-[#0F172A] overflow-hidden"><div class="flex items-center justify-between px-3 py-2 border-b border-white/10"><div class="flex gap-1">${tabs}</div><button type="button" onclick="PX.toast('Copied to clipboard','fa-copy')" class="text-[11px] text-gray-400 hover:text-white cursor-pointer"><i class="fa-regular fa-copy mr-1" aria-hidden="true"></i>Copy</button></div><pre class="p-4 text-[12px] leading-relaxed text-slate-200 font-mono overflow-x-auto whitespace-pre-wrap">${map[cur]}</pre></div>`;
+}
+function ctl(label, key, obj, opts) { return `<label class="block"><span class="text-[11px] font-bold text-gray-700">${label}</span><select onchange="${obj}.${key}=this.value;PX.render()" class="mt-1 w-full bg-white border border-gray-300 rounded-md px-2.5 py-1.5 text-xs focus:outline-none focus:border-[#004289] cursor-pointer">${opts.map(o => `<option ${eval(obj)[key] === o ? 'selected' : ''}>${o}</option>`).join('')}</select></label>`; }
+function pageHead(kick, title, desc) { return `<div class="mb-5"><div class="text-[11px] font-bold text-[#004289] uppercase tracking-wider">${kick}</div><h1 class="text-2xl font-extrabold text-gray-900 mt-0.5">${title}</h1><p class="text-sm text-gray-600 mt-1 max-w-2xl">${desc}</p></div>`; }
+const k = s => `<span class="text-sky-300">${s}</span>`, st = s => `<span class="text-emerald-300">"${s}"</span>`;
+
+function page(bp) {
+  const m = bp === 'mobile', b = B();
+  switch (S.page) {
+    case 'overview': return pageHead('Weir DLS', 'One system for every Weir product', 'Tokens, components and patterns for web, native and industrial apps, documented in Figma and code and readable by AI tools through MCP.') + `
+      <div class="grid ${m ? 'grid-cols-2' : 'grid-cols-4'} gap-3 mb-5">${[['85+', 'components'], ['3', 'platforms: web, native, industrial'], ['WCAG 2.2', 'AA baseline'], ['MCP', 'AI-ready']].map(([a, c]) => `<div class="bg-white rounded-xl border border-gray-200 p-4 shadow-sm"><div class="text-2xl font-extrabold text-[#004289]">${a}</div><div class="text-[11px] text-gray-600 mt-0.5">${c}</div></div>`).join('')}</div>
+      <div class="grid ${m ? 'grid-cols-1' : 'grid-cols-2'} gap-4">${[['button', 'Button', 'fa-hand-pointer'], ['field', 'Text field', 'fa-i-cursor'], ['colour', 'Colour tokens', 'fa-palette'], ['mcp', 'Build with MCP', 'fa-wand-magic-sparkles']].map(([p, l, ic]) => `<article tabindex="0" role="button" onclick="go('${p}')" onkeydown="if(event.key==='Enter'){go('${p}')}" class="app-card bg-white rounded-xl border border-gray-200 p-4 shadow-sm cursor-pointer flex items-center gap-3"><span class="w-10 h-10 rounded-lg bg-[#E1EEF9] text-[#004289] flex items-center justify-center"><i class="fa-solid ${ic}" aria-hidden="true"></i></span><span class="flex-1"><span class="block text-sm font-bold text-gray-900">${l}</span><span class="block text-[11px] text-gray-500">Live preview, props and code</span></span><i class="fa-solid fa-arrow-right text-xs text-[#004289]" aria-hidden="true"></i></article>`).join('')}</div>`;
+    case 'colour': {
+      const toks = [['primary', b.primary], ['primary-hover', b.hover], ['primary-pressed', b.pressed], ['accent', b.accent], ['info', STATUS.info], ['success', STATUS.success], ['warning', STATUS.warning], ['error', STATUS.error]];
+      return pageHead('Foundations', 'Colour', 'Every component reads these tokens. Switch brand in the header and the whole system re-themes. Contrast is checked live against white text.') + `
+      <div class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">${toks.map(([n, h]) => { const r = ratio(h, '#FFFFFF'); return `<div class="flex items-center gap-3 px-4 py-2.5 border-b border-gray-100 last:border-0"><span class="w-10 h-10 rounded-lg shrink-0 flex items-center justify-center text-white text-xs font-bold" style="background:${h}">Aa</span><span class="flex-1 min-w-0"><span class="block text-xs font-bold font-mono text-gray-900">--color-${n}</span><span class="block text-[11px] text-gray-500 font-mono">${h}</span></span><span class="text-[11px] font-bold tabular-nums ${r >= 4.5 ? 'text-emerald-700' : 'text-rose-700'}">${r.toFixed(1)}:1 ${r >= 4.5 ? 'AA' : 'Fails'}</span></div>`; }).join('')}</div>`;
+    }
+    case 'type': return pageHead('Foundations', 'Typography', 'Inter across products, with a fixed scale so dense industrial screens stay readable.') + `<div class="bg-white rounded-xl border border-gray-200 shadow-sm divide-y divide-gray-100">${[['Display', '40/44', 40, 800], ['Headline', '28/34', 28, 700], ['Title', '20/28', 20, 700], ['Body', '16/24', 16, 400], ['Label', '14/20', 14, 600], ['Caption', '12/16', 12, 500]].map(([n, lh, s, w]) => `<div class="px-4 py-3 flex items-baseline gap-4"><span class="w-20 shrink-0 text-[11px] font-mono text-gray-500">${n}<br>${lh}</span><span class="truncate text-gray-900" style="font-size:${m ? Math.min(s, 28) : s}px;font-weight:${w};line-height:1.2">Wear limit reached</span></div>`).join('')}</div>`;
+    case 'button': return pageHead('Components', 'Button', 'Primary, secondary, tertiary and destructive, each with hover, pressed, focus and disabled states.') + `
+      <div class="grid ${m ? 'grid-cols-1' : 'grid-cols-3'} gap-4 mb-4">
+        <div class="${m ? '' : 'col-span-2'}">${stage(btnHtml(S.btn), 'Live preview with ' + b.name + ' tokens · target size 44 × 44 px minimum')}</div>
+        <div class="bg-white rounded-xl border border-gray-200 p-4 space-y-3 shadow-sm">${ctl('Variant', 'variant', 'S.btn', ['primary', 'secondary', 'tertiary', 'destructive'])}${ctl('Size', 'size', 'S.btn', ['sm', 'md', 'lg'])}${ctl('State', 'state', 'S.btn', ['default', 'hover', 'pressed', 'focus', 'disabled'])}
+          <label class="block"><span class="text-[11px] font-bold text-gray-700">Label</span><input value="${PX.esc(S.btn.label)}" oninput="S.btn.label=this.value;document.querySelector('#px-screen .min-h-\\\\[180px\\\\]').innerHTML=btnHtml(S.btn)" class="mt-1 w-full bg-white border border-gray-300 rounded-md px-2.5 py-1.5 text-xs focus:outline-none focus:border-[#004289]"></label>
+          <label class="flex items-center gap-2 text-xs cursor-pointer"><input type="checkbox" ${S.btn.icon ? 'checked' : ''} onchange="S.btn.icon=this.checked;PX.render()" class="accent-[#004289]">Leading icon</label></div>
+      </div>
+      ${codeBlock({ react: `${k('&lt;Button')} variant=${st(S.btn.variant)} size=${st(S.btn.size)}${S.btn.icon ? ' icon=' + st('save') : ''}${S.btn.state === 'disabled' ? ' disabled' : ''}${k('&gt;')}\n  ${PX.esc(S.btn.label)}\n${k('&lt;/Button&gt;')}`, figma: `Component: DLS / Button\nVariant=${S.btn.variant}, Size=${S.btn.size}, State=${S.btn.state}, Icon=${S.btn.icon ? 'On' : 'Off'}\nBrand mode: ${b.name}`, mcp: `${k('dls.get_component')}(${st('button')})\n→ variants: primary · secondary · tertiary · destructive\n→ tokens: --color-primary ${b.primary}, --radius ${b.radius}px` })}`;
+    case 'field': return pageHead('Components', 'Text field', 'Labelled input with help text and inline validation. Type an asset ID, then leave the field.') + stage(fieldHtml(), 'Error messages say how to fix the problem, not just that there is one') + `<div class="mt-4">${codeBlock({ react: `${k('&lt;TextField')}\n  label=${st('Asset ID')}\n  hint=${st('Found on the asset plate')}\n  pattern=${st('[A-Z]{2}-\\d{3}')}\n${k('/&gt;')}`, figma: 'Component: DLS / Text field\nState=Default | Focus | Error | Disabled' })}</div>`;
+    case 'select': return pageHead('Components', 'Dropdown', 'Single-select listbox with full keyboard support.') + stage(selectHtml()) + `<div class="mt-4">${codeBlock({ react: `${k('&lt;Dropdown')} label=${st('Asset type')} options={assetTypes} ${k('/&gt;')}` })}</div>`;
+    case 'note': return pageHead('Components', 'Notification', 'Info, success, warning and error, with consistent icons and dismiss.') + `<div class="flex flex-wrap gap-1.5 mb-3">${Object.keys(STATUS).map(t => `<button type="button" onclick="S.note='${t}';PX.render()" aria-pressed="${S.note === t}" class="pill px-3 py-1.5 rounded-full border text-[11px] font-semibold cursor-pointer ${S.note === t ? 'bg-[#52525B] text-white border-[#52525B]' : 'bg-white text-gray-700 border-gray-300'}">${t}</button>`).join('')}</div>` + stage(noteHtml(S.note, { info: 'Report synced', success: 'Inspection complete', warning: 'Working offline', error: 'Upload failed' }[S.note], { info: 'All 13 parts uploaded.', success: 'Saved to EX-204.', warning: 'Changes will sync later.', error: 'Check your connection and try again.' }[S.note]));
+    case 'mcp': {
+      const steps = [['dls.search_components', '"form, slider, button"', '6 components found'], ['dls.get_tokens', `"${S.brand}"`, '42 tokens'], ['dls.get_component', '"text-field"', 'props, states, a11y notes'], ['dls.compose', '"inspection-form"', 'layout generated']];
+      const out = S.mcp.step >= 5 ? `<div class="bg-white rounded-xl border border-gray-200 p-5 shadow-sm fade-in"><div class="text-[11px] font-bold text-violet-700 mb-3"><i class="fa-solid fa-wand-magic-sparkles mr-1" aria-hidden="true"></i>Generated with DLS components</div>
+        <div class="space-y-4 max-w-sm">${fieldHtml()}<div><label class="block text-sm font-semibold text-gray-900 mb-1" for="wr">Wear</label><input id="wr" type="range" class="w-full" style="accent-color:${b.primary}" value="55"></div>${noteHtml('warning', 'Working offline', 'This report will sync later.')}<div class="flex gap-2">${btnHtml({ variant: 'primary', size: 'md', state: 'default', icon: true, label: 'Save inspection' })}${btnHtml({ variant: 'secondary', size: 'md', state: 'default', icon: false, label: 'Cancel' })}</div></div></div>` : '';
+      return pageHead('AI', 'Build with MCP', 'DLS is exposed through Model Context Protocol, so AI coding tools build with real Weir components and tokens instead of guessing. This session is an illustration.') + `
+      <div class="bg-white rounded-xl border border-gray-200 p-4 shadow-sm mb-4"><label for="pr" class="text-[11px] font-bold text-gray-700">Prompt</label><div class="flex ${m ? 'flex-col' : ''} gap-2 mt-1.5"><input id="pr" value="${PX.esc(S.mcp.prompt)}" oninput="S.mcp.prompt=this.value" class="flex-1 bg-white border border-gray-300 rounded-md px-3 py-2 text-xs focus:outline-none focus:border-[#004289]"><button type="button" onclick="runMcp()" ${S.mcp.running ? 'disabled' : ''} class="btn-primary px-4 py-2 rounded-md text-xs font-bold cursor-pointer disabled:opacity-50 flex items-center justify-center gap-2"><i class="fa-solid ${S.mcp.running ? 'fa-spinner fa-spin' : 'fa-play'} text-[10px]" aria-hidden="true"></i>${S.mcp.running ? 'Running' : 'Run'}</button></div></div>
+      <div class="rounded-xl bg-[#0F172A] p-4 font-mono text-[12px] text-slate-200 space-y-1.5 mb-4 min-h-[120px]">${steps.slice(0, Math.min(S.mcp.step, 4)).map(([f, a, r]) => `<div class="fade-in"><span class="text-violet-300">tool</span> ${k(f)}(${st(a.replace(/"/g, ''))}) <span class="text-slate-500">→ ${r}</span></div>`).join('') || '<span class="text-slate-500">Waiting for a prompt…</span>'}</div>${out}`;
+    }
+  }
+}
+
+function layout(bp) {
+  const d = bp === 'desktop';
+  return `<div class="${d ? 'grid grid-cols-[200px_1fr]' : ''} min-h-full">
+    ${d ? `<aside class="bg-white border-r border-gray-200 p-3 pt-5 sticky top-0 self-start h-[680px] overflow-y-auto">${navList()}</aside>` : ''}
+    <main class="px-4 sm:px-8 pt-6 pb-10 max-w-[980px] w-full">${page(bp)}</main></div>`;
+}
+
+/* actions */
+window.S = S; window.btnHtml = btnHtml;
+window.go = p => { S.page = p; S.nav = false; S.code = 'react'; PX.render(); PX.top(); };
+window.selKey = e => { const opts = ['Excavator bucket', 'Loader bucket', 'Dragline bucket', 'Slurry pump']; if (['ArrowDown', 'ArrowUp'].includes(e.key)) { e.preventDefault(); S.sel.open = true; S.sel.hi = (S.sel.hi + (e.key === 'ArrowDown' ? 1 : 3)) % 4; PX.render(); document.querySelector('[aria-haspopup=listbox]').focus(); } else if (e.key === 'Enter' && S.sel.open) { e.preventDefault(); S.sel.val = opts[S.sel.hi]; S.sel.open = false; PX.render(); document.querySelector('[aria-haspopup=listbox]').focus(); } else if (e.key === 'Escape') { S.sel.open = false; PX.render(); } };
+window.runMcp = () => { if (S.mcp.running) return; S.mcp.running = true; S.mcp.step = 0; PX.render(); const t = setInterval(() => { S.mcp.step++; if (S.mcp.step >= 5) { clearInterval(t); S.mcp.running = false; } PX.render(); }, 550); };
+
+window.App = {
+  render(bp) {
+    document.getElementById('app-header').innerHTML = header(bp);
+    document.getElementById('app-root').innerHTML = layout(bp);
+    PX.overlay(S.nav && bp !== 'desktop' ? `<div class="absolute inset-0 z-50 bg-slate-950/45 flex" onclick="if(event.target===this){S.nav=false;PX.render()}"><nav aria-label="DLS navigation" class="sheet-right bg-white w-[78%] max-w-[280px] h-full p-3 pt-5 overflow-y-auto shadow-2xl" style="animation-name:none">${navList()}</nav></div>` : '');
+  },
+  reset() { init(); }
+};
+
+  </script>
+
+  <script>
+  (function(){
+    const DIMS={desktop:{width:1308,height:816},tablet:{width:804,height:810},mobile:{width:403,height:806}};
+    const $=id=>document.getElementById(id);
+    window.PX={bp:'desktop',
+      toast(msg,icon){const t=$('px-toast');t.innerHTML=(icon?'<i class="fa-solid '+icon+' text-emerald-300" aria-hidden="true"></i>':'')+'<span></span>';t.querySelector('span').textContent=msg;t.classList.add('on');clearTimeout(PX._tt);PX._tt=setTimeout(()=>t.classList.remove('on'),2200)},
+      overlay(html){$('app-overlay').innerHTML=html||''},
+      top(){const v=$('px-viewport');if(v)v.scrollTop=0},
+      esc:s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),
+      render(){App.render(PX.bp);requestAnimationFrame(scale)}};
+    function scale(){const stage=$('px-stage'),outer=$('px-scale-outer'),shell=$('px-shell');const d=DIMS[PX.bp];
+      const w=stage.clientWidth||innerWidth;const k=Math.max(.24,Math.min(1,(w-32)/d.width));
+      shell.style.transform='scale('+k.toFixed(4)+')';outer.style.width=Math.round(d.width*k)+'px';outer.style.height=Math.round(d.height*k)+'px';
+      $('px-zoom').textContent=k>=.99?'100%':'Fit '+Math.round(k*100)+'%'}
+    function setBp(bp){PX.bp=bp;$('px-shell').dataset.device=bp;const dk=bp==='desktop';
+      document.querySelectorAll('.px-bp-btn').forEach(b=>{const on=b.dataset.bp===bp;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});
+      ['px-bezel-top','px-chrome','px-stand'].forEach(i=>$(i).classList.toggle('hidden',!dk));
+      $('px-status').classList.toggle('hidden',dk);$('px-status').classList.toggle('flex',!dk);
+      $('px-island').classList.toggle('hidden',bp!=='mobile');$('px-island').classList.toggle('flex',bp==='mobile');
+      $('px-home').classList.toggle('hidden',dk);$('px-home').classList.toggle('flex',!dk);
+      PX.render()}
+    document.querySelectorAll('.px-bp-btn').forEach(b=>b.addEventListener('click',()=>setBp(b.dataset.bp)));
+    $('px-theme').addEventListener('click',()=>{const d=document.documentElement.classList.toggle('dark');const b=$('px-theme');b.setAttribute('aria-label',d?'Switch to light theme':'Switch to dark theme');b.innerHTML=d?'<i class="fa-solid fa-sun text-amber-300" aria-hidden="true"></i>':'<i class="fa-solid fa-moon" aria-hidden="true"></i>'});
+    $('px-reset').addEventListener('click',()=>{PX.overlay('');App.reset();PX.top();PX.render()});
+    if(typeof ResizeObserver!=='undefined'){const ro=new ResizeObserver(scale);ro.observe($('px-stage'));ro.observe($('px-host'))}
+    addEventListener('resize',scale);
+    /* embed helper: transparent inside the case study, report height to the parent page */
+    if(self!==top){document.body.style.padding='0';document.body.style.background='transparent';document.documentElement.style.background='transparent';let last=0;
+      const post=()=>{const v=Math.ceil($('px-host').getBoundingClientRect().height);if(Math.abs(v-last)>1){last=v;parent.postMessage({type:'proto-height',height:v},'*')}};
+      if(typeof ResizeObserver!=='undefined')new ResizeObserver(post).observe(document.body);addEventListener('load',post);setInterval(post,800)}
+    const start=()=>{setBp(PX.bp);setTimeout(scale,60)};
+    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+  })();
+  </script>
+</body>
+</html>
