@@ -153,62 +153,32 @@ function makeBook(root,o){
 makeBook(document.getElementById('hx'),{cover:'<p class="ck">A small book</p><h2>My design <i>principles</i></h2><div class="by"><span>David Lorimer<br><small>Six ideas I keep coming back to</small></span><span class="dot"></span></div><span class="curl" aria-hidden="true"></span>',coverCls:'cover'});
 }</script>
 
-<!-- ============ CAREER: THE LINE ============ -->
+<!-- ============ EXPERIENCE ============ -->
 <style>
-.car-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
-.car{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);margin-top:56px}
-.route{position:relative;padding-left:56px}
-.route .track,.route .fill{position:absolute;left:15px;top:8px;width:6px;border-radius:3px}
-.route .track{bottom:0;background:var(--line)}
-.route .fill{height:0;background-repeat:no-repeat}
-.stop{position:relative;padding:0 0 clamp(56px,7vw,96px)}
-.stop .node{position:absolute;left:-56px;top:2px;width:36px;height:36px;border-radius:50%;background:var(--paper);border:6px solid var(--line);transition:border-color .3s,background .3s,transform .3s}
-.stop.past .node{border-color:var(--c);background:var(--c)}
-.stop.here .node{border-color:var(--c);background:var(--paper);transform:scale(1.15)}
-.stop .when{font-size:15px;color:var(--ink2)}
-.stop h3{font-size:clamp(28px,3.2vw,44px);letter-spacing:-.035em;line-height:1.05;font-weight:500;margin-top:6px}
-.stop .ro{font-size:17px;margin-top:6px}
-.stop .tl{font-family:var(--s);font-style:italic;font-size:clamp(20px,2vw,26px);line-height:1.3;margin-top:22px}
-.stop .tx{color:var(--ink2);margin-top:12px;max-width:58ch}
-.stop .got{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;align-items:center}
-.stop .got>span:first-child{font-size:14px;color:var(--ink2);margin-right:4px}
-.stop .ph{margin-top:24px;border-radius:4px;overflow:hidden;aspect-ratio:16/9;max-width:560px}.stop .ph img{width:100%;height:100%;object-fit:cover}
-.stop .cs{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.stop .cs a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;text-decoration:none;font-weight:500;font-size:15px;background:var(--cb);color:var(--cf);transition:transform .2s}
-.stop .cs a:hover{transform:translateY(-2px)}
-.stop.last .node{border-style:dashed}
-.route .end{position:absolute;left:15px;bottom:0;height:96px;width:6px;background:repeating-linear-gradient(var(--paper) 0 8px,transparent 8px 16px)}
-/* ticket */
-.ticket{position:sticky;top:104px;align-self:start;background:var(--paper2);border-radius:4px;padding:28px;display:grid;gap:22px}
-.ticket .tt{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;color:var(--ink2);border-bottom:1.5px dashed var(--line);padding-bottom:16px}
-.ticket .tt b{color:var(--ink);font-weight:600}
-.tk-now{display:flex;gap:14px;align-items:center}
-.tk-now i{width:18px;height:18px;border-radius:50%;background:var(--c,var(--ink));flex:none;transition:background .3s}
-.tk-now span{font-size:clamp(22px,2vw,28px);font-weight:500;letter-spacing:-.02em;line-height:1.15}
-.tk-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.tk-row small{display:block;font-size:14px;color:var(--ink2)}.tk-row b{font-size:clamp(32px,3vw,44px);font-weight:500;letter-spacing:-.04em;line-height:1.1}
-.tk-sk small{display:block;font-size:14px;color:var(--ink2);margin-bottom:10px}
-.tk-sk div{display:flex;flex-wrap:wrap;gap:6px}
-.tk-sk span{font-size:13px;padding:4px 10px;border-radius:999px;background:var(--paper);border:1px solid var(--line);animation:pop .35s ease-out}
-.tk-sk span.new{background:var(--butter);border-color:var(--butter);color:var(--onpop)}
-@keyframes pop{from{transform:scale(.6);opacity:0}}
-@media(max-width:960px){.car{grid-template-columns:1fr}.ticket{display:none}}
-@media(max-width:520px){.route{padding-left:44px}.stop .node{left:-44px;width:28px;height:28px;border-width:5px}.route .track,.route .fill,.route .end{left:11px;width:5px}}
+.xp-h{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.xp-sum{display:flex;gap:clamp(24px,4vw,56px)}.xp-sum div{display:grid}.xp-sum b{font-size:clamp(32px,3.4vw,48px);font-weight:500;letter-spacing:-.04em;line-height:1}.xp-sum span{font-size:14px;color:var(--ink2);margin-top:6px}
+.xp{list-style:none;padding:0;margin:clamp(40px,5vw,64px) 0 0;border-top:1.5px solid var(--ink)}
+.xp-r{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr) minmax(0,1.6fr) minmax(0,.9fr);gap:clamp(16px,2.4vw,40px);padding:clamp(24px,3vw,36px) 0;border-bottom:1px solid var(--line);align-items:start}
+.xp-y{font-size:15px;font-variant-numeric:tabular-nums;display:grid;gap:2px}.xp-y span{color:var(--ink2)}
+.xp-co h3{display:flex;gap:10px;align-items:center;font-size:clamp(20px,1.9vw,26px);font-weight:500;letter-spacing:-.02em;line-height:1.15}
+.xp-co h3 i{width:12px;height:12px;border-radius:6px 6px 0 0;background:var(--c);flex:none}
+.xp-co p{color:var(--ink2);font-size:15px;margin-top:6px;padding-left:22px}
+.xp-tx{font-size:16px;color:var(--ink2);max-width:46ch}
+.xp-l{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:flex-end}
+.xp-l a{font-size:15px;font-weight:500;text-decoration:none;border-bottom:1.5px solid var(--c)}.xp-l a:hover{color:var(--orange)}
+.xp-next{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:clamp(24px,3vw,36px);font-size:clamp(18px,1.5vw,21px)}
+.xp-next em{font-family:var(--s)}
+@media(max-width:900px){.xp-r{grid-template-columns:minmax(0,1fr) minmax(0,2fr);row-gap:10px}.xp-tx{grid-column:2}.xp-l{grid-column:2;justify-content:flex-start}}
+@media(max-width:560px){.xp-r{grid-template-columns:1fr}.xp-y{display:flex;gap:8px}.xp-tx,.xp-l{grid-column:1}.xp-co p{padding-left:22px}}
 </style>
 <section class="band" id="career" aria-labelledby="carTitle">
   <div class="wrap">
-    <div class="car-head">
-      <div><h2 id="carTitle">One line, four stops</h2><p class="lede">Eight years from pension forms to mine sites. Scroll the route to see what I did at each stop, and what I picked up along the way.</p></div>
+    <div class="xp-h">
+      <div><h2 id="carTitle">Experience</h2><p class="lede">Eight years in product design, from pension forms to mine sites.</p></div>
+      <div class="xp-sum"><div><b>8+</b><span>years in design</span></div><div><b>4</b><span>sectors</span></div><div><b>4</b><span>companies</span></div></div>
     </div>
-    <div class="car">
-      <div class="route" id="route"><span class="track" aria-hidden="true"></span><span class="fill" id="routeFill" aria-hidden="true"></span><span class="end" aria-hidden="true"></span><div id="stops"></div></div>
-      <aside class="ticket" id="ticket" aria-label="Career summary so far">
-        <p class="tt"><span>Career so far</span><b id="tkStop">Stop 1 of 5</b></p>
-        <p class="tk-now"><i id="tkDot"></i><span id="tkName"></span></p>
-        <div class="tk-row"><div><small>Years in design</small><b id="tkYrs">0</b></div><div><small>Sectors</small><b id="tkSec">0</b></div></div>
-        <div class="tk-sk"><small>Skills collected</small><div id="tkSkills"></div></div>
-      </aside>
-    </div>
+    <ol class="xp"><li class="xp-r" style="--c:var(--orange)"><p class="xp-y">2024 – now<span>Glasgow</span></p><div class="xp-co"><h3><i aria-hidden="true"></i>The Weir Group</h3><p>Senior Product Designer, UX/UI &amp; Accessibility Lead</p></div><p class="xp-tx">Native field apps, the DLS design system and accessibility policy for mining and industrial teams.</p><div class="xp-l"><a href="weir.html">Case study →</a></div></li><li class="xp-r" style="--c:var(--ink)"><p class="xp-y">2022 – 2024<span>Edinburgh</span></p><div class="xp-co"><h3><i aria-hidden="true"></i>AND Digital</h3><p>Senior UX/UI Designer</p></div><p class="xp-tx">Led design and discovery across multi-squad engagements for tier-1 clients, and mentored squad designers.</p><div class="xp-l"><a href="totalenergies.html">TotalEnergies →</a><a href="royal-london.html">Royal London →</a><a href="diageo.html">Diageo →</a></div></li><li class="xp-r" style="--c:var(--cobalt)"><p class="xp-y">2021 – 2022<span>Glasgow</span></p><div class="xp-co"><h3><i aria-hidden="true"></i>Beeks Financial Cloud</h3><p>Lead UX Designer</p></div><p class="xp-tx">Defined the product vision and design library, and launched the self-service enterprise customer portal.</p><div class="xp-l"></div></li><li class="xp-r" style="--c:var(--butter)"><p class="xp-y">2018 – 2021<span>Edinburgh</span></p><div class="xp-co"><h3><i aria-hidden="true"></i>Standard Life Aberdeen</h3><p>UX Designer &amp; Business Analyst</p></div><p class="xp-tx">Redesigned ISA sites and customer flows, and used Power BI data to see what people actually did.</p><div class="xp-l"></div></li></ol>
+    <div class="xp-next"><p>Next: <em>your team?</em> Lead or senior product design, where research, systems and accessibility all matter.</p><a class="btn pri" href="#contact">Start the conversation</a></div>
   </div>
 </section>
 
@@ -282,23 +252,31 @@ makeBook(document.getElementById('hx'),{cover:'<p class="ck">A small book</p><h2
   </div>
 </section>
 
-<!-- ============ WORK: INDEX ============ -->
+<!-- ============ WORK: CASE STUDY CARDS ============ -->
 <style>
-.idx{margin-top:48px;border-top:1.5px solid var(--ink)}
-.row{text-decoration:none;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr) minmax(0,1fr) auto;gap:24px;align-items:center;width:100%;padding:24px 0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
-.row .cl{display:flex;gap:12px;align-items:center;font-size:clamp(22px,2.2vw,28px);font-weight:500;letter-spacing:-.02em}
-.row .cl i{width:14px;height:14px;border-radius:7px 7px 0 0;flex:none}
-.row .tt{font-size:17px}.row .yy{color:var(--ink2);font-size:15px}.row .ar{font-size:22px;transition:transform .2s}
-.row:hover .ar,.row:focus-visible .ar{transform:translateX(6px)}
-.row .th{display:none}
-.peek{position:fixed;z-index:40;width:320px;aspect-ratio:4/3;border-radius:4px;overflow:hidden;pointer-events:none;opacity:0;transform:scale(.9) rotate(-2deg);transition:opacity .2s,transform .25s;left:0;top:0}
-.peek.on{opacity:1;transform:scale(1) rotate(-2deg)}.peek img{width:100%;height:100%;object-fit:cover}
-@media(hover:none),(max-width:820px){.peek{display:none}
-.row{grid-template-columns:88px minmax(0,1fr) auto;gap:16px;row-gap:2px}.row .th{display:block;grid-row:1/4;width:88px;height:88px;border-radius:4px;object-fit:cover}
-.row .cl{grid-column:2}.row .tt{grid-column:2;font-size:15px;color:var(--ink2)}.row .yy{grid-column:2}.row .ar{grid-column:3;grid-row:1/4}}
-dialog{border:0;border-radius:4px;padding:0;max-width:min(720px,calc(100vw - 32px));width:100%;background:var(--paper);color:var(--ink)}
+.cs-h{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.csg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.6vw,24px);margin-top:clamp(36px,4vw,56px)}
+.csc{position:relative;display:flex;flex-direction:column;text-decoration:none;color:var(--ink);background:var(--paper2);border-radius:8px;overflow:hidden;border:0;padding:0;font:inherit;text-align:left;cursor:pointer;transition:translate .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.csc:hover,.csc:focus-visible{translate:0 -6px;box-shadow:0 22px 40px -22px rgba(23,22,20,.45)}
+.csc:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.csc .md{position:relative;aspect-ratio:4/3.4;background:var(--bg);overflow:hidden}
+.csc .md img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:scale .6s cubic-bezier(.2,.8,.2,1)}
+.csc:hover .md img{scale:1.05}
+.csc .md .yr{position:absolute;left:12px;top:12px;background:var(--paper);color:var(--ink);border-radius:999px;padding:4px 10px;font-size:13px;font-weight:500}
+.csc .md .sw{position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--c)}
+.csc .bd{display:flex;flex-direction:column;gap:8px;padding:clamp(18px,1.8vw,24px);flex:1}
+.csc .cl{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--ink2)}.csc .cl i{width:10px;height:10px;border-radius:5px 5px 0 0;background:var(--c)}
+.csc h3{font-size:clamp(19px,1.6vw,22px);line-height:1.2;letter-spacing:-.02em;font-weight:500}
+.csc .go{margin-top:auto;padding-top:14px;display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:500;border-top:1px solid var(--line)}
+.csc .go span:last-child{width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;transition:background .2s,translate .2s}
+.csc:hover .go span:last-child{background:var(--c);color:var(--onc);translate:4px 0}
+.csc.tx .md{display:grid;place-items:center;background:var(--cobalt);color:var(--oncobalt)}
+.csc.tx .md b{font-size:clamp(40px,4vw,60px);font-weight:500;letter-spacing:-.05em;line-height:.9;text-align:center}
+.csc.tx .md small{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-top:10px;opacity:.8;font-weight:500}
+@media(max-width:1000px){.csg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.csg{grid-template-columns:1fr}.csc .md{aspect-ratio:16/10}}
+dialog{border:0;border-radius:8px;padding:0;max-width:min(720px,calc(100vw - 32px));width:100%;background:var(--paper);color:var(--ink)}
 dialog::backdrop{background:rgba(10,10,9,.6)}
-.dlg-img{aspect-ratio:16/8;width:100%;object-fit:cover}
 .dlg-tile{aspect-ratio:16/8;display:grid;place-items:center;font-size:clamp(40px,8vw,80px);font-weight:500;letter-spacing:-.05em}
 .dlg-b{padding:clamp(20px,4vw,36px)}.dlg-b h3{font-size:clamp(24px,3vw,32px);letter-spacing:-.02em;line-height:1.15;font-weight:500;margin-top:6px}
 .dlg-b p{margin-top:14px;color:var(--ink2)}.dlg-b .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
@@ -306,10 +284,14 @@ dialog::backdrop{background:rgba(10,10,9,.6)}
 </style>
 <section class="band" aria-labelledby="idxTitle">
   <div class="wrap">
-    <h2 id="idxTitle">More case studies</h2>
-    <div class="idx" id="idx"></div>
+    <div class="cs-h"><div><h2 id="idxTitle">More case studies</h2><p class="lede">Energy, pensions, drinks and fintech: the problems change, the approach holds.</p></div></div>
+    <div class="csg">
+      <a class="csc" href="totalenergies.html" style="--c:var(--cobalt);--onc:var(--oncobalt);--bg:#F7F7F7"><div class="md"><img src="img/rig/d/r093.webp" alt="" loading="lazy"><span class="yr">2023</span><span class="sw"></span></div><div class="bd"><p class="cl"><i></i>TotalEnergies</p><h3>Atomic MUI design system and offshore field reporting</h3><p class="go"><span>Read case study</span><span aria-hidden="true">→</span></p></div></a>
+      <a class="csc" href="royal-london.html" style="--c:var(--butter);--onc:var(--onpop);--bg:#E3E3E2"><div class="md"><img src="img/piggy/d/f093.webp" alt="" loading="lazy"><span class="yr">2023</span><span class="sw"></span></div><div class="bd"><p class="cl"><i></i>Royal London</p><h3>Customer journey architecture and opportunity scoring</h3><p class="go"><span>Read case study</span><span aria-hidden="true">→</span></p></div></a>
+      <a class="csc" href="diageo.html" style="--c:var(--orange);--onc:var(--onpop);--bg:#E4E5E4"><div class="md"><img src="img/glass/d/f093.webp" alt="" loading="lazy"><span class="yr">2022–23</span><span class="sw"></span></div><div class="bd"><p class="cl"><i></i>Diageo</p><h3>Motion craft, brand systems and learning paths</h3><p class="go"><span>Read case study</span><span aria-hidden="true">→</span></p></div></a>
+      <button class="csc tx" type="button" id="beeks" aria-haspopup="dialog" style="--c:var(--cobalt);--onc:var(--oncobalt)"><span class="md"><span><b>Beeks</b><small>Financial Cloud</small></span><span class="yr">2021–22</span></span><span class="bd"><span class="cl"><i></i>Beeks Financial Cloud</span><h3>Self-service enterprise customer portal</h3><span class="go"><span>Read summary</span><span aria-hidden="true">+</span></span></span></button>
+    </div>
   </div>
-  <div class="peek" id="peek" aria-hidden="true"><img alt="" id="peekImg"></div>
   <dialog id="dlg" aria-labelledby="dlgTitle"><div id="dlgBody"></div></dialog>
 </section>
 
@@ -336,11 +318,18 @@ dialog::backdrop{background:rgba(10,10,9,.6)}
 
 <!-- ============ TALK + CONTACT ============ -->
 <style>
-.talk{margin-top:clamp(72px,10vw,136px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;padding:clamp(24px,4vw,48px);border-radius:4px;border:1.5px solid var(--ink);text-decoration:none;transition:background .2s,color .2s}
-.talk:hover{background:var(--ink);color:var(--paper)}
-.talk small{font-size:15px;opacity:.75}.talk h3{font-size:clamp(22px,2.6vw,34px);letter-spacing:-.02em;line-height:1.15;font-weight:500;margin-top:6px}
-.talk .play{width:72px;height:72px;border-radius:50%;background:var(--orange);display:grid;place-items:center;flex:none}
-.talk .play::before{content:'';border-left:18px solid var(--onpop);border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
+.talk{margin-top:clamp(72px,10vw,136px);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.tv{position:relative;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:var(--ink)}
+.tv-b{position:absolute;inset:0;border:0;padding:0;margin:0;background:none;cursor:pointer;display:block;width:100%;height:100%}
+.tv-b img{width:100%;height:100%;object-fit:cover;transition:scale .6s cubic-bezier(.2,.8,.2,1),filter .3s}
+.tv-b:hover img{scale:1.03;filter:brightness(.92)}
+.tv-b:focus-visible{outline:3px solid var(--orange);outline-offset:-3px}
+.tv iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.talk .play{position:absolute;left:50%;top:50%;translate:-50% -50%;width:84px;height:84px;border-radius:50%;background:var(--orange);display:grid;place-items:center;box-shadow:0 10px 30px -8px rgba(0,0,0,.5);transition:scale .2s}
+.tv-b:hover .play{scale:1.08}
+.talk .play::before{content:'';border-left:22px solid var(--onpop);border-top:13px solid transparent;border-bottom:13px solid transparent;margin-left:6px}
+.tv-t small{font-size:15px;color:var(--ink2)}.tv-t h3{font-size:clamp(24px,2.6vw,36px);letter-spacing:-.02em;line-height:1.12;font-weight:500;margin-top:8px}
+.tv-t a{display:inline-block;margin-top:18px;font-weight:500;text-decoration:none;border-bottom:1.5px solid var(--orange)}
 .ct-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);margin-top:clamp(72px,10vw,136px)}
 .mail{font-size:clamp(22px,2.6vw,36px);letter-spacing:-.03em;font-weight:500;line-height:1.1;overflow-wrap:anywhere;margin-top:24px;display:block;text-decoration-thickness:2px;text-underline-offset:8px;text-decoration-color:var(--orange)}
 .ct-acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
@@ -354,10 +343,10 @@ textarea{min-height:140px;resize:vertical}
 </style>
 <section class="band" id="contact" aria-labelledby="ctTitle" style="padding-top:0">
   <div class="wrap">
-    <a class="talk" href="https://www.youtube.com/watch?v=lLrF2QqzW1I" rel="noopener">
-      <div><small>Guest lecture · YouTube</small><h3>Product strategy, design systems and accessibility in practice</h3></div>
-      <span class="play" aria-hidden="true"></span>
-    </a>
+    <div class="talk" id="talk">
+      <div class="tv"><button type="button" class="tv-b" id="tvPlay" aria-label="Play the guest lecture video: Product strategy, design systems and accessibility in practice"><img src="https://i.ytimg.com/vi/lLrF2QqzW1I/maxresdefault.jpg" alt="" loading="lazy" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://i.ytimg.com/vi/lLrF2QqzW1I/hqdefault.jpg'}else{this.style.visibility='hidden'}"><span class="play" aria-hidden="true"></span></button></div>
+      <div class="tv-t"><small>Guest lecture · YouTube</small><h3>Product strategy, design systems and accessibility in practice</h3><a href="https://www.youtube.com/watch?v=lLrF2QqzW1I" rel="noopener" target="_blank">Watch on YouTube ↗</a></div>
+    </div>
     <div class="ct-grid">
       <div>
         <h2 id="ctTitle">Hiring for a lead or senior product design role?</h2>
@@ -411,40 +400,6 @@ const nav=$('#nav'),mb=$('#menuBtn');
 mb.addEventListener('click',()=>{const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.textContent=o?'Close':'Menu'});
 nav.addEventListener('click',e=>{if(e.target.tagName==='A'&&nav.classList.contains('open')){nav.classList.remove('open');mb.setAttribute('aria-expanded','false');mb.textContent='Menu'}});
 
-/* ---------- career line ---------- */
-const ST=[
- {yr:'2018 – 2021',city:'Edinburgh',co:'Standard Life Aberdeen',ro:'UX Designer & Business Analyst',c:'var(--butter)',cf:'var(--onpop)',yrs:'3',tl:'Started between design and data.',
-  tx:'A hybrid role: redesigning ISA sites and customer flows while analysing Power BI usage to see what people actually did. I wrote the team’s UX guidelines and process documentation.',sk:['UX design','Business analysis','Power BI','UX guidelines'],sec:['Financial services']},
- {yr:'2021 – 2022',city:'Glasgow',co:'Beeks Financial Cloud',ro:'Lead UX Designer',c:'var(--cobalt)',cf:'var(--oncobalt)',yrs:'4',tl:'First time owning the whole product.',
-  tx:'At a fintech cloud scale-up I defined the product vision, set the foundational UX patterns and design library, and led the self-service enterprise customer portal from first sketch to launch.',sk:['Product vision','Design library','0 to 1 launch'],sec:['Fintech']},
- {yr:'2022 – 2024',city:'Edinburgh',co:'AND Digital',ro:'Senior UX/UI Designer',c:'var(--ink)',cf:'var(--paper)',yrs:'6',tl:'Learning to lead across squads.',
-  tx:'Consulting for tier-1 clients. I led design and discovery across multi-squad engagements, embedded design systems and research in agile delivery, and mentored squad designers.',sk:['Design systems','Motion','Journey mapping','Multi-squad leadership','Mentoring'],sec:['Energy','Drinks','Insurance & pensions'],
-  cs:[['TotalEnergies','totalenergies.html','var(--cobalt)','var(--oncobalt)'],['Royal London','royal-london.html','var(--butter)','var(--onpop)'],['Diageo','diageo.html','var(--orange)','var(--onpop)']]},
- {yr:'2024 – now',city:'Glasgow',co:'The Weir Group',ro:'Senior Product Designer, UX/UI & Accessibility Lead',c:'var(--orange)',cf:'var(--onpop)',yrs:'8+',tl:'Taking design to the mine site.',
-  tx:'Research now happens on shop floors and mine sites. It shaped DLS, an 85+ component system, and a native inspection app now in global pilot. I’m also Weir’s primary accessibility consultant, writing standards, policy and training.',sk:['Native field apps','Field research','Accessibility policy','MCP & AI workflows'],sec:['Mining & industrial'],
-  img:['img/site.webp','David in hi-vis on a Weir factory floor'],cs:[['The Weir Group','weir.html','var(--orange)','var(--onpop)']]},
- {last:true,yr:'Next stop',city:'',co:'Your team?',ro:'Lead or senior product design',c:'var(--line)',cf:'var(--ink)',yrs:'8+',tl:'Complex products, real constraints, good people.',
-  tx:'I’m looking for high-stakes products where research, systems and accessibility all matter, and a team to grow with.',sk:[],sec:[]}];
-$('#stops').innerHTML=ST.map((s,i)=>'<article class="stop'+(s.last?' last':'')+'" data-i="'+i+'" style="--c:'+s.c+'"><span class="node" aria-hidden="true"></span><p class="when">'+esc(s.yr)+(s.city?' · '+esc(s.city):'')+'</p><h3>'+esc(s.co)+'</h3><p class="ro">'+esc(s.ro)+'</p><p class="tl">'+esc(s.tl)+'</p><p class="tx">'+esc(s.tx)+'</p>'
- +(s.sk.length?'<div class="got"><span>Picked up here</span>'+s.sk.map(k=>'<span class="pill">'+esc(k)+'</span>').join('')+'</div>':'')
- +(s.img?'<div class="ph"><img src="'+s.img[0]+'" alt="'+esc(s.img[1])+'" loading="lazy"></div>':'')
- +(s.cs?'<div class="cs">'+s.cs.map(c=>'<a href="'+c[1]+'" style="--cb:'+c[2]+';--cf:'+c[3]+'">'+esc(c[0])+' case study →</a>').join('')+'</div>':'')
- +(s.last?'<p style="margin-top:22px"><a class="btn pri" href="#contact">Start the conversation</a></p>':'')+'</article>').join('');
-const stops=[...document.querySelectorAll('.stop')],fill=$('#routeFill'),route=$('#route');
-let cur=-1;
-function setStop(i){if(i===cur)return;cur=i;const s=ST[i];
- stops.forEach((el,k)=>{el.classList.toggle('past',k<i);el.classList.toggle('here',k===i)});
- $('#tkStop').textContent=s.last?'Next stop':'Stop '+(i+1)+' of 4';$('#tkName').textContent=s.co;$('#tkDot').style.background=s.c;$('#tkYrs').textContent=s.yrs;
- const seen=ST.slice(0,i+1);$('#tkSec').textContent=new Set(seen.flatMap(x=>x.sec)).size;
- $('#tkSkills').innerHTML=seen.flatMap((x,k)=>x.sk.map(n=>'<span'+(k===i?' class="new"':'')+'>'+esc(n)+'</span>')).join('')}
-setStop(0);
-const stObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setStop(+e.target.dataset.i)}),{rootMargin:'-40% 0px -55% 0px'});
-stops.forEach(s=>stObs.observe(s));
-let ticking=false;
-function grad(){const H=route.offsetHeight,o=stops.map(el=>el.offsetTop);let g=[];ST.forEach((x,k)=>{const a=o[k]/H*100,b=(k+1<o.length?o[k+1]:H)/H*100;g.push((x.last?'var(--ink2)':x.c)+' '+a.toFixed(2)+'% '+b.toFixed(2)+'%')});fill.style.backgroundImage='linear-gradient('+g.join(',')+')';fill.style.backgroundSize='100% '+H+'px'}
-function prog(){ticking=false;const r=route.getBoundingClientRect(),mid=innerHeight*.45;fill.style.height=Math.max(0,Math.min(r.height-8,mid-r.top))+'px'}
-addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(prog)}},{passive:true});addEventListener('resize',()=>{grad();prog()});grad();prog();addEventListener('load',grad);
-
 /* ---------- featured viewer ---------- */
 const V=[
  {t:'On site',img:'img/bucket.webp',alt:'Technician in gloves inspecting an ESCO mining bucket with the iPad app',c:'ESCO bucket and G.E.T. inspection: a native iPad app, in global pilot with internal technician groups.'},
@@ -471,25 +426,13 @@ const hs=[...board.querySelectorAll('.hs')];
 hs.forEach((b,i)=>b.addEventListener('click',()=>{const was=b.getAttribute('aria-expanded')==='true';hs.forEach(x=>x.setAttribute('aria-expanded','false'));b.setAttribute('aria-expanded',!was);
  $('#tip').innerHTML=was?'Select a marker on the board to explore it.':'<b>'+esc(H[i].t)+'.</b> '+esc(H[i].d)}));
 
-/* ---------- index + dialog ---------- */
-const P=[
- {cl:'TotalEnergies',yy:'2023',c:'cobalt',img:'img/offshore.webp',t:'Atomic MUI design system and offshore field reporting',href:'totalenergies.html'},
- {cl:'Royal London',yy:'2023',c:'butter',img:'img/royal.webp',t:'Customer journey architecture and opportunity scoring',href:'royal-london.html'},
- {cl:'Diageo',yy:'2022–23',c:'orange',img:'img/diageo.webp',t:'Motion craft, brand systems and learning paths',href:'diageo.html'},
- {cl:'Beeks Financial Cloud',yy:'2021–22',c:'cobalt',img:'',t:'Self-service enterprise customer portal',s:'Defined the product vision, set foundational UX patterns and a design library, and led the end-to-end creation and launch of the self-service enterprise customer portal.',tags:['Fintech','0 to 1','Design library']}];
-const col=c=>'var(--'+c+')',onc=c=>c==='cobalt'?'var(--oncobalt)':'var(--onpop)';
-const rowIn=p=>(p.img?'<img class="th" src="'+p.img+'" alt="" loading="lazy">':'<span class="th" style="background:'+col(p.c)+'"></span>')+'<span class="cl"><i style="background:'+col(p.c)+'"></i>'+esc(p.cl)+'</span><span class="tt">'+esc(p.t)+'</span><span class="yy">'+esc(p.yy)+(p.href?' · Case study':' · Summary')+'</span><span class="ar" aria-hidden="true">'+(p.href?'→':'+')+'</span>';
-$('#idx').innerHTML=P.map((p,i)=>p.href?'<a class="row" data-i="'+i+'" href="'+p.href+'">'+rowIn(p)+'</a>':'<button type="button" class="row" data-i="'+i+'" aria-haspopup="dialog">'+rowIn(p)+'</button>').join('');
-const peek=$('#peek'),pimg=$('#peekImg');
-document.querySelectorAll('.row').forEach(r=>{const p=P[r.dataset.i];
- r.addEventListener('mouseenter',()=>{if(!p.img)return;pimg.src=p.img;peek.classList.add('on')});
- r.addEventListener('mouseleave',()=>peek.classList.remove('on'));
- r.addEventListener('mousemove',e=>{peek.style.left=(e.clientX+24)+'px';peek.style.top=(e.clientY-120)+'px'});
- if(!p.href)r.addEventListener('click',()=>openDlg(p))});
+/* ---------- talk: click-to-load video ---------- */
+$('#tvPlay').addEventListener('click',()=>{const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/lLrF2QqzW1I?autoplay=1&rel=0';f.title='Guest lecture: Product strategy, design systems and accessibility in practice';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;$('#tvPlay').replaceWith(f)});
+/* ---------- case study cards + Beeks dialog ---------- */
 const dlg=$('#dlg');
-function openDlg(p){peek.classList.remove('on');
- $('#dlgBody').innerHTML='<div class="dlg-tile" style="background:'+col(p.c)+';color:'+onc(p.c)+'">'+esc(p.cl)+'</div><div class="dlg-b"><p style="margin:0;font-size:15px">'+esc(p.cl)+' · '+esc(p.yy)+'</p><h3 id="dlgTitle">'+esc(p.t)+'</h3><p>'+esc(p.s)+'</p><div class="tags">'+p.tags.map(t=>'<span class="pill">'+esc(t)+'</span>').join('')+'</div><div class="acts"><a class="btn pri" href="#contact" data-req="'+esc(p.cl)+'">Ask David about this project</a><button class="btn sec" type="button" id="dlgClose">Close</button></div></div>';
- dlg.showModal();$('#dlgClose').focus();$('#dlgClose').addEventListener('click',()=>dlg.close())}
+$('#beeks').addEventListener('click',()=>{
+ $('#dlgBody').innerHTML='<div class="dlg-tile" style="background:var(--cobalt);color:var(--oncobalt)">Beeks</div><div class="dlg-b"><p style="margin:0;font-size:15px">Beeks Financial Cloud · 2021–22</p><h3 id="dlgTitle">Self-service enterprise customer portal</h3><p>Defined the product vision, set foundational UX patterns and a design library, and led the end-to-end creation and launch of the self-service enterprise customer portal.</p><div class="tags"><span class="pill">Fintech</span><span class="pill">0 to 1</span><span class="pill">Design library</span></div><div class="acts"><a class="btn pri" href="#contact" data-req="Beeks Financial Cloud">Ask David about this project</a><button class="btn sec" type="button" id="dlgClose">Close</button></div></div>';
+ dlg.showModal();$('#dlgClose').focus();$('#dlgClose').addEventListener('click',()=>dlg.close())});
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();const a=e.target.closest('[data-req]');if(a){$('#fTopic').value='Something else';if(!$('#fMsg').value)$('#fMsg').value='Hi David, I\'d like to hear more about your '+a.dataset.req+' work.';dlg.close()}});
 
 /* ---------- testimonials ---------- */
