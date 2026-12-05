@@ -2007,6 +2007,7 @@
     (function(){
       if (self === top) return;
       document.body.style.padding = '0';
+      var stg = document.getElementById('esco-scale-stage'); if (stg) stg.style.minHeight = '0';
       document.body.style.background = 'transparent';
       document.documentElement.style.background = 'transparent';
       var last = 0;

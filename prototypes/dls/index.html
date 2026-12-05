@@ -288,7 +288,7 @@ window.App = {
     if(typeof ResizeObserver!=='undefined'){const ro=new ResizeObserver(scale);ro.observe($('px-stage'));ro.observe($('px-host'))}
     addEventListener('resize',scale);
     /* embed helper: transparent inside the case study, report height to the parent page */
-    if(self!==top){document.body.style.padding='0';document.body.style.background='transparent';document.documentElement.style.background='transparent';let last=0;
+    if(self!==top){$('px-stage').style.minHeight='0';document.body.style.padding='0';document.body.style.background='transparent';document.documentElement.style.background='transparent';let last=0;
       const post=()=>{const v=Math.ceil($('px-host').getBoundingClientRect().height);if(Math.abs(v-last)>1){last=v;parent.postMessage({type:'proto-height',height:v},'*')}};
       if(typeof ResizeObserver!=='undefined')new ResizeObserver(post).observe(document.body);addEventListener('load',post);setInterval(post,800)}
     const start=()=>{setBp(PX.bp);setTimeout(scale,60)};
