@@ -82,7 +82,7 @@ header.lined{box-shadow:0 1px 0 var(--line)}
   <div class="wrap hd">
     <a class="mark" href="#main"><i aria-hidden="true"></i>David Lorimer</a>
     <nav class="nav" id="nav" aria-label="Main">
-      <a href="#career">Career</a><a href="#work">Work</a><a href="#kind-words">References</a><a href="#contact">Contact</a>
+      <a href="#about">About</a><a href="#career">Career</a><a href="#work">Work</a><a href="#kind-words">References</a><a href="#contact">Contact</a>
     </nav>
     <div class="hd-r"><button class="tgl" type="button" id="themeBtn" aria-label="Switch to dark mode" aria-pressed="false"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><a class="btn pri" href="#contact">Get in touch</a>
     <button class="menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav">Menu</button></div>
@@ -170,6 +170,40 @@ function makeBook(root,o){
 makeBook(document.getElementById('hx'),{cover:'<p class="ck">A small book</p><h2>My design <i>principles</i></h2><div class="by"><span>David Lorimer<br><small>Six ideas I keep coming back to</small></span><span class="dot"></span></div><span class="curl" aria-hidden="true"></span>',coverCls:'cover'});
 }</script>
 
+<!-- ============ ABOUT ============ -->
+<style>
+.ab{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,96px);align-items:center}
+.ab-ph{margin:0;position:relative;border-radius:12px;overflow:hidden;aspect-ratio:4/5;background:var(--paper2)}
+.ab-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.ab-ph figcaption{position:absolute;left:14px;bottom:14px;background:var(--paper);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:500}
+.ab h2 em{font-family:var(--s);font-weight:400}
+.ab-tx p{font-size:clamp(18px,1.5vw,21px);line-height:1.55;margin-top:20px;max-width:56ch}
+.ab-tx p em{font-family:var(--s)}
+.ab-f{list-style:none;padding:0;margin:clamp(28px,3vw,40px) 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;border-top:1.5px solid var(--ink)}
+.ab-f li{padding:14px 0;border-bottom:1px solid var(--line);display:grid;gap:2px}
+.ab-f small{font-size:13px;color:var(--ink2)}.ab-f b{font-weight:500;font-size:16px}
+.ab-a{display:flex;gap:10px;flex-wrap:wrap;margin-top:clamp(28px,3vw,36px)}
+@media(max-width:900px){.ab{grid-template-columns:1fr}.ab-ph{aspect-ratio:4/3;max-width:560px}}
+@media(max-width:520px){.ab-f{grid-template-columns:1fr}}
+</style>
+<section class="band" id="about" aria-labelledby="abTitle">
+  <div class="wrap ab">
+    <figure class="ab-ph"><img src="img/site.webp" alt="David in hi-vis and a hard hat on a Weir factory floor" width="619" height="900" loading="lazy"><figcaption>On site with The Weir Group</figcaption></figure>
+    <div class="ab-tx">
+      <h2 id="abTitle">About <em>me</em></h2>
+      <p>I’m a product designer based in Glasgow. For more than eight years I’ve designed for people whose work doesn’t happen at a desk: technicians on mine sites, operators offshore, and the teams behind pensions and global brands.</p>
+      <p>Today I’m Senior Product Designer and Accessibility Lead at The Weir Group. I design field apps, look after the DLS design system and write the company’s accessibility standards. I do my best work close to the people using the product, and I prototype in code early so teams can feel an idea before they build it.</p>
+      <ul class="ab-f">
+        <li><small>Based in</small><b>Glasgow, Scotland</b></li>
+        <li><small>Experience</small><b>8+ years in product design</b></li>
+        <li><small>Focus</small><b>Field apps, design systems, accessibility</b></li>
+        <li><small>Looking for</small><b>Senior and lead product design roles</b></li>
+      </ul>
+      <div class="ab-a"><a class="btn pri" href="#contact">Get in touch</a><a class="btn sec" href="#work">See the case studies ↓</a></div>
+    </div>
+  </div>
+</section>
+
 <!-- ============ EXPERIENCE ============ -->
 <style>
 .xp-h{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
@@ -196,25 +230,6 @@ makeBook(document.getElementById('hx'),{cover:'<p class="ck">A small book</p><h2
     </div>
     <ol class="xp"><li class="xp-r" style="--c:var(--orange)"><p class="xp-y">2024 – now<span>Glasgow</span></p><div class="xp-co"><h3><i aria-hidden="true"></i>The Weir Group</h3><p>Senior Product Designer, UX/UI &amp; Accessibility Lead</p></div><p class="xp-tx">Native field apps, the DLS design system and accessibility policy for mining and industrial teams.</p><div class="xp-l"><a href="weir.html">Case study →</a></div></li><li class="xp-r" style="--c:var(--ink)"><p class="xp-y">2022 – 2024<span>Edinburgh</span></p><div class="xp-co"><h3><i aria-hidden="true"></i>AND Digital</h3><p>Senior UX/UI Designer</p></div><p class="xp-tx">Led design and discovery across multi-squad engagements for tier-1 clients, and mentored squad designers.</p><div class="xp-l"><a href="totalenergies.html">TotalEnergies →</a><a href="royal-london.html">Royal London →</a><a href="diageo.html">Diageo →</a></div></li><li class="xp-r" style="--c:var(--cobalt)"><p class="xp-y">2021 – 2022<span>Glasgow</span></p><div class="xp-co"><h3><i aria-hidden="true"></i>Beeks Financial Cloud</h3><p>Lead UX Designer</p></div><p class="xp-tx">Defined the product vision and design library, and launched the self-service enterprise customer portal.</p><div class="xp-l"></div></li><li class="xp-r" style="--c:var(--butter)"><p class="xp-y">2018 – 2021<span>Edinburgh</span></p><div class="xp-co"><h3><i aria-hidden="true"></i>Standard Life Aberdeen</h3><p>UX Designer &amp; Business Analyst</p></div><p class="xp-tx">Redesigned ISA sites and customer flows, and used Power BI data to see what people actually did.</p><div class="xp-l"></div></li></ol>
     <div class="xp-next"><p>Next: <em>your team?</em> Lead or senior product design, where research, systems and accessibility all matter.</p><a class="btn pri" href="#contact">Start the conversation</a></div>
-  </div>
-</section>
-
-<!-- ============ WORK: THEMES, CHALLENGES, METHODS ============ -->
-<style>
-.scg{list-style:none;padding:0;margin:clamp(36px,4vw,56px) 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.4vw,20px)}
-.sc{background:var(--paper2);border-radius:12px;padding:clamp(22px,2.4vw,32px);display:flex;flex-direction:column;gap:6px;transition:translate .3s cubic-bezier(.2,.8,.2,1)}
-.sc:hover{translate:0 -4px}
-.sc-i{width:56px;height:56px;border-radius:16px;background:var(--ic);color:var(--io);display:grid;place-items:center;margin-bottom:clamp(18px,2vw,28px)}
-.sc-i svg{width:30px;height:30px}
-.sc h3{font-size:clamp(20px,1.7vw,24px);font-weight:500;letter-spacing:-.02em;line-height:1.2}
-.sc p{font-size:15px;color:var(--ink2)}
-@media(max-width:900px){.scg{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.scg{gap:10px}.sc{padding:18px}.sc-i{width:44px;height:44px;border-radius:12px;margin-bottom:14px}.sc-i svg{width:22px;height:22px}.sc h3{font-size:17px}.sc p{font-size:14px}}
-</style>
-<section class="band" id="work" aria-labelledby="workTitle">
-  <div class="wrap">
-    <h2 id="workTitle">How I work</h2><p class="lede">The themes and methods behind every project. The detail lives in the protected case studies.</p>
-    <ul class="scg"><li class="sc" style="--ic:var(--orange);--io:var(--onpop)"><span class="sc-i"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 18h19"/><path d="M4.5 18v-2.5a7.5 7.5 0 0 1 15 0V18"/><path d="M9.5 8.6V5.5h5v3.1"/><path d="M12 11v3.5"/></svg></span><h3>Designing for difficult places</h3><p>Field tools for mine sites and offshore</p></li><li class="sc" style="--ic:var(--cobalt);--io:var(--oncobalt)"><span class="sc-i"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="3.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="3.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg></span><h3>Systems over screens</h3><p>Design systems in Figma and code</p></li><li class="sc" style="--ic:var(--butter);--io:var(--onpop)"><span class="sc-i"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.8" r="1.8"/><path d="M5 8.5l7 1.5 7-1.5M12 10v4.5M12 14.5l-3 6M12 14.5l3 6"/></svg></span><h3>Accessible by default</h3><p>WCAG 2.2 and the EAA</p></li><li class="sc" style="--ic:var(--cobalt);--io:var(--oncobalt)"><span class="sc-i"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><h3>Research on site</h3><p>Shop floors across four regions</p></li><li class="sc" style="--ic:var(--butter);--io:var(--onpop)"><span class="sc-i"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></span><h3>Fix what matters first</h3><p>Customer impact against business value</p></li><li class="sc" style="--ic:var(--orange);--io:var(--onpop)"><span class="sc-i"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15"/></svg></span><h3>Prototyping in code</h3><p>Feel it before it’s built</p></li></ul>
   </div>
 </section>
 
@@ -248,9 +263,9 @@ dialog::backdrop{background:rgba(10,10,9,.6)}
 .dlg-b p{margin-top:14px;color:var(--ink2)}.dlg-b .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .dlg-b .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
 </style>
-<section class="band" aria-labelledby="idxTitle">
+<section class="band" id="work" aria-labelledby="idxTitle">
   <div class="wrap">
-    <div class="cs-h"><div><h2 id="idxTitle">More case studies</h2><p class="lede">Mining, energy, pensions and drinks: the problems change, the approach holds.</p></div></div>
+    <div class="cs-h"><div><h2 id="idxTitle">Case studies</h2><p class="lede">Mining, energy, pensions and drinks: the problems change, the approach holds.</p></div></div>
     <div class="csg">
       <a class="csc" href="weir.html" style="--c:var(--orange);--onc:var(--onpop);--bg:#F1F1F1"><div class="md"><img src="img/pump/d/p093.webp" alt="" loading="lazy" style="object-position:50% 30%"><span class="yr">2024–now</span><span class="sw"></span></div><div class="bd"><p class="cl"><i></i>The Weir Group</p><h3>Industrial field apps and the DLS design system</h3><p class="go"><span>Read case study</span><span aria-hidden="true">→</span></p></div></a>
       <a class="csc" href="totalenergies.html" style="--c:var(--cobalt);--onc:var(--oncobalt);--bg:#F7F7F7"><div class="md"><img src="img/rig/d/r093.webp" alt="" loading="lazy"><span class="yr">2023</span><span class="sw"></span></div><div class="bd"><p class="cl"><i></i>TotalEnergies</p><h3>Atomic MUI design system and offshore field reporting</h3><p class="go"><span>Read case study</span><span aria-hidden="true">→</span></p></div></a>
