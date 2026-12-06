@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Launchpad — Interactive Prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class', theme: { extend: {
+      fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'], mono: ['"JetBrains Mono"', 'monospace'] },
+      colors: { spruce: { 950:'#061310',900:'#0C231D',850:'#102E27',800:'#163B32',750:'#1D493E',700:'#265C4F' }, mint: { 300:'#6EE7B7',400:'#34D399',500:'#10B981',600:'#059669' }, weir: { 900:'#00234A', 800:'#00336B', 700:'#004289', 100:'#E1EEF9', 50:'#F0F6FC' } } } } };
+  </script>
+  <style>
+    :root { --bg-canvas:#F5F8F6; --glass-surface-bg:#FFFFFF; --glass-elevated-bg:#F5F8F6; --bg-subtle:#E8EFEA; --bg-subtle-hover:#D4E4DC; --text-primary:#061310; --text-secondary:#13352C; --text-accent:#044E39; --accent-green:#044E39; --glass-border-outer:rgba(14,56,46,.14); --glass-border-strong:rgba(4,78,57,.42); --glass-specular-highlight:0 0 0 0 transparent; --shadow-surface:0 14px 36px -8px rgba(12,35,29,.12),0 4px 12px -2px rgba(12,35,29,.05); }
+    html.dark { --bg-canvas:#05110E; --glass-surface-bg:rgba(12,35,29,.72); --glass-elevated-bg:rgba(16,46,39,.62); --bg-subtle:rgba(52,211,153,.16); --bg-subtle-hover:rgba(52,211,153,.28); --text-primary:#FFFFFF; --text-secondary:#DAF0E7; --text-accent:#6EE7B7; --accent-green:#34D399; --glass-border-outer:rgba(52,211,153,.25); --glass-border-strong:rgba(110,231,183,.52); --glass-specular-highlight:inset 0 1px 0 rgba(110,231,183,.24),inset 0 0 0 1px rgba(52,211,153,.10); --shadow-surface:0 24px 52px -12px rgba(0,0,0,.65),0 8px 20px -4px rgba(0,0,0,.4); }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; background-color:var(--bg-canvas); color:var(--text-primary); font-family:'Plus Jakarta Sans',sans-serif; transition:background-color .3s ease,color .3s ease; }
+    .text-semantic-primary{color:var(--text-primary)} .bg-semantic-accent{background-color:var(--accent-green)}
+    .semantic-badge{background-color:var(--bg-subtle);color:var(--text-accent);border-color:var(--glass-border-outer);backdrop-filter:blur(10px)}
+    .glass-showcase-btn{background-color:var(--bg-subtle);color:var(--text-accent);border:1px solid var(--glass-border-outer);transition:background-color .18s ease,border-color .18s ease,transform .14s cubic-bezier(.16,1,.3,1),box-shadow .18s ease}
+    .glass-showcase-btn:hover{background-color:var(--bg-subtle-hover);border-color:var(--glass-border-strong);transform:translateY(-1px);box-shadow:0 4px 12px -2px rgba(6,19,16,.14)}
+    .glass-showcase-btn:active{transform:scale(.95) translateY(0);box-shadow:inset 0 2px 4px rgba(6,19,16,.18)}
+    .glass-showcase-btn:focus-visible{outline:2px solid #34D399;outline-offset:2px}
+    #px-host{display:block;width:100%;font-family:'Plus Jakarta Sans',sans-serif;background-color:var(--glass-surface-bg);border-color:var(--glass-border-outer);backdrop-filter:blur(22px) saturate(165%);-webkit-backdrop-filter:blur(22px) saturate(165%);box-shadow:var(--shadow-surface),var(--glass-specular-highlight)}
+    #px-host .px-toolbar{background-color:var(--glass-elevated-bg);border-bottom:1px solid var(--glass-border-outer)}
+    #px-host .px-bp-group{background-color:var(--bg-subtle);border:1px solid var(--glass-border-outer)}
+    #px-host .px-bp-btn{color:var(--text-secondary);transition:background-color .18s ease,color .18s ease,transform .14s cubic-bezier(.16,1,.3,1),box-shadow .18s ease}
+    #px-host .px-bp-btn:hover:not(.active){color:var(--text-accent);background-color:rgba(16,185,129,.12)}
+    #px-host .px-bp-btn:active{transform:scale(.95)}
+    #px-host .px-bp-btn:focus-visible{outline:2px solid #34D399;outline-offset:1px}
+    #px-host .px-bp-btn.active{background-color:#044E39;color:#FFFFFF;box-shadow:0 2px 8px rgba(6,19,16,.22)}
+    html.dark #px-host .px-bp-btn.active{background-color:#34D399;color:#061310;box-shadow:0 2px 10px rgba(52,211,153,.32)}
+    #px-host .px-stage{display:flex;justify-content:center;align-items:flex-start;width:100%;min-height:520px;background:radial-gradient(circle at 50% 20%,rgba(16,185,129,.08) 0%,rgba(232,239,234,.72) 100%)}
+    html.dark #px-host .px-stage{background:radial-gradient(circle at 50% 20%,rgba(52,211,153,.12) 0%,rgba(6,19,16,.92) 100%)}
+    #px-scale-outer{position:relative;display:flex;justify-content:center;align-items:flex-start;flex:0 0 auto}
+    #px-host .device-shell{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;display:flex;flex-direction:column;flex:0 0 auto;transition:width .25s cubic-bezier(.16,1,.3,1),height .25s cubic-bezier(.16,1,.3,1),border-radius .25s ease;box-shadow:0 26px 60px -12px rgba(6,19,16,.44),0 0 0 1.5px rgba(52,211,153,.26);transform-origin:top center;will-change:transform}
+    #px-host .device-shell[data-device="desktop"]{width:1308px;height:816px;border-radius:20px;padding:14px 14px 0 14px;background:linear-gradient(180deg,#163B32 0%,#0C231D 100%)}
+    #px-host .device-shell[data-device="tablet"]{width:804px;height:810px;border-radius:36px;padding:18px;background:linear-gradient(145deg,#163B32 0%,#061310 100%)}
+    #px-host .device-shell[data-device="mobile"]{width:403px;height:806px;border-radius:44px;padding:14px;background:linear-gradient(145deg,#1D493E 0%,#061310 100%)}
+    #px-glass{width:100%;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow:hidden;background-color:#F4F6F8}
+    #px-host .device-shell[data-device="desktop"] #px-glass{border-radius:10px 10px 0 0}
+    #px-host .device-shell[data-device="tablet"] #px-glass{border-radius:20px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+    #px-host .device-shell[data-device="mobile"] #px-glass{border-radius:30px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+    #px-screen{width:100%;flex:1 1 0;min-height:0}
+    #px-viewport{height:100%;scrollbar-width:thin;scrollbar-color:rgba(14,56,46,.25) transparent}
+    #px-viewport::-webkit-scrollbar{width:6px} #px-viewport::-webkit-scrollbar-thumb{background-color:rgba(14,56,46,.25);border-radius:9999px}
+    #px-screen button:focus-visible,#px-screen [tabindex]:focus-visible,#px-screen input:focus-visible,#px-screen select:focus-visible,#px-screen textarea:focus-visible{outline:2px solid #004289;outline-offset:2px}
+    /* shared in-app interaction styles (same as Resource Centre) */
+    .app-card{transition:transform .22s cubic-bezier(.16,1,.3,1),box-shadow .22s ease,border-color .22s ease,background-color .18s ease}
+    .app-card:hover{transform:translateY(-3px);border-color:rgba(0,66,137,.45);box-shadow:0 12px 24px -8px rgba(0,42,92,.16),0 4px 10px -2px rgba(0,0,0,.05)}
+    .app-card:active{transform:translateY(0) scale(.985);background-color:#F8FAFC;border-color:#004289}
+    .app-row{transition:transform .18s cubic-bezier(.16,1,.3,1),box-shadow .18s ease,border-color .18s ease,background-color .18s ease}
+    .app-row:hover{transform:translateX(3px);background-color:#F0F6FC;border-color:rgba(0,66,137,.42);box-shadow:0 6px 16px -6px rgba(0,42,92,.14)}
+    .app-row:active{transform:translateX(1px) scale(.988);background-color:#E1EEF9;border-color:#004289}
+    .btn-primary{background-color:#004289;color:#fff;transition:background-color .16s ease,transform .14s cubic-bezier(.16,1,.3,1),box-shadow .16s ease}
+    .btn-primary:hover:not(:disabled){background-color:#00336B;transform:translateY(-1px);box-shadow:0 6px 14px -4px rgba(0,66,137,.42)}
+    .btn-primary:active:not(:disabled){background-color:#00234A;transform:scale(.97);box-shadow:inset 0 2px 4px rgba(0,0,0,.25)}
+    .btn-secondary{background-color:#fff;color:#374151;border:1px solid #D1D5DB;transition:background-color .16s ease,border-color .16s ease,color .16s ease,transform .14s cubic-bezier(.16,1,.3,1)}
+    .btn-secondary:hover:not(:disabled){background-color:#F3F4F6;border-color:#9CA3AF;color:#111827;transform:translateY(-1px)}
+    .btn-secondary:active:not(:disabled){background-color:#E5E7EB;border-color:#6B7280;transform:scale(.97)}
+    .pill{transition:background-color .16s ease,border-color .16s ease,color .16s ease,transform .14s cubic-bezier(.16,1,.3,1),box-shadow .16s ease}
+    .pill:hover{transform:translateY(-1px);box-shadow:0 3px 8px -2px rgba(0,0,0,.12)} .pill:active{transform:scale(.95)}
+    @keyframes slideInRight{from{transform:translateX(100%);opacity:.6}to{transform:translateX(0);opacity:1}}
+    @keyframes slideInUp{from{transform:translateY(100%);opacity:.6}to{transform:translateY(0);opacity:1}}
+    @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+    .sheet-right{animation:slideInRight .28s cubic-bezier(.16,1,.3,1) forwards} .sheet-bottom{animation:slideInUp .28s cubic-bezier(.16,1,.3,1) forwards} .fade-in{animation:fadeIn .2s ease forwards}
+    .tabular-nums{font-variant-numeric:tabular-nums}
+    .toast{position:absolute;left:50%;bottom:22px;transform:translate(-50%,140%);opacity:0;pointer-events:none;transition:transform .3s cubic-bezier(.16,1,.3,1),opacity .2s;z-index:70}
+    .toast.on{transform:translate(-50%,0);opacity:1}
+    html.px-full,html.px-full body{height:100%}
+    html.px-full body{padding:0!important;display:block!important}
+    html.px-full #px-host{max-width:none;width:100%;height:100vh;height:100dvh;display:flex;flex-direction:column;border-radius:0!important;border:0;box-shadow:none}
+    html.px-full #px-host .px-stage{flex:1 1 auto;min-height:0;padding:16px;align-items:center;overflow:hidden}
+    html.px-full #px-host.native .px-stage{padding:0}
+    html.px-full #px-host.native #px-scale-outer{width:100%!important;height:100%!important}
+    html.px-full #px-host.native .device-shell{width:100%!important;height:100%!important;padding:0!important;border-radius:0!important;box-shadow:none!important;transform:none!important;transition:none}
+    html.px-full #px-host.native #px-glass{border-radius:0!important;box-shadow:none!important}
+    html.px-full #px-host.native #px-status,html.px-full #px-host.native #px-home,html.px-full #px-host.native #px-bezel-top,html.px-full #px-host.native #px-stand,html.px-full #px-host.native #px-chrome{display:none!important}
+    @media(max-width:640px){html.px-full #px-host .px-toolbar{padding:8px 10px;gap:8px}html.px-full #px-host .px-toolbar .font-mono.uppercase,html.px-full #px-zoom,html.px-full #px-reset span{display:none}html.px-full #px-host .px-toolbar{flex-wrap:nowrap}html.px-full #px-host .px-toolbar>div:first-child{display:none}}
+    /* TotalEnergies-style dark product UI (shared by the four TE prototypes). NDA-safe, fictional data. */
+#px-screen.te,#px-screen{background:#1B2029;color:#E6EAF2;font-family:'Inter',system-ui,sans-serif}
+#px-viewport{scrollbar-color:#3A4558 transparent}
+.te-panel{background:#252C38;border:1px solid #2F3846;border-radius:14px}
+.te-tile{background:#2F3B4E;border-radius:12px}
+.te-muted{color:#A4AEBF}
+.te-line{border-color:#323C4C}
+.te-pri{background:#9FAEF7;color:#141823}
+.te-pri:hover{background:#B4C0FA}
+.te-ghost{border:1px solid #5A6680;color:#D8DEEA}
+.te-ghost:hover{background:#2F3B4E}
+.te-chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 10px;font-size:11px;font-weight:600}
+.te-teal{color:#6EE7C5}.te-purple{color:#C79BF5}.te-blue{color:#7CC4FA}
+.bg-teal{background:#6EE7C5}.bg-purple{background:#C79BF5}.bg-blue{background:#7CC4FA}
+.te-focus:focus-visible,#px-screen button:focus-visible,#px-screen a:focus-visible,#px-screen input:focus-visible,#px-screen select:focus-visible{outline:2px solid #9FAEF7!important;outline-offset:2px}
+.te-scrim{position:absolute;inset:0;background:rgba(8,10,14,.62);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+.te-modal{background:#252C38;border:1px solid #39445A;border-radius:16px;box-shadow:0 30px 60px -20px rgba(0,0,0,.7);width:100%;max-width:440px}
+.te-in{background:#1B2029;border:1px solid #3A4558;border-radius:8px;color:#E6EAF2;padding:9px 12px;font-size:13px;width:100%}
+.te-in::placeholder{color:#7E889B}
+.te-tab{position:relative;padding:10px 2px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#A4AEBF;white-space:nowrap}
+.te-tab[aria-selected=true]{color:#E6EAF2}
+.te-tab[aria-selected=true]::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:3px;border-radius:3px;background:#9FAEF7}
+.te-scroll-x{overflow-x:auto;scrollbar-width:none}.te-scroll-x::-webkit-scrollbar{display:none}
+#px-toast{background:#E6EAF2!important;color:#141823!important}
+#px-toast i{color:#0F9D74!important}
+
+  </style>
+  <link rel="stylesheet" href="../site-frame.css">
+</head>
+<body class="p-3 sm:p-6 md:p-8 flex flex-col items-center justify-start">
+  <div aria-hidden="true" class="hidden dark:block fixed inset-0 pointer-events-none overflow-hidden z-0">
+    <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-mint-500/15 blur-3xl"></div>
+    <div class="absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-emerald-500/15 blur-3xl"></div>
+  </div>
+  <div id="px-host" class="relative z-10 w-full max-w-6xl rounded-3xl overflow-hidden border select-none">
+    <div class="px-toolbar px-4 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-2.5 shrink-0">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-semantic-accent animate-pulse" aria-hidden="true"></span>
+        <span class="text-[11px] font-mono font-extrabold uppercase tracking-wider text-semantic-primary">Interactive Prototype</span>
+        <span id="px-zoom" class="semantic-badge px-2.5 py-0.5 rounded-full border text-[10px] font-mono font-bold">Fit 100%</span>
+      </div>
+      <div role="group" aria-label="Switch prototype device breakpoint" class="px-bp-group p-1 rounded-full flex items-center gap-1">
+        <button type="button" data-bp="desktop" aria-pressed="false" class="px-bp-btn px-3 py-1 rounded-full text-[11px] font-bold flex items-center gap-1.5 cursor-pointer"><i class="fa-solid fa-desktop text-[10px]" aria-hidden="true"></i><span>Desktop</span></button>
+        <button type="button" data-bp="tablet" aria-pressed="false" class="px-bp-btn px-3 py-1 rounded-full text-[11px] font-bold flex items-center gap-1.5 cursor-pointer"><i class="fa-solid fa-tablet-screen-button text-[10px]" aria-hidden="true"></i><span>Tablet</span></button>
+        <button type="button" data-bp="mobile" aria-pressed="false" class="px-bp-btn px-3 py-1 rounded-full text-[11px] font-bold flex items-center gap-1.5 cursor-pointer"><i class="fa-solid fa-mobile-screen-button text-[10px]" aria-hidden="true"></i><span>Mobile</span></button>
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" id="px-theme" aria-label="Switch to dark theme" class="glass-showcase-btn w-7 h-7 rounded-full flex items-center justify-center text-[11px] cursor-pointer" title="Toggle Light / Dark Portfolio Frame"><i class="fa-solid fa-moon" aria-hidden="true"></i></button>
+        <button type="button" id="px-reset" class="glass-showcase-btn px-3 py-1 rounded-full text-[11px] font-bold flex items-center gap-1.5 cursor-pointer" title="Reset prototype"><i class="fa-solid fa-rotate-left text-[10px]" aria-hidden="true"></i><span>Reset</span></button>
+      </div>
+    </div>
+    <div id="px-stage" class="px-stage relative w-full p-4 sm:p-6">
+      <div id="px-scale-outer">
+        <div id="px-shell" class="device-shell" data-device="desktop">
+          <div id="px-bezel-top" class="shrink-0 flex items-center justify-center pb-2"><span class="w-2 h-2 rounded-full bg-emerald-400/50 border border-white/20"></span></div>
+          <div id="px-glass">
+            <div id="px-chrome" class="shrink-0 bg-[#0B1F1A] px-3.5 py-2 flex items-center justify-between border-b border-white/10">
+              <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-400/80"></span><span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span><span class="w-2.5 h-2.5 rounded-full bg-emerald-400/80"></span></div>
+              <div class="px-4 py-1 rounded-md bg-white/10 text-[11px] font-mono text-emerald-100/90 flex items-center gap-2"><i class="fa-solid fa-lock text-[9px] text-mint-300" aria-hidden="true"></i><span>launchpad.digital/home</span></div>
+              <div class="w-10"></div>
+            </div>
+            <div id="px-status" class="hidden shrink-0 bg-[#111827] text-white px-5 pt-2 pb-1.5 items-center justify-between text-[11px] font-bold border-b border-white/10 relative z-40">
+              <span class="w-12 text-left tracking-tight">9:41</span>
+              <div id="px-island" class="hidden w-24 h-4 bg-black rounded-full mx-auto shadow-inner items-center justify-end pr-2 border border-white/10"><span class="w-1.5 h-1.5 rounded-full bg-[#1F2937]"></span></div>
+              <div class="w-12 flex items-center justify-end gap-1.5 text-[10px] text-gray-200"><i class="fa-solid fa-signal" aria-hidden="true"></i><i class="fa-solid fa-wifi" aria-hidden="true"></i><i class="fa-solid fa-battery-full" aria-hidden="true"></i></div>
+            </div>
+            <div id="px-screen" class="relative bg-[#F4F6F8] text-[#111827] overflow-hidden flex flex-col">
+              <div id="px-viewport" class="flex-1 overflow-y-auto overflow-x-hidden relative">
+                <div id="app-header" class="sticky top-0 z-30"></div>
+                <div id="app-root"></div>
+              </div>
+              <div id="app-overlay"></div>
+              <div id="px-toast" class="toast bg-[#111827] text-white text-xs font-semibold px-4 py-2.5 rounded-lg shadow-lg flex items-center gap-2" role="status"></div>
+            </div>
+            <div id="px-home" class="hidden shrink-0 bg-white border-t border-gray-100 py-2.5 items-center justify-center"><span class="w-32 h-1 rounded-full bg-gray-900/85"></span></div>
+          </div>
+          <div id="px-stand" class="shrink-0 flex flex-col items-center">
+            <div class="w-full h-6 bg-[#0C231D] rounded-b-xl border-t border-white/10 flex items-center justify-center"><span class="text-[9px] font-mono tracking-widest uppercase text-emerald-300/60">LAUNCHPAD</span></div>
+            <div class="w-24 h-5 bg-gradient-to-b from-[#061310] to-[#163B32]"></div>
+            <div class="w-44 h-2 rounded-full bg-[#1D493E] shadow-md"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+/* =====================================================================
+   LAUNCHPAD — internal app portal for an energy Digital & Data team
+   NDA-safe: hubs, assets, apps and people are fictional.
+   ===================================================================== */
+const E = s => PX.esc(s);
+const APPS = [
+  ['Forecast', 'fa-bolt', 'Production forecasting and scenario planning.', 'teal'],
+  ['Simulate', 'fa-layer-group', 'Process simulation models for each hub.', 'purple'],
+  ['Emissions', 'fa-globe', 'Track CO₂e and flaring against targets.', 'blue'],
+  ['Rock Log', 'fa-location-dot', 'Core samples and geology records.', 'teal'],
+  ['Well Watch', 'fa-shield-halved', 'Well integrity status and alerts.', 'purple'],
+  ['My Safety', 'fa-hand', 'Report observations and near misses.', 'teal'],
+  ['Maintenance', 'fa-chart-column', 'Work orders and maintenance reports.', 'blue'],
+  ['Timesheets', 'fa-mobile-screen', 'Offshore rota and time recording.', 'purple']
+];
+const REG = { N: ['Northern basin', '#C79BF5'], C: ['Central basin', '#6EE7C5'], W: ['West basin', '#7CC4FA'] };
+const HUBS = [
+  { k: 'heron', n: 'Heron', r: 'C', x: 66, y: 64 }, { k: 'kestrel', n: 'Kestrel', r: 'C', x: 74, y: 56 },
+  { k: 'osprey', n: 'Osprey', r: 'N', x: 72, y: 22 }, { k: 'plover', n: 'Plover', r: 'N', x: 80, y: 38 },
+  { k: 'wren', n: 'Wren', r: 'W', x: 46, y: 30 }
+];
+const ASSET_APPS = {
+  heron: ['CO₂e tracker', 'Plant heat map', 'Natural gas liquids', 'Compact heat exchangers', 'Booster compressor optimisation', 'Well routing & testing', 'Virtual flow meter', 'Early warning notifications'],
+  kestrel: ['Plant heat map', 'Early warning notifications', 'Virtual flow meter', 'Daily scorecard'],
+  osprey: ['CO₂e tracker', 'Plant heat map', 'Daily scorecard', 'Well routing & testing', 'Early warning notifications'],
+  plover: ['Plant heat map', 'Compact heat exchangers', 'Early warning notifications'],
+  wren: ['Gas plant performance', 'Plant heat map', 'Early warning notifications', 'Daily scorecard', 'CO₂e tracker', 'Virtual flow meter']
+};
+let S;
+function init() { S = { hub: 'heron', reg: { N: 1, C: 1, W: 1 }, q: '', menu: false, modal: null, open: null, sent: false }; }
+init();
+
+function header(bp) {
+  return `<div class="flex items-center justify-between px-5 ${bp === 'mobile' ? 'py-3' : 'py-4'} bg-[#1B2029]/95 backdrop-blur border-b te-line">
+    <div class="flex items-center gap-2.5"><span class="w-8 h-8 rounded-lg grid place-items-center" style="background:linear-gradient(135deg,#6EE7C5,#9FAEF7)"><i class="fa-solid fa-rocket text-[#141823] text-sm" aria-hidden="true"></i></span><b class="text-[17px] tracking-tight">Launchpad</b></div>
+    <div class="relative">
+      <button type="button" onclick="S.menu=!S.menu;PX.render()" aria-expanded="${S.menu}" aria-label="Account menu" class="w-9 h-9 rounded-full bg-[#3A4558] text-[12px] font-bold">JS</button>
+      ${S.menu ? `<div class="absolute right-0 mt-2 w-48 te-panel p-1.5 z-40 shadow-xl"><p class="px-3 py-2 text-[12px] te-muted">Signed in as<br><b class="text-[#E6EAF2] text-[13px]">Jo Smith</b></p><button type="button" class="w-full text-left px-3 py-2 rounded-lg hover:bg-[#2F3B4E] text-[13px]" onclick="S.menu=false;PX.render();PX.toast('Signed out (demo)','fa-right-from-bracket')"><i class="fa-solid fa-right-from-bracket mr-2" aria-hidden="true"></i>Log out</button></div>` : ''}
+    </div></div>`;
+}
+
+function map(bp) {
+  const hubs = HUBS.filter(h => S.reg[h.r]);
+  const pts = hubs.map(h => `<button type="button" onclick="pickHub('${h.k}')" aria-label="${h.n} hub, ${REG[h.r][0]}" aria-pressed="${S.hub === h.k}" style="left:${h.x}%;top:${h.y}%" class="absolute -translate-x-1/2 -translate-y-1/2 flex items-center gap-1.5 group">
+      <span class="w-6 h-6 rounded-full grid place-items-center ring-2 ${S.hub === h.k ? 'ring-white scale-110' : 'ring-transparent'} transition" style="background:${REG[h.r][1]}"><i class="fa-solid fa-oil-well text-[9px] text-[#141823]" aria-hidden="true"></i></span>
+      <span class="text-[11px] font-semibold ${S.hub === h.k ? 'text-white' : 'te-muted'} group-hover:text-white">${h.n}</span></button>`).join('');
+  const lines = hubs.map(h => `<path d="M38 70 Q ${(38 + h.x) / 2} ${Math.min(70, h.y) - 10} ${h.x} ${h.y}" fill="none" stroke="${REG[h.r][1]}" stroke-width=".5" stroke-dasharray="1.4 1.2" vector-effect="non-scaling-stroke" opacity=".85"/>`).join('');
+  return `<div class="te-panel p-4 ${bp === 'mobile' ? '' : 'mt-4'}">
+    <p class="text-[13px] font-semibold flex items-center gap-2"><i class="fa-solid fa-industry te-muted" aria-hidden="true"></i>Production hubs</p>
+    <div class="relative mt-2 rounded-lg overflow-hidden bg-[#202733]" style="aspect-ratio:${bp === 'mobile' ? '4/3.4' : '4/3.6'}">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="absolute inset-0 w-full h-full" aria-hidden="true">
+        <path d="M8 100 L10 78 L16 70 L14 60 L22 52 L20 44 L28 40 L30 32 L36 30 L38 40 L34 50 L40 58 L36 66 L40 74 L36 86 L40 100 Z" fill="#5A6475" opacity=".55"/>
+        ${lines}</svg>
+      ${pts}
+    </div>
+    <div class="flex flex-wrap gap-2 mt-3" role="group" aria-label="Show basins">${Object.entries(REG).map(([k, v]) => `<button type="button" onclick="S.reg.${k}=S.reg.${k}?0:1;PX.render()" aria-pressed="${!!S.reg[k]}" class="te-chip ${S.reg[k] ? 'bg-[#2F3B4E] text-[#E6EAF2]' : 'te-ghost opacity-60'}"><span class="w-2 h-2 rounded-full" style="background:${v[1]}"></span>${v[0]}</button>`).join('')}</div>
+  </div>`;
+}
+
+function welcome(bp) {
+  return `<div class="te-panel p-5">
+    <i class="fa-regular fa-hand text-2xl te-teal" aria-hidden="true"></i>
+    <h1 class="mt-3 ${bp === 'mobile' ? 'text-[22px]' : 'text-[25px]'} leading-tight font-light tracking-tight">Hello! Welcome to the Digital &amp; Data team.</h1>
+    <p class="mt-3 text-[13px] leading-relaxed te-muted">Launchpad is the front door to our digital toolbox: one place to find every tool, see which ones your asset uses, and ask us for something new.</p>
+    <button type="button" onclick="S.modal='contact';S.sent=false;PX.render()" class="mt-4 te-pri rounded-md px-4 py-2 text-[12px] font-semibold tracking-wider uppercase">Get in touch</button>
+  </div>`;
+}
+
+function apps(bp) {
+  const q = S.q.trim().toLowerCase();
+  const list = APPS.filter(a => !q || a[0].toLowerCase().includes(q) || a[2].toLowerCase().includes(q));
+  const cols = bp === 'mobile' ? 'grid-cols-2' : 'grid-cols-4';
+  return `<div class="te-panel p-5">
+    <div class="flex items-center justify-between gap-3 flex-wrap pb-3 border-b te-line"><p class="text-[15px] font-semibold flex items-center gap-2"><i class="fa-solid fa-display te-muted" aria-hidden="true"></i>Our applications</p>
+      <label class="relative ${bp === 'mobile' ? 'w-full' : 'w-56'}"><span class="sr-only">Search applications</span><i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-[11px] te-muted" aria-hidden="true"></i><input class="te-in py-1.5" style="padding-left:32px" placeholder="Search apps" value="${E(S.q)}" oninput="S.q=this.value;renderApps()" id="lpq"></label></div>
+    <div id="lpgrid" class="grid ${cols} gap-3 mt-4">${list.map(a => `<button type="button" onclick="openApp('${a[0]}')" class="te-tile hover:bg-[#3A4A62] transition flex flex-col items-center justify-center gap-3 ${bp === 'mobile' ? 'py-5' : 'py-6'} text-center"><i class="fa-solid ${a[1]} text-[26px] te-${a[3]}" aria-hidden="true"></i><b class="text-[15px]">${a[0]}</b></button>`).join('') || `<p class="col-span-full text-[13px] te-muted py-6 text-center">No apps match “${E(S.q)}”.</p>`}</div>
+  </div>`;
+}
+
+function assets(bp) {
+  const list = ASSET_APPS[S.hub];
+  return `<div class="te-panel p-5">
+    <p class="text-[15px] font-semibold flex items-center gap-2"><i class="fa-solid fa-oil-well te-muted" aria-hidden="true"></i>Asset applications</p>
+    <div class="flex gap-6 border-b te-line mt-3 te-scroll-x" role="tablist" aria-label="Hubs">${HUBS.map(h => `<button type="button" role="tab" aria-selected="${S.hub === h.k}" class="te-tab" onclick="pickHub('${h.k}')">${h.n}</button>`).join('')}</div>
+    <div class="grid ${bp === 'mobile' ? 'grid-cols-1' : 'grid-cols-2'} gap-x-5 gap-y-2.5 mt-4">${list.map(a => `<button type="button" onclick="PX.toast('Opening ${a} for ${HUBS.find(h => h.k === S.hub).n}','fa-arrow-up-right-from-square')" class="flex items-center justify-between bg-[#2F3B4E] hover:bg-[#3A4A62] rounded-md pl-0 pr-3 py-2 text-[13px] text-left overflow-hidden"><span class="flex items-center gap-3"><span class="w-1.5 self-stretch bg-[#B07CF0] rounded-r"></span>${a}</span><i class="fa-solid fa-chevron-right text-[11px]" aria-hidden="true"></i></button>`).join('')}</div>
+  </div>`;
+}
+
+function overlay() {
+  if (S.modal === 'contact') return `<div class="te-scrim" onclick="if(event.target===this){S.modal=null;PX.render()}"><div class="te-modal p-5" role="dialog" aria-modal="true" aria-labelledby="cm">
+    ${S.sent ? `<div class="text-center py-4"><i class="fa-solid fa-circle-check text-3xl te-teal" aria-hidden="true"></i><h2 id="cm" class="mt-3 text-lg font-semibold">Thanks, we’ll be in touch</h2><p class="text-[13px] te-muted mt-1">The Digital team replies within two working days.</p><button type="button" class="mt-4 te-pri rounded-md px-4 py-2 text-[12px] font-semibold uppercase tracking-wider" onclick="S.modal=null;PX.render()">Done</button></div>` :
+    `<div class="flex justify-between items-start"><h2 id="cm" class="text-lg font-semibold">Talk to the Digital team</h2><button type="button" aria-label="Close" onclick="S.modal=null;PX.render()" class="w-8 h-8 rounded-full hover:bg-[#2F3B4E]"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div>
+    <form class="mt-3 grid gap-3" onsubmit="event.preventDefault();if(!this.m.value.trim()){this.m.focus();return}S.sent=true;PX.render()">
+      <label class="text-[12px] te-muted">What do you need?<select name="t" class="te-in mt-1"><option>Request a new tool</option><option>Report a problem</option><option>Training</option></select></label>
+      <label class="text-[12px] te-muted">Tell us more<textarea name="m" rows="3" class="te-in mt-1" placeholder="e.g. We need a heat map for Kestrel"></textarea></label>
+      <button class="te-pri rounded-md px-4 py-2.5 text-[12px] font-semibold uppercase tracking-wider">Send</button></form>`}
+  </div></div>`;
+  if (S.open) { const a = APPS.find(x => x[0] === S.open); return `<div class="te-scrim" onclick="if(event.target===this){S.open=null;PX.render()}"><div class="te-modal p-5" role="dialog" aria-modal="true" aria-labelledby="am">
+    <div class="flex items-center gap-3"><span class="w-12 h-12 rounded-xl te-tile grid place-items-center"><i class="fa-solid ${a[1]} text-xl te-${a[3]}" aria-hidden="true"></i></span><div><h2 id="am" class="text-lg font-semibold">${a[0]}</h2><p class="text-[13px] te-muted">${a[2]}</p></div></div>
+    <div class="grid grid-cols-3 gap-2 mt-4 text-center">${[['Users', 120 + a[0].length * 17], ['Hubs', 2 + a[0].length % 4], ['Status', 'Live']].map(x => `<div class="bg-[#1B2029] rounded-lg py-2.5"><b class="block text-[15px]">${x[1]}</b><small class="text-[11px] te-muted">${x[0]}</small></div>`).join('')}</div>
+    <div class="flex gap-2 mt-5"><button type="button" class="te-pri flex-1 rounded-md py-2.5 text-[12px] font-semibold uppercase tracking-wider" onclick="S.open=null;PX.render();PX.toast('Launching ${a[0]} (demo)','fa-rocket')">Open app</button><button type="button" class="te-ghost flex-1 rounded-md py-2.5 text-[12px] font-semibold uppercase tracking-wider" onclick="S.open=null;PX.render()">Close</button></div>
+  </div></div>`; }
+  return '';
+}
+
+window.S = S;
+window.pickHub = k => { S.hub = k; PX.render(); };
+window.openApp = n => { S.open = n; PX.render(); };
+window.renderApps = () => { const v = document.getElementById('lpq'), pos = v.selectionStart; PX.render(); const i = document.getElementById('lpq'); i.focus(); i.setSelectionRange(pos, pos); };
+window.App = {
+  render(bp) {
+    window.S = S;
+    document.getElementById('app-header').innerHTML = header(bp);
+    const g = 'grid gap-4', gs = bp === 'desktop' ? 'grid-template-columns:minmax(0,.85fr) minmax(0,1.6fr)' : 'grid-template-columns:minmax(0,1fr)';
+    document.getElementById('app-root').innerHTML = `<div class="${bp === 'mobile' ? 'p-3' : 'p-5'} ${g}" style="${gs}">
+      <div class="grid gap-4 content-start min-w-0" style="grid-template-columns:minmax(0,1fr)">${welcome(bp)}${bp === 'desktop' ? map(bp) : ''}</div>
+      <div class="grid gap-4 content-start min-w-0" style="grid-template-columns:minmax(0,1fr)">${apps(bp)}${assets(bp)}${bp !== 'desktop' ? map(bp) : ''}</div></div>`;
+    PX.overlay(overlay());
+  },
+  reset() { init(); window.S = S; }
+};
+
+  </script>
+
+  <script>
+  (function(){
+    const DIMS={desktop:{width:1308,height:816},tablet:{width:804,height:810},mobile:{width:403,height:806}};
+    const $=id=>document.getElementById(id);
+    window.PX={bp:'desktop',
+      toast(msg,icon){const t=$('px-toast');t.innerHTML=(icon?'<i class="fa-solid '+icon+' text-emerald-300" aria-hidden="true"></i>':'')+'<span></span>';t.querySelector('span').textContent=msg;t.classList.add('on');clearTimeout(PX._tt);PX._tt=setTimeout(()=>t.classList.remove('on'),2200)},
+      overlay(html){$('app-overlay').innerHTML=html||''},
+      top(){const v=$('px-viewport');if(v)v.scrollTop=0},
+      esc:s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),
+      render(){App.render(PX.bp);requestAnimationFrame(scale)}};
+    const FULL=self===top;
+    if(FULL){document.documentElement.classList.add('px-full');const vw=innerWidth;if(vw<640)PX.bp='mobile';else if(vw<1024&&PX.bp==='desktop')PX.bp='tablet'}
+    function scale(){const stage=$('px-stage'),outer=$('px-scale-outer'),shell=$('px-shell'),host=$('px-host');const d=DIMS[PX.bp];
+      if(FULL){const vw=innerWidth,native=vw<d.width*1.06&&vw>=({desktop:1024,tablet:640,mobile:0})[PX.bp];host.classList.toggle('native',native);
+        if(native){shell.style.transform='';outer.style.width='';outer.style.height='';$('px-zoom').textContent='100%';return}
+        const aw=stage.clientWidth-32,ah=stage.clientHeight-32;const k=Math.max(.2,Math.min(1.5,aw/d.width,ah/d.height));
+        shell.style.transform='scale('+k.toFixed(4)+')';outer.style.width=Math.round(d.width*k)+'px';outer.style.height=Math.round(d.height*k)+'px';
+        $('px-zoom').textContent=Math.abs(k-1)<.01?'100%':(k>1?'Zoom ':'Fit ')+Math.round(k*100)+'%';return}
+      const w=stage.clientWidth||innerWidth;const D=DIMS.desktop;const kd=Math.max(.2,Math.min(1,(w-32)/D.width));const H=D.height*kd;
+      const k=Math.min(kd*D.width/d.width,1,H/d.height);const dy=Math.max(0,(H-d.height*k)/2);
+      shell.style.transform='translateY('+dy.toFixed(1)+'px) scale('+k.toFixed(4)+')';outer.style.width=Math.round(d.width*k)+'px';outer.style.height=Math.round(H)+'px';
+      $('px-zoom').textContent=k>=.99?'100%':'Fit '+Math.round(k*100)+'%'}
+    function setBp(bp){PX.bp=bp;$('px-shell').dataset.device=bp;const dk=bp==='desktop';
+      document.querySelectorAll('.px-bp-btn').forEach(b=>{const on=b.dataset.bp===bp;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});
+      ['px-bezel-top','px-chrome','px-stand'].forEach(i=>$(i).classList.toggle('hidden',!dk));
+      $('px-status').classList.toggle('hidden',dk);$('px-status').classList.toggle('flex',!dk);
+      $('px-island').classList.toggle('hidden',bp!=='mobile');$('px-island').classList.toggle('flex',bp==='mobile');
+      $('px-home').classList.toggle('hidden',dk);$('px-home').classList.toggle('flex',!dk);
+      PX.render()}
+    document.querySelectorAll('.px-bp-btn').forEach(b=>b.addEventListener('click',()=>setBp(b.dataset.bp)));
+    $('px-theme').addEventListener('click',()=>{const d=document.documentElement.classList.toggle('dark');const b=$('px-theme');b.setAttribute('aria-label',d?'Switch to light theme':'Switch to dark theme');b.innerHTML=d?'<i class="fa-solid fa-sun text-amber-300" aria-hidden="true"></i>':'<i class="fa-solid fa-moon" aria-hidden="true"></i>'});
+    $('px-reset').addEventListener('click',()=>{PX.overlay('');App.reset();PX.top();PX.render()});
+    if(typeof ResizeObserver!=='undefined'){const ro=new ResizeObserver(scale);ro.observe($('px-stage'));ro.observe($('px-host'))}
+    addEventListener('resize',scale);
+    /* embed helper: transparent inside the case study, report height to the parent page */
+    if(self!==top){$('px-stage').style.minHeight='0';document.body.style.padding='0';document.body.style.background='transparent';document.documentElement.style.background='transparent';let last=0;
+      const post=()=>{const v=Math.ceil($('px-host').getBoundingClientRect().height);if(Math.abs(v-last)>1){last=v;parent.postMessage({type:'proto-height',height:v},'*')}};
+      if(typeof ResizeObserver!=='undefined')new ResizeObserver(post).observe(document.body);addEventListener('load',post);setInterval(post,800)}
+    const start=()=>{setBp(PX.bp);setTimeout(scale,60)};
+    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+  })();
+  </script>
+<script src="../theme-sync.js"></script>
+</body>
+</html>

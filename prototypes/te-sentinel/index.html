@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sentinel — Interactive Prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class', theme: { extend: {
+      fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'], mono: ['"JetBrains Mono"', 'monospace'] },
+      colors: { spruce: { 950:'#061310',900:'#0C231D',850:'#102E27',800:'#163B32',750:'#1D493E',700:'#265C4F' }, mint: { 300:'#6EE7B7',400:'#34D399',500:'#10B981',600:'#059669' }, weir: { 900:'#00234A', 800:'#00336B', 700:'#004289', 100:'#E1EEF9', 50:'#F0F6FC' } } } } };
+  </script>
+  <style>
+    :root { --bg-canvas:#F5F8F6; --glass-surface-bg:#FFFFFF; --glass-elevated-bg:#F5F8F6; --bg-subtle:#E8EFEA; --bg-subtle-hover:#D4E4DC; --text-primary:#061310; --text-secondary:#13352C; --text-accent:#044E39; --accent-green:#044E39; --glass-border-outer:rgba(14,56,46,.14); --glass-border-strong:rgba(4,78,57,.42); --glass-specular-highlight:0 0 0 0 transparent; --shadow-surface:0 14px 36px -8px rgba(12,35,29,.12),0 4px 12px -2px rgba(12,35,29,.05); }
+    html.dark { --bg-canvas:#05110E; --glass-surface-bg:rgba(12,35,29,.72); --glass-elevated-bg:rgba(16,46,39,.62); --bg-subtle:rgba(52,211,153,.16); --bg-subtle-hover:rgba(52,211,153,.28); --text-primary:#FFFFFF; --text-secondary:#DAF0E7; --text-accent:#6EE7B7; --accent-green:#34D399; --glass-border-outer:rgba(52,211,153,.25); --glass-border-strong:rgba(110,231,183,.52); --glass-specular-highlight:inset 0 1px 0 rgba(110,231,183,.24),inset 0 0 0 1px rgba(52,211,153,.10); --shadow-surface:0 24px 52px -12px rgba(0,0,0,.65),0 8px 20px -4px rgba(0,0,0,.4); }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; background-color:var(--bg-canvas); color:var(--text-primary); font-family:'Plus Jakarta Sans',sans-serif; transition:background-color .3s ease,color .3s ease; }
+    .text-semantic-primary{color:var(--text-primary)} .bg-semantic-accent{background-color:var(--accent-green)}
+    .semantic-badge{background-color:var(--bg-subtle);color:var(--text-accent);border-color:var(--glass-border-outer);backdrop-filter:blur(10px)}
+    .glass-showcase-btn{background-color:var(--bg-subtle);color:var(--text-accent);border:1px solid var(--glass-border-outer);transition:background-color .18s ease,border-color .18s ease,transform .14s cubic-bezier(.16,1,.3,1),box-shadow .18s ease}
+    .glass-showcase-btn:hover{background-color:var(--bg-subtle-hover);border-color:var(--glass-border-strong);transform:translateY(-1px);box-shadow:0 4px 12px -2px rgba(6,19,16,.14)}
+    .glass-showcase-btn:active{transform:scale(.95) translateY(0);box-shadow:inset 0 2px 4px rgba(6,19,16,.18)}
+    .glass-showcase-btn:focus-visible{outline:2px solid #34D399;outline-offset:2px}
+    #px-host{display:block;width:100%;font-family:'Plus Jakarta Sans',sans-serif;background-color:var(--glass-surface-bg);border-color:var(--glass-border-outer);backdrop-filter:blur(22px) saturate(165%);-webkit-backdrop-filter:blur(22px) saturate(165%);box-shadow:var(--shadow-surface),var(--glass-specular-highlight)}
+    #px-host .px-toolbar{background-color:var(--glass-elevated-bg);border-bottom:1px solid var(--glass-border-outer)}
+    #px-host .px-bp-group{background-color:var(--bg-subtle);border:1px solid var(--glass-border-outer)}
+    #px-host .px-bp-btn{color:var(--text-secondary);transition:background-color .18s ease,color .18s ease,transform .14s cubic-bezier(.16,1,.3,1),box-shadow .18s ease}
+    #px-host .px-bp-btn:hover:not(.active){color:var(--text-accent);background-color:rgba(16,185,129,.12)}
+    #px-host .px-bp-btn:active{transform:scale(.95)}
+    #px-host .px-bp-btn:focus-visible{outline:2px solid #34D399;outline-offset:1px}
+    #px-host .px-bp-btn.active{background-color:#044E39;color:#FFFFFF;box-shadow:0 2px 8px rgba(6,19,16,.22)}
+    html.dark #px-host .px-bp-btn.active{background-color:#34D399;color:#061310;box-shadow:0 2px 10px rgba(52,211,153,.32)}
+    #px-host .px-stage{display:flex;justify-content:center;align-items:flex-start;width:100%;min-height:520px;background:radial-gradient(circle at 50% 20%,rgba(16,185,129,.08) 0%,rgba(232,239,234,.72) 100%)}
+    html.dark #px-host .px-stage{background:radial-gradient(circle at 50% 20%,rgba(52,211,153,.12) 0%,rgba(6,19,16,.92) 100%)}
+    #px-scale-outer{position:relative;display:flex;justify-content:center;align-items:flex-start;flex:0 0 auto}
+    #px-host .device-shell{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;display:flex;flex-direction:column;flex:0 0 auto;transition:width .25s cubic-bezier(.16,1,.3,1),height .25s cubic-bezier(.16,1,.3,1),border-radius .25s ease;box-shadow:0 26px 60px -12px rgba(6,19,16,.44),0 0 0 1.5px rgba(52,211,153,.26);transform-origin:top center;will-change:transform}
+    #px-host .device-shell[data-device="desktop"]{width:1308px;height:816px;border-radius:20px;padding:14px 14px 0 14px;background:linear-gradient(180deg,#163B32 0%,#0C231D 100%)}
+    #px-host .device-shell[data-device="tablet"]{width:804px;height:810px;border-radius:36px;padding:18px;background:linear-gradient(145deg,#163B32 0%,#061310 100%)}
+    #px-host .device-shell[data-device="mobile"]{width:403px;height:806px;border-radius:44px;padding:14px;background:linear-gradient(145deg,#1D493E 0%,#061310 100%)}
+    #px-glass{width:100%;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow:hidden;background-color:#F4F6F8}
+    #px-host .device-shell[data-device="desktop"] #px-glass{border-radius:10px 10px 0 0}
+    #px-host .device-shell[data-device="tablet"] #px-glass{border-radius:20px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+    #px-host .device-shell[data-device="mobile"] #px-glass{border-radius:30px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+    #px-screen{width:100%;flex:1 1 0;min-height:0}
+    #px-viewport{height:100%;scrollbar-width:thin;scrollbar-color:rgba(14,56,46,.25) transparent}
+    #px-viewport::-webkit-scrollbar{width:6px} #px-viewport::-webkit-scrollbar-thumb{background-color:rgba(14,56,46,.25);border-radius:9999px}
+    #px-screen button:focus-visible,#px-screen [tabindex]:focus-visible,#px-screen input:focus-visible,#px-screen select:focus-visible,#px-screen textarea:focus-visible{outline:2px solid #004289;outline-offset:2px}
+    /* shared in-app interaction styles (same as Resource Centre) */
+    .app-card{transition:transform .22s cubic-bezier(.16,1,.3,1),box-shadow .22s ease,border-color .22s ease,background-color .18s ease}
+    .app-card:hover{transform:translateY(-3px);border-color:rgba(0,66,137,.45);box-shadow:0 12px 24px -8px rgba(0,42,92,.16),0 4px 10px -2px rgba(0,0,0,.05)}
+    .app-card:active{transform:translateY(0) scale(.985);background-color:#F8FAFC;border-color:#004289}
+    .app-row{transition:transform .18s cubic-bezier(.16,1,.3,1),box-shadow .18s ease,border-color .18s ease,background-color .18s ease}
+    .app-row:hover{transform:translateX(3px);background-color:#F0F6FC;border-color:rgba(0,66,137,.42);box-shadow:0 6px 16px -6px rgba(0,42,92,.14)}
+    .app-row:active{transform:translateX(1px) scale(.988);background-color:#E1EEF9;border-color:#004289}
+    .btn-primary{background-color:#004289;color:#fff;transition:background-color .16s ease,transform .14s cubic-bezier(.16,1,.3,1),box-shadow .16s ease}
+    .btn-primary:hover:not(:disabled){background-color:#00336B;transform:translateY(-1px);box-shadow:0 6px 14px -4px rgba(0,66,137,.42)}
+    .btn-primary:active:not(:disabled){background-color:#00234A;transform:scale(.97);box-shadow:inset 0 2px 4px rgba(0,0,0,.25)}
+    .btn-secondary{background-color:#fff;color:#374151;border:1px solid #D1D5DB;transition:background-color .16s ease,border-color .16s ease,color .16s ease,transform .14s cubic-bezier(.16,1,.3,1)}
+    .btn-secondary:hover:not(:disabled){background-color:#F3F4F6;border-color:#9CA3AF;color:#111827;transform:translateY(-1px)}
+    .btn-secondary:active:not(:disabled){background-color:#E5E7EB;border-color:#6B7280;transform:scale(.97)}
+    .pill{transition:background-color .16s ease,border-color .16s ease,color .16s ease,transform .14s cubic-bezier(.16,1,.3,1),box-shadow .16s ease}
+    .pill:hover{transform:translateY(-1px);box-shadow:0 3px 8px -2px rgba(0,0,0,.12)} .pill:active{transform:scale(.95)}
+    @keyframes slideInRight{from{transform:translateX(100%);opacity:.6}to{transform:translateX(0);opacity:1}}
+    @keyframes slideInUp{from{transform:translateY(100%);opacity:.6}to{transform:translateY(0);opacity:1}}
+    @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+    .sheet-right{animation:slideInRight .28s cubic-bezier(.16,1,.3,1) forwards} .sheet-bottom{animation:slideInUp .28s cubic-bezier(.16,1,.3,1) forwards} .fade-in{animation:fadeIn .2s ease forwards}
+    .tabular-nums{font-variant-numeric:tabular-nums}
+    .toast{position:absolute;left:50%;bottom:22px;transform:translate(-50%,140%);opacity:0;pointer-events:none;transition:transform .3s cubic-bezier(.16,1,.3,1),opacity .2s;z-index:70}
+    .toast.on{transform:translate(-50%,0);opacity:1}
+    html.px-full,html.px-full body{height:100%}
+    html.px-full body{padding:0!important;display:block!important}
+    html.px-full #px-host{max-width:none;width:100%;height:100vh;height:100dvh;display:flex;flex-direction:column;border-radius:0!important;border:0;box-shadow:none}
+    html.px-full #px-host .px-stage{flex:1 1 auto;min-height:0;padding:16px;align-items:center;overflow:hidden}
+    html.px-full #px-host.native .px-stage{padding:0}
+    html.px-full #px-host.native #px-scale-outer{width:100%!important;height:100%!important}
+    html.px-full #px-host.native .device-shell{width:100%!important;height:100%!important;padding:0!important;border-radius:0!important;box-shadow:none!important;transform:none!important;transition:none}
+    html.px-full #px-host.native #px-glass{border-radius:0!important;box-shadow:none!important}
+    html.px-full #px-host.native #px-status,html.px-full #px-host.native #px-home,html.px-full #px-host.native #px-bezel-top,html.px-full #px-host.native #px-stand,html.px-full #px-host.native #px-chrome{display:none!important}
+    @media(max-width:640px){html.px-full #px-host .px-toolbar{padding:8px 10px;gap:8px}html.px-full #px-host .px-toolbar .font-mono.uppercase,html.px-full #px-zoom,html.px-full #px-reset span{display:none}html.px-full #px-host .px-toolbar{flex-wrap:nowrap}html.px-full #px-host .px-toolbar>div:first-child{display:none}}
+    /* SENTINEL — compliance monitoring, scheduling and digital forms. NDA-safe, fictional data. */
+#px-screen{background:#EEF1F5;color:#16202B;font-family:'Inter',system-ui,sans-serif}
+.sn-side{background:#0F2234;color:#DCE6F0}
+.sn-side a,.sn-side button{color:#B8C6D4}
+.sn-nav{display:flex;align-items:center;gap:10px;width:100%;padding:9px 12px;border-radius:8px;font-size:13px;text-align:left}
+.sn-nav:hover{background:#18324A}
+.sn-nav[aria-current=page]{background:#1C3B57;color:#FFFFFF}
+.sn-nav[aria-current=page] i{color:#3EE6C9}
+.sn-top{background:#0F2234;color:#fff}
+.sn-card{background:#fff;border:1px solid #DDE3EA;border-radius:10px}
+.sn-mut{color:#5C6B7A}
+.sn-line{border-color:#E3E8EE}
+.sn-pri{background:#3F51C8;color:#fff;border-radius:6px;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;padding:8px 14px}
+.sn-pri:hover{background:#3445AE}
+.sn-sec{border:1px solid #3F51C8;color:#3F51C8;border-radius:6px;font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;padding:7px 13px;background:#fff}
+.sn-sec:hover{background:#EEF0FC}
+.sn-tab{position:relative;padding:10px 2px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#A9BACB;white-space:nowrap}
+.sn-tab[aria-selected=true]{color:#fff}
+.sn-tab[aria-selected=true]::after{content:'';position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:3px;background:#3EE6C9}
+.sn-chip{display:inline-flex;align-items:center;justify-content:center;gap:5px;border-radius:999px;padding:3px 10px;font-size:11px;font-weight:600;white-space:nowrap}
+.r-high{background:#F47C8C;color:#3B0A12}.r-med{background:#F7B733;color:#3A2600}.r-low{background:#3EE6C9;color:#05352D}.r-done{background:#DDE3EA;color:#344250}
+.sn-cell{border-radius:4px;font-size:12px;font-weight:500;padding:10px 6px;text-align:center;transition:transform .12s,box-shadow .12s;line-height:1.2}
+.sn-cell:hover{transform:translateY(-1px);box-shadow:0 6px 14px -6px rgba(15,34,52,.45)}
+.sn-in{background:#fff;border:1px solid #C9D2DC;border-radius:6px;color:#16202B;padding:8px 10px;font-size:13px;width:100%}
+.sn-lbl{display:block;font-size:11px;color:#5C6B7A;margin-bottom:4px}
+.sn-scrim{position:absolute;inset:0;background:rgba(15,34,52,.5);display:flex;align-items:center;justify-content:center;z-index:50;padding:14px}
+.sn-modal{background:#fff;border-radius:12px;box-shadow:0 30px 60px -20px rgba(15,34,52,.6);width:100%;max-width:520px;max-height:92%;overflow:auto}
+.sn-seg{display:inline-flex;border:1px solid #C9D2DC;border-radius:6px;overflow:hidden}
+.sn-seg button{padding:5px 10px;font-size:11px;font-weight:600;color:#5C6B7A;background:#fff}
+.sn-seg button+button{border-left:1px solid #C9D2DC}
+.sn-seg button[aria-pressed=true].p{background:#3EE6C9;color:#05352D}
+.sn-seg button[aria-pressed=true].f{background:#F47C8C;color:#3B0A12}
+.sn-seg button[aria-pressed=true].n{background:#DDE3EA;color:#344250}
+.sn-scroll{overflow-x:auto;scrollbar-width:thin}
+#px-screen button:focus-visible,#px-screen input:focus-visible,#px-screen select:focus-visible,#px-screen textarea:focus-visible{outline:2px solid #3F51C8!important;outline-offset:2px}
+#px-viewport{display:flex;flex-direction:column}
+#app-root{flex:1 0 auto;display:flex;flex-direction:column}
+#app-root>div{flex:1 0 auto}
+
+  </style>
+  <link rel="stylesheet" href="../site-frame.css">
+</head>
+<body class="p-3 sm:p-6 md:p-8 flex flex-col items-center justify-start">
+  <div aria-hidden="true" class="hidden dark:block fixed inset-0 pointer-events-none overflow-hidden z-0">
+    <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-mint-500/15 blur-3xl"></div>
+    <div class="absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-emerald-500/15 blur-3xl"></div>
+  </div>
+  <div id="px-host" class="relative z-10 w-full max-w-6xl rounded-3xl overflow-hidden border select-none">
+    <div class="px-toolbar px-4 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-2.5 shrink-0">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-semantic-accent animate-pulse" aria-hidden="true"></span>
+        <span class="text-[11px] font-mono font-extrabold uppercase tracking-wider text-semantic-primary">Interactive Prototype</span>
+        <span id="px-zoom" class="semantic-badge px-2.5 py-0.5 rounded-full border text-[10px] font-mono font-bold">Fit 100%</span>
+      </div>
+      <div role="group" aria-label="Switch prototype device breakpoint" class="px-bp-group p-1 rounded-full flex items-center gap-1">
+        <button type="button" data-bp="desktop" aria-pressed="false" class="px-bp-btn px-3 py-1 rounded-full text-[11px] font-bold flex items-center gap-1.5 cursor-pointer"><i class="fa-solid fa-desktop text-[10px]" aria-hidden="true"></i><span>Desktop</span></button>
+        <button type="button" data-bp="tablet" aria-pressed="false" class="px-bp-btn px-3 py-1 rounded-full text-[11px] font-bold flex items-center gap-1.5 cursor-pointer"><i class="fa-solid fa-tablet-screen-button text-[10px]" aria-hidden="true"></i><span>Tablet</span></button>
+        <button type="button" data-bp="mobile" aria-pressed="false" class="px-bp-btn px-3 py-1 rounded-full text-[11px] font-bold flex items-center gap-1.5 cursor-pointer"><i class="fa-solid fa-mobile-screen-button text-[10px]" aria-hidden="true"></i><span>Mobile</span></button>
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" id="px-theme" aria-label="Switch to dark theme" class="glass-showcase-btn w-7 h-7 rounded-full flex items-center justify-center text-[11px] cursor-pointer" title="Toggle Light / Dark Portfolio Frame"><i class="fa-solid fa-moon" aria-hidden="true"></i></button>
+        <button type="button" id="px-reset" class="glass-showcase-btn px-3 py-1 rounded-full text-[11px] font-bold flex items-center gap-1.5 cursor-pointer" title="Reset prototype"><i class="fa-solid fa-rotate-left text-[10px]" aria-hidden="true"></i><span>Reset</span></button>
+      </div>
+    </div>
+    <div id="px-stage" class="px-stage relative w-full p-4 sm:p-6">
+      <div id="px-scale-outer">
+        <div id="px-shell" class="device-shell" data-device="desktop">
+          <div id="px-bezel-top" class="shrink-0 flex items-center justify-center pb-2"><span class="w-2 h-2 rounded-full bg-emerald-400/50 border border-white/20"></span></div>
+          <div id="px-glass">
+            <div id="px-chrome" class="shrink-0 bg-[#0B1F1A] px-3.5 py-2 flex items-center justify-between border-b border-white/10">
+              <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-400/80"></span><span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span><span class="w-2.5 h-2.5 rounded-full bg-emerald-400/80"></span></div>
+              <div class="px-4 py-1 rounded-md bg-white/10 text-[11px] font-mono text-emerald-100/90 flex items-center gap-2"><i class="fa-solid fa-lock text-[9px] text-mint-300" aria-hidden="true"></i><span>sentinel.digital/compliance</span></div>
+              <div class="w-10"></div>
+            </div>
+            <div id="px-status" class="hidden shrink-0 bg-[#111827] text-white px-5 pt-2 pb-1.5 items-center justify-between text-[11px] font-bold border-b border-white/10 relative z-40">
+              <span class="w-12 text-left tracking-tight">9:41</span>
+              <div id="px-island" class="hidden w-24 h-4 bg-black rounded-full mx-auto shadow-inner items-center justify-end pr-2 border border-white/10"><span class="w-1.5 h-1.5 rounded-full bg-[#1F2937]"></span></div>
+              <div class="w-12 flex items-center justify-end gap-1.5 text-[10px] text-gray-200"><i class="fa-solid fa-signal" aria-hidden="true"></i><i class="fa-solid fa-wifi" aria-hidden="true"></i><i class="fa-solid fa-battery-full" aria-hidden="true"></i></div>
+            </div>
+            <div id="px-screen" class="relative bg-[#F4F6F8] text-[#111827] overflow-hidden flex flex-col">
+              <div id="px-viewport" class="flex-1 overflow-y-auto overflow-x-hidden relative">
+                <div id="app-header" class="sticky top-0 z-30"></div>
+                <div id="app-root"></div>
+              </div>
+              <div id="app-overlay"></div>
+              <div id="px-toast" class="toast bg-[#111827] text-white text-xs font-semibold px-4 py-2.5 rounded-lg shadow-lg flex items-center gap-2" role="status"></div>
+            </div>
+            <div id="px-home" class="hidden shrink-0 bg-white border-t border-gray-100 py-2.5 items-center justify-center"><span class="w-32 h-1 rounded-full bg-gray-900/85"></span></div>
+          </div>
+          <div id="px-stand" class="shrink-0 flex flex-col items-center">
+            <div class="w-full h-6 bg-[#0C231D] rounded-b-xl border-t border-white/10 flex items-center justify-center"><span class="text-[9px] font-mono tracking-widest uppercase text-emerald-300/60">SENTINEL</span></div>
+            <div class="w-24 h-5 bg-gradient-to-b from-[#061310] to-[#163B32]"></div>
+            <div class="w-44 h-2 rounded-full bg-[#1D493E] shadow-md"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+/* =====================================================================
+   SENTINEL — site compliance status, inspection scheduling, digital forms
+   NDA-safe: sites, procedures, people, figures and dates are fictional.
+   ===================================================================== */
+const E = s => PX.esc(s);
+const SITES = [['heron', 'Heron'], ['kestrel', 'Kestrel'], ['osprey', 'Osprey'], ['plover', 'Plover']];
+const PROCS = {
+  heron: ['COSHH', 'Flexible hoses', 'Handovers', 'Inhibits', 'Lifting', 'Line testing'],
+  kestrel: ['Doc control', 'Enclosures', 'Hot work', 'Electrical', 'Pressure devices', 'Safety devices'],
+  osprey: ['Flange mgmt', 'Gas testing', 'Line walking', 'Leak testing', 'Pressure equip.', 'Blinds'],
+  plover: ['Small-bore tubing', 'Locked valves', 'Portables', 'Spools', 'Lines', 'Hose assembly']
+};
+const RISK0 = { heron: [2, 2, 2, 2, 1, 2], kestrel: [2, 2, 1, 2, 1, 2], osprey: [2, 1, 1, 2, 1, 1], plover: [1, 1, 1, 0, 0, 0] };
+const RK = ['low', 'med', 'high'], RN = ['Low risk', 'Medium risk', 'High risk'];
+const PEOPLE = ['A. Okafor', 'J. Smith', 'R. Mackay', 'L. Chen', 'P. Duarte'];
+const FORMS = [
+  { id: 'leak', n: 'Leak test record', site: 'osprey', proc: 'Leak testing', items: ['Isolation confirmed and tagged', 'Test medium and pressure agreed', 'Gauge calibration in date', 'Hold period completed with no drop', 'Area reinstated and handed back'] },
+  { id: 'hot', n: 'Hot work permit', site: 'kestrel', proc: 'Hot work', items: ['Gas test completed within 30 minutes', 'Fire watch assigned', 'Combustibles removed or covered', 'Extinguisher at worksite'] },
+  { id: 'lift', n: 'Lifting plan checklist', site: 'heron', proc: 'Lifting', items: ['Load weight verified', 'Equipment certificates in date', 'Exclusion zone set up', 'Banksman briefed'] }
+];
+let S;
+function init() {
+  S = {
+    page: 'home', site: 'all', proc: 'all', nav: false, modal: null, cell: null, fsel: null, month: 0,
+    risk: JSON.parse(JSON.stringify(RISK0)),
+    events: [
+      { d: 3, site: 'heron', proc: 'COSHH', who: 'A. Okafor', st: 'over' },
+      { d: 8, site: 'osprey', proc: 'Leak testing', who: 'R. Mackay', st: 'prog' },
+      { d: 11, site: 'heron', proc: 'Line testing', who: 'J. Smith', st: 'over' },
+      { d: 15, site: 'osprey', proc: 'Gas testing', who: 'L. Chen', st: 'prog' },
+      { d: 19, site: 'kestrel', proc: 'Hot work', who: 'P. Duarte', st: 'sched' },
+      { d: 24, site: 'plover', proc: 'Locked valves', who: 'J. Smith', st: 'sched' }
+    ],
+    ans: {}, f: {}, done: []
+  };
+}
+init();
+const siteName = k => (SITES.find(s => s[0] === k) || [k, k])[1];
+const siteRisk = k => Math.max(...S.risk[k]) === 2 ? (S.risk[k].filter(r => r === 2).length > 3 ? 2 : 1) + (S.risk[k].filter(r => r === 2).length > 3 ? 0 : 0) : Math.max(...S.risk[k]);
+const ST = { over: ['Overdue', 'r-high'], prog: ['In progress', 'r-med'], sched: ['Scheduled', 'r-done'], done: ['Complete', 'r-low'] };
+const sites = () => S.site === 'all' ? SITES : SITES.filter(s => s[0] === S.site);
+
+/* ---------- shell ---------- */
+const NAV = [['home', 'fa-house', 'Home'], ['sched', 'fa-calendar-days', 'Schedule'], ['forms', 'fa-file-signature', 'Forms']];
+function side() {
+  return `<nav class="sn-side flex flex-col p-3 gap-1 h-full" aria-label="Sentinel">
+    <div class="flex items-center gap-2 px-2 py-2 mb-3"><span class="w-7 h-7 rounded-md bg-[#3EE6C9] text-[#05352D] grid place-items-center"><i class="fa-solid fa-shield-halved text-[13px]" aria-hidden="true"></i></span><b class="text-[17px] text-white tracking-tight">Sentinel</b></div>
+    ${NAV.map(n => `<button type="button" class="sn-nav" aria-current="${S.page === n[0] ? 'page' : 'false'}" onclick="go('${n[0]}')"><i class="fa-solid ${n[1]} w-4 text-center" aria-hidden="true"></i>${n[2]}</button>`).join('')}
+    <p class="text-[10px] uppercase tracking-wider text-[#6F8499] mt-5 mb-1 px-3">Admin</p>
+    <button type="button" class="sn-nav" onclick="PX.toast('User management is out of scope for this demo')"><i class="fa-solid fa-users w-4 text-center" aria-hidden="true"></i>Users</button>
+    <p class="mt-auto text-[11px] text-[#6F8499] px-3 pb-1">Fictional sites and data</p></nav>`;
+}
+function topbar(bp) {
+  const title = { home: 'Compliance overview', sched: 'Inspection schedule', forms: 'Digital forms' }[S.page];
+  const tabs = [['all', 'All sites'], ...SITES];
+  return `<div class="sn-top px-4 ${bp === 'mobile' ? 'pt-3' : 'pt-4'}">
+    <div class="flex items-center gap-3">${bp !== 'desktop' ? `<button type="button" aria-label="Open menu" onclick="S.nav=true;PX.render()" class="w-8 h-8 -ml-1 grid place-items-center rounded hover:bg-white/10"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>` : ''}
+      <h1 class="${bp === 'mobile' ? 'text-[17px]' : 'text-[19px]'} font-semibold flex-1">${title}</h1>
+      <button type="button" aria-label="Notifications" onclick="PX.toast('2 inspections overdue')" class="relative w-8 h-8 grid place-items-center rounded hover:bg-white/10"><i class="fa-solid fa-bell" aria-hidden="true"></i><span class="absolute top-1 right-1 w-2 h-2 rounded-full bg-[#F47C8C]"></span></button>
+      <span class="w-8 h-8 rounded-full bg-[#3EE6C9] text-[#05352D] text-[11px] font-bold grid place-items-center" aria-label="Signed in as J. Smith">JS</span></div>
+    <div class="flex gap-5 mt-2 sn-scroll" role="tablist" aria-label="Site">${tabs.map(t => `<button type="button" role="tab" aria-selected="${S.site === t[0]}" class="sn-tab" onclick="S.site='${t[0]}';PX.render()">${t[0] !== 'all' && Math.max(...S.risk[t[0]]) === 2 ? '<i class="fa-solid fa-triangle-exclamation text-[#F47C8C] mr-1" aria-label="High risk items"></i>' : ''}${t[1]}</button>`).join('')}</div></div>`;
+}
+window.go = p => { S.page = p; S.nav = false; S.fsel = null; PX.render(); PX.top && PX.top(); };
+
+/* ---------- home ---------- */
+function metrics() {
+  const all = Object.values(S.risk).flat(), hi = all.filter(r => r === 2).length, lo = all.filter(r => r === 0).length;
+  const pct = Math.round((lo + all.filter(r => r === 1).length * .5) / all.length * 100);
+  const rows = [['Audits this year', 1034, '+20%', 'up'], ['Actions raised', 67, '+12%', 'up'], ['Actions closed', 41 + S.done.length, '+10%', 'down'], ['High-risk procedures', hi, '', '']];
+  return `<section class="sn-card p-4"><h2 class="text-[15px] font-semibold">Current year</h2>
+    <dl class="mt-2">${rows.map(r => `<div class="flex items-center justify-between py-2 border-b sn-line text-[13px]"><dt class="sn-mut">${r[0]}</dt><dd class="font-semibold tabular-nums">${r[1]}${r[2] ? ` <span class="text-[11px] font-medium ${r[3] === 'up' ? 'text-[#C2364B]' : 'text-[#0F8A73]'}">${r[2]}</span>` : ''}</dd></div>`).join('')}</dl>
+    <p class="text-[12px] sn-mut mt-3 mb-1 flex justify-between"><span>Compliance target</span><b class="text-[#16202B]">${pct}%</b></p>
+    <div class="h-2 rounded bg-[#E3E8EE]"><div class="h-full rounded bg-[#3EE6C9]" style="width:${pct}%"></div></div></section>`;
+}
+function siteList() {
+  return `<section class="sn-card p-4"><h2 class="text-[15px] font-semibold">Sites</h2><p class="text-[12px] sn-mut">Select a site to filter</p>
+    <div class="grid gap-1.5 mt-3">${[['all', 'All sites'], ...SITES].map(s => { const r = s[0] === 'all' ? 2 : Math.max(...S.risk[s[0]]); const hi = s[0] === 'all' ? Object.values(S.risk).flat().filter(x => x === 2).length : S.risk[s[0]].filter(x => x === 2).length;
+      return `<button type="button" onclick="S.site='${s[0]}';PX.render()" aria-pressed="${S.site === s[0]}" class="flex items-center justify-between rounded-md px-2.5 py-2 text-[13px] border ${S.site === s[0] ? 'border-[#3F51C8] bg-[#EEF0FC]' : 'border-transparent hover:bg-[#F3F6F9]'}"><span class="${S.site === s[0] ? 'font-semibold' : ''}">${s[1]}</span><span class="sn-chip r-${RK[r]}">${hi ? hi + ' high' : RN[r]}</span></button>`; }).join('')}</div></section>`;
+}
+function deadlines(bp) {
+  const ev = S.events.filter(e => S.site === 'all' || e.site === S.site).slice().sort((a, b) => a.d - b.d).slice(0, 5);
+  return `<section class="sn-card p-4"><div class="flex items-start justify-between gap-2"><div><h2 class="text-[15px] font-semibold">Upcoming checks</h2><p class="text-[12px] sn-mut">December · next 30 days</p></div><button type="button" class="sn-pri" onclick="openSched()"><i class="fa-solid fa-plus mr-1" aria-hidden="true"></i>Schedule</button></div>
+    <ul class="mt-3 grid gap-1.5">${ev.map(e => `<li class="flex items-center gap-3 rounded-md bg-[#F3F6FB] px-2.5 py-2 text-[13px]"><span class="text-[10px] font-bold bg-[#0F2234] text-white rounded px-1.5 py-0.5 tabular-nums">${String(e.d).padStart(2, '0')} Dec</span><span class="flex-1 min-w-0 truncate"><b class="font-medium">${E(e.proc)}</b> <span class="sn-mut">· ${siteName(e.site)}</span></span><span class="sn-chip ${ST[e.st][1]}">${ST[e.st][0]}</span></li>`).join('') || '<li class="text-[13px] sn-mut">Nothing scheduled.</li>'}</ul></section>`;
+}
+function heat(bp) {
+  return `<section class="sn-card p-4"><div class="flex items-start justify-between gap-3 flex-wrap"><div><h2 class="text-[15px] font-semibold">Procedure heat map</h2><p class="text-[12px] sn-mut">Highest-risk procedures first. Select one to see its documents and actions.</p></div>
+    <div class="flex gap-3 text-[11px] sn-mut">${[2, 1, 0].map(r => `<span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full r-${RK[r]}"></span>${RN[r]}</span>`).join('')}</div></div>
+    <div class="sn-scroll mt-3"><div class="grid gap-1.5" style="grid-template-columns:72px repeat(6,minmax(${bp === 'mobile' ? 92 : 96}px,1fr));min-width:${bp === 'mobile' ? 640 : 0}px">
+    ${sites().map(s => `<div class="text-[12px] sn-mut self-center">${s[1]}</div>${PROCS[s[0]].map((p, i) => `<button type="button" onclick="openCell('${s[0]}',${i})" class="sn-cell r-${RK[S.risk[s[0]][i]]}" aria-label="${E(p)} at ${s[1]}: ${RN[S.risk[s[0]][i]]}">${E(p)}</button>`).join('')}`).join('')}
+    </div></div></section>`;
+}
+function home(bp) {
+  const top3 = bp === 'desktop' ? 'grid-template-columns:minmax(0,.8fr) minmax(0,.9fr) minmax(0,1.3fr)' : bp === 'tablet' ? 'grid-template-columns:minmax(0,1fr) minmax(0,1fr)' : 'grid-template-columns:minmax(0,1fr)';
+  return `<div class="grid gap-3" style="grid-template-columns:minmax(0,1fr)">
+    <div class="grid gap-3" style="${top3}">${siteList()}${metrics()}${bp === 'tablet' ? '' : deadlines(bp)}</div>${bp === 'tablet' ? deadlines(bp) : ''}${heat(bp)}</div>`;
+}
+window.openCell = (s, i) => { S.cell = [s, i]; S.modal = 'cell'; PX.render(); };
+function cellModal() {
+  const [s, i] = S.cell, p = PROCS[s][i], r = S.risk[s][i];
+  const docs = [['Procedure document', r === 2 ? 'Review overdue' : 'Current', r === 2 ? 'high' : 'low'], ['Risk assessment', r >= 1 ? 'Expires in 9 days' : 'Current', r >= 1 ? 'med' : 'low'], ['Competency records', r === 2 ? '2 missing' : 'Complete', r === 2 ? 'high' : 'low']];
+  const tr = [5, 4, 6, 7, 6, r === 2 ? 8 : r === 1 ? 4 : 1], mx = 9;
+  const form = FORMS.find(f => f.site === s && f.proc === p);
+  return `<div class="sn-scrim" onclick="if(event.target===this){S.modal=null;PX.render()}"><div class="sn-modal" role="dialog" aria-modal="true" aria-labelledby="cellT">
+    <div class="sn-top rounded-t-xl px-4 py-3 flex items-center justify-between"><div><p class="text-[11px] text-[#A9BACB]">${siteName(s)}</p><h2 id="cellT" class="text-[16px] font-semibold">${E(p)}</h2></div><button type="button" aria-label="Close" onclick="S.modal=null;PX.render()" class="w-8 h-8 grid place-items-center rounded hover:bg-white/10"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div>
+    <div class="p-4"><span class="sn-chip r-${RK[r]}">${RN[r]}</span>
+    <h3 class="text-[13px] font-semibold mt-4 mb-2">Documentation</h3>
+    <ul class="grid gap-1.5">${docs.map(d => `<li class="flex justify-between items-center text-[13px] border sn-line rounded-md px-2.5 py-2"><span><i class="fa-regular fa-file-lines sn-mut mr-2" aria-hidden="true"></i>${d[0]}</span><span class="sn-chip r-${d[2]}">${d[1]}</span></li>`).join('')}</ul>
+    <h3 class="text-[13px] font-semibold mt-4 mb-2">Open actions, last 6 months</h3>
+    <svg viewBox="0 0 300 90" class="w-full h-[90px]" role="img" aria-label="Open actions trend">${tr.map((v, k) => `<rect x="${k * 50 + 12}" y="${78 - v / mx * 66}" width="26" height="${v / mx * 66}" rx="3" fill="${k === 5 ? ({ 2: '#F47C8C', 1: '#F7B733', 0: '#3EE6C9' })[r] : '#C9D2DC'}"/><text x="${k * 50 + 25}" y="89" font-size="9" text-anchor="middle" fill="#5C6B7A">${['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][k]}</text>`).join('')}</svg>
+    <div class="flex flex-wrap gap-2 justify-end mt-4">${form ? `<button type="button" class="sn-sec" onclick="S.modal=null;S.page='forms';S.fsel='${form.id}';PX.render()">Open form</button>` : ''}<button type="button" class="sn-pri" onclick="openSched('${s}','${E(p)}')">Schedule check</button></div></div></div></div>`;
+}
+
+/* ---------- schedule ---------- */
+window.openSched = (s, p) => { S.f = { site: s || (S.site === 'all' ? 'heron' : S.site), proc: p || '', d: 18, who: PEOPLE[1], rep: 'none' }; S.modal = 'sched'; PX.render(); };
+function schedModal() {
+  const f = S.f, procs = PROCS[f.site];
+  return `<div class="sn-scrim" onclick="if(event.target===this){S.modal=null;PX.render()}"><form class="sn-modal" role="dialog" aria-modal="true" aria-labelledby="schT" onsubmit="event.preventDefault();saveSched(this)">
+    <div class="px-4 pt-4 flex items-center justify-between"><h2 id="schT" class="text-[16px] font-semibold">Schedule a compliance check</h2><button type="button" aria-label="Close" onclick="S.modal=null;PX.render()" class="w-8 h-8 grid place-items-center rounded hover:bg-[#F3F6F9]"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div>
+    <div class="p-4 grid gap-3" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+      <label><span class="sn-lbl">Site</span><select class="sn-in" name="site" onchange="S.f.site=this.value;S.f.proc='';PX.render()">${SITES.map(s => `<option value="${s[0]}" ${f.site === s[0] ? 'selected' : ''}>${s[1]}</option>`).join('')}</select></label>
+      <label><span class="sn-lbl">Procedure</span><select class="sn-in" name="proc">${procs.map(p => `<option ${f.proc === p ? 'selected' : ''}>${E(p)}</option>`).join('')}</select></label>
+      <label><span class="sn-lbl">Date (December)</span><input class="sn-in" name="d" type="number" min="1" max="31" value="${f.d}"></label>
+      <label><span class="sn-lbl">Inspector</span><select class="sn-in" name="who">${PEOPLE.map(p => `<option ${f.who === p ? 'selected' : ''}>${p}</option>`).join('')}</select></label>
+      <fieldset style="grid-column:1/-1"><legend class="sn-lbl">Repeat</legend><div class="sn-seg">${[['none', 'Once'], ['m', 'Monthly'], ['q', 'Quarterly']].map(x => `<button type="button" aria-pressed="${f.rep === x[0]}" class="${f.rep === x[0] ? 'bg-[#EEF0FC] text-[#3F51C8]' : ''}" onclick="S.f.rep='${x[0]}';PX.render()">${x[1]}</button>`).join('')}</div></fieldset>
+    </div><div class="px-4 pb-4 flex justify-end gap-2"><button type="button" class="sn-sec" onclick="S.modal=null;PX.render()">Cancel</button><button class="sn-pri">Add to schedule</button></div></form></div>`;
+}
+window.saveSched = fm => {
+  const d = Math.min(31, Math.max(1, +fm.d.value || 1));
+  S.events.push({ d, site: fm.site.value, proc: fm.proc.value, who: fm.who.value, st: 'sched', rep: S.f.rep });
+  S.modal = null; PX.render(); PX.toast(`${fm.proc.value} at ${siteName(fm.site.value)} booked for ${d} Dec`);
+};
+function sched(bp) {
+  const ev = S.events.filter(e => S.site === 'all' || e.site === S.site);
+  const first = 1; // 1 Dec is a Tuesday (fictional calendar starts Monday)
+  const cells = []; for (let i = 0; i < first; i++) cells.push(0); for (let d = 1; d <= 31; d++) cells.push(d); while (cells.length % 7) cells.push(0);
+  const cal = `<section class="sn-card p-4"><div class="flex items-center justify-between gap-2 mb-3"><h2 class="text-[15px] font-semibold">December</h2><div class="flex gap-2"><button type="button" class="sn-sec" onclick="PX.toast('Demo shows December only')" aria-label="Previous month"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button><button type="button" class="sn-sec" onclick="PX.toast('Demo shows December only')" aria-label="Next month"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button><button type="button" class="sn-pri" onclick="openSched()"><i class="fa-solid fa-plus mr-1" aria-hidden="true"></i>Schedule</button></div></div>
+    <div class="grid gap-1 text-[11px] sn-mut mb-1" style="grid-template-columns:repeat(7,minmax(0,1fr))">${['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(d => `<span class="px-1">${bp === 'mobile' ? d[0] : d}</span>`).join('')}</div>
+    <div class="grid gap-1" style="grid-template-columns:repeat(7,minmax(0,1fr))">${cells.map(d => { const de = ev.filter(e => e.d === d);
+      return d ? `<button type="button" onclick="S.f={site:S.site==='all'?'heron':S.site,proc:'',d:${d},who:'${PEOPLE[1]}',rep:'none'};S.modal='sched';PX.render()" class="text-left rounded-md border sn-line ${d === 6 ? 'bg-[#EEF0FC] border-[#3F51C8]' : 'bg-white hover:bg-[#F3F6F9]'} p-1.5 ${bp === 'mobile' ? 'min-h-[48px]' : 'min-h-[78px]'} flex flex-col gap-1" aria-label="${d} December, ${de.length} checks"><span class="text-[11px] font-semibold ${d === 6 ? 'text-[#3F51C8]' : ''}">${d}</span>${bp === 'mobile' ? (de.length ? `<span class="flex gap-0.5">${de.map(e => `<span class="w-1.5 h-1.5 rounded-full ${ST[e.st][1]}"></span>`).join('')}</span>` : '') : de.slice(0, 2).map(e => `<span class="sn-chip ${ST[e.st][1]} !justify-start !rounded !px-1.5 !py-0.5 !text-[10px] truncate">${E(e.proc)}</span>`).join('')}</button>` : '<span></span>'; }).join('')}</div></section>`;
+  const list = `<section class="sn-card p-4"><h2 class="text-[15px] font-semibold mb-2">All checks</h2><ul class="grid gap-1.5">${ev.slice().sort((a, b) => a.d - b.d).map((e, k) => `<li class="flex items-center gap-2 text-[13px] border-b sn-line pb-2"><span class="w-9 text-center"><b class="block text-[15px] leading-none">${e.d}</b><small class="sn-mut text-[10px]">Dec</small></span><span class="flex-1 min-w-0"><b class="font-medium block truncate">${E(e.proc)}</b><span class="sn-mut text-[12px]">${siteName(e.site)} · ${E(e.who)}${e.rep && e.rep !== 'none' ? ' · repeats' : ''}</span></span><span class="sn-chip ${ST[e.st][1]}">${ST[e.st][0]}</span></li>`).join('')}</ul></section>`;
+  return `<div class="grid gap-3" style="grid-template-columns:${bp === 'desktop' ? 'minmax(0,1.7fr) minmax(0,1fr)' : 'minmax(0,1fr)'};align-items:start">${cal}${list}</div>`;
+}
+
+/* ---------- forms ---------- */
+function formsList(bp) {
+  return `<div class="grid gap-3" style="grid-template-columns:${bp === 'mobile' ? 'minmax(0,1fr)' : 'repeat(3,minmax(0,1fr))'}">${FORMS.map(f => { const done = S.done.includes(f.id);
+    return `<button type="button" onclick="S.fsel='${f.id}';PX.render()" class="sn-card p-4 text-left hover:border-[#3F51C8]"><span class="w-9 h-9 rounded-md bg-[#EEF0FC] text-[#3F51C8] grid place-items-center"><i class="fa-solid fa-file-signature" aria-hidden="true"></i></span><h2 class="text-[15px] font-semibold mt-3">${f.n}</h2><p class="text-[12px] sn-mut mt-1">${siteName(f.site)} · ${f.proc} · ${f.items.length} checks</p><span class="sn-chip ${done ? 'r-low' : 'r-done'} mt-3">${done ? 'Submitted today' : 'Ready to complete'}</span></button>`; }).join('')}</div>
+    <section class="sn-card p-4 mt-3 flex items-center gap-3"><i class="fa-solid fa-circle-info text-[#3F51C8]" aria-hidden="true"></i><p class="text-[13px] sn-mut">Paper forms are being replaced one procedure at a time. Submitting a form updates the site's compliance status straight away.</p></section>`;
+}
+function formView(bp) {
+  const f = FORMS.find(x => x.id === S.fsel), a = S.ans[f.id] || (S.ans[f.id] = {}), done = S.done.includes(f.id);
+  const answered = f.items.filter((_, i) => a[i]).length;
+  return `<button type="button" class="text-[13px] text-[#3F51C8] font-medium mb-3" onclick="S.fsel=null;PX.render()"><i class="fa-solid fa-arrow-left mr-1" aria-hidden="true"></i>All forms</button>
+  <form class="sn-card" onsubmit="event.preventDefault();submitForm('${f.id}')" style="max-width:760px">
+    <div class="p-4 border-b sn-line flex items-start justify-between gap-3 flex-wrap"><div><p class="text-[12px] sn-mut">${siteName(f.site)} · ${f.proc}</p><h2 class="text-[18px] font-semibold">${f.n}</h2></div><span class="sn-chip ${done ? 'r-low' : answered === f.items.length ? 'r-med' : 'r-done'}">${done ? 'Submitted' : `${answered} of ${f.items.length} answered`}</span></div>
+    <div class="p-4 grid gap-3" style="grid-template-columns:${bp === 'mobile' ? 'minmax(0,1fr)' : 'repeat(3,minmax(0,1fr))'}">
+      <label><span class="sn-lbl">Date</span><input class="sn-in" value="6 Dec" readonly></label>
+      <label><span class="sn-lbl">Inspector</span><input class="sn-in" value="J. Smith" readonly></label>
+      <label><span class="sn-lbl">Permit / ref.</span><input class="sn-in" placeholder="e.g. PTW-2291" id="fref" value="${E(a.ref || '')}" oninput="S.ans['${f.id}'].ref=this.value"></label></div>
+    <fieldset class="px-4"><legend class="text-[13px] font-semibold mb-2">Checks</legend>
+      <ol class="grid gap-1.5">${f.items.map((it, i) => `<li class="flex items-center gap-3 border sn-line rounded-md px-3 py-2 ${S.err && !a[i] ? 'border-[#C2364B] bg-[#FFF5F6]' : ''}" style="flex-wrap:${bp === 'mobile' ? 'wrap' : 'nowrap'}"><span class="text-[13px] flex-1 min-w-[180px]">${i + 1}. ${E(it)}</span><span class="sn-seg" role="group" aria-label="Result for check ${i + 1}">${[['p', 'Pass'], ['f', 'Fail'], ['n', 'N/A']].map(x => `<button type="button" class="${x[0]}" aria-pressed="${a[i] === x[0]}" ${done ? 'disabled' : ''} onclick="S.ans['${f.id}'][${i}]='${x[0]}';PX.render()">${x[1]}</button>`).join('')}</span></li>`).join('')}</ol></fieldset>
+    ${Object.values(a).includes('f') ? `<div class="mx-4 mt-3 rounded-md bg-[#FFF5F6] border border-[#F47C8C] p-3 text-[13px]"><i class="fa-solid fa-triangle-exclamation text-[#C2364B] mr-1" aria-hidden="true"></i>A failed check raises an action for the site lead when you submit.</div>` : ''}
+    <div class="p-4 grid gap-3"><label><span class="sn-lbl">Notes</span><textarea class="sn-in" rows="2" placeholder="Anything the next shift should know" oninput="S.ans['${f.id}'].notes=this.value">${E(a.notes || '')}</textarea></label>
+      <label class="flex items-center gap-2 text-[13px]"><input type="checkbox" ${a.sign ? 'checked' : ''} ${done ? 'disabled' : ''} onchange="S.ans['${f.id}'].sign=this.checked;PX.render()" class="w-4 h-4 accent-[#3F51C8]">I confirm these checks were carried out as recorded</label>
+      ${S.err ? `<p class="text-[12px] text-[#C2364B]" role="alert">${E(S.err)}</p>` : ''}
+      <div class="flex justify-end gap-2"><button type="button" class="sn-sec" onclick="PX.toast('Draft saved')" ${done ? 'disabled' : ''}>Save draft</button><button class="sn-pri ${done ? 'opacity-50' : ''}" ${done ? 'disabled' : ''}>${done ? 'Submitted' : 'Submit form'}</button></div></div></form>`;
+}
+window.submitForm = id => {
+  const f = FORMS.find(x => x.id === id), a = S.ans[id];
+  const missing = f.items.filter((_, i) => !a[i]).length;
+  if (missing) { S.err = `${missing} check${missing > 1 ? 's' : ''} still need a result.`; PX.render(); return; }
+  if (!a.sign) { S.err = 'Tick the confirmation to sign the form.'; PX.render(); return; }
+  S.err = null; S.done.push(id);
+  const i = PROCS[f.site].indexOf(f.proc), failed = Object.values(a).includes('f');
+  S.risk[f.site][i] = failed ? 1 : 0;
+  S.events.forEach(e => { if (e.site === f.site && e.proc === f.proc) e.st = 'done'; });
+  PX.render(); PX.toast(failed ? `Submitted. Action raised for ${siteName(f.site)}` : `Submitted. ${f.proc} at ${siteName(f.site)} is now compliant`);
+};
+
+/* ---------- app ---------- */
+window.S = S;
+window.App = {
+  render(bp) {
+    window.S = S;
+    document.getElementById('app-header').innerHTML = '';
+    const body = S.page === 'home' ? home(bp) : S.page === 'sched' ? sched(bp) : (S.fsel ? formView(bp) : formsList(bp));
+    document.getElementById('app-root').innerHTML = `<div class="flex" style="min-height:100%">${bp === 'desktop' ? `<div class="w-[200px] shrink-0">${side()}</div>` : ''}
+      <div class="flex-1 min-w-0">${topbar(bp)}<main class="${bp === 'mobile' ? 'p-3' : 'p-4'}">${body}</main></div></div>`;
+    const sc = document.getElementById('px-screen'); if (sc) sc.style.background = '#EEF1F5';
+    PX.overlay(S.modal === 'cell' ? cellModal() : S.modal === 'sched' ? schedModal() : (S.nav && bp !== 'desktop') ? `<div class="sn-scrim !items-stretch !justify-start !p-0" onclick="if(event.target===this){S.nav=false;PX.render()}"><div class="w-[230px]">${side()}</div></div>` : '');
+  },
+  reset() { init(); window.S = S; }
+};
+
+  </script>
+
+  <script>
+  (function(){
+    const DIMS={desktop:{width:1308,height:816},tablet:{width:804,height:810},mobile:{width:403,height:806}};
+    const $=id=>document.getElementById(id);
+    window.PX={bp:'desktop',
+      toast(msg,icon){const t=$('px-toast');t.innerHTML=(icon?'<i class="fa-solid '+icon+' text-emerald-300" aria-hidden="true"></i>':'')+'<span></span>';t.querySelector('span').textContent=msg;t.classList.add('on');clearTimeout(PX._tt);PX._tt=setTimeout(()=>t.classList.remove('on'),2200)},
+      overlay(html){$('app-overlay').innerHTML=html||''},
+      top(){const v=$('px-viewport');if(v)v.scrollTop=0},
+      esc:s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),
+      render(){App.render(PX.bp);requestAnimationFrame(scale)}};
+    const FULL=self===top;
+    if(FULL){document.documentElement.classList.add('px-full');const vw=innerWidth;if(vw<640)PX.bp='mobile';else if(vw<1024&&PX.bp==='desktop')PX.bp='tablet'}
+    function scale(){const stage=$('px-stage'),outer=$('px-scale-outer'),shell=$('px-shell'),host=$('px-host');const d=DIMS[PX.bp];
+      if(FULL){const vw=innerWidth,native=vw<d.width*1.06&&vw>=({desktop:1024,tablet:640,mobile:0})[PX.bp];host.classList.toggle('native',native);
+        if(native){shell.style.transform='';outer.style.width='';outer.style.height='';$('px-zoom').textContent='100%';return}
+        const aw=stage.clientWidth-32,ah=stage.clientHeight-32;const k=Math.max(.2,Math.min(1.5,aw/d.width,ah/d.height));
+        shell.style.transform='scale('+k.toFixed(4)+')';outer.style.width=Math.round(d.width*k)+'px';outer.style.height=Math.round(d.height*k)+'px';
+        $('px-zoom').textContent=Math.abs(k-1)<.01?'100%':(k>1?'Zoom ':'Fit ')+Math.round(k*100)+'%';return}
+      const w=stage.clientWidth||innerWidth;const D=DIMS.desktop;const kd=Math.max(.2,Math.min(1,(w-32)/D.width));const H=D.height*kd;
+      const k=Math.min(kd*D.width/d.width,1,H/d.height);const dy=Math.max(0,(H-d.height*k)/2);
+      shell.style.transform='translateY('+dy.toFixed(1)+'px) scale('+k.toFixed(4)+')';outer.style.width=Math.round(d.width*k)+'px';outer.style.height=Math.round(H)+'px';
+      $('px-zoom').textContent=k>=.99?'100%':'Fit '+Math.round(k*100)+'%'}
+    function setBp(bp){PX.bp=bp;$('px-shell').dataset.device=bp;const dk=bp==='desktop';
+      document.querySelectorAll('.px-bp-btn').forEach(b=>{const on=b.dataset.bp===bp;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});
+      ['px-bezel-top','px-chrome','px-stand'].forEach(i=>$(i).classList.toggle('hidden',!dk));
+      $('px-status').classList.toggle('hidden',dk);$('px-status').classList.toggle('flex',!dk);
+      $('px-island').classList.toggle('hidden',bp!=='mobile');$('px-island').classList.toggle('flex',bp==='mobile');
+      $('px-home').classList.toggle('hidden',dk);$('px-home').classList.toggle('flex',!dk);
+      PX.render()}
+    document.querySelectorAll('.px-bp-btn').forEach(b=>b.addEventListener('click',()=>setBp(b.dataset.bp)));
+    $('px-theme').addEventListener('click',()=>{const d=document.documentElement.classList.toggle('dark');const b=$('px-theme');b.setAttribute('aria-label',d?'Switch to light theme':'Switch to dark theme');b.innerHTML=d?'<i class="fa-solid fa-sun text-amber-300" aria-hidden="true"></i>':'<i class="fa-solid fa-moon" aria-hidden="true"></i>'});
+    $('px-reset').addEventListener('click',()=>{PX.overlay('');App.reset();PX.top();PX.render()});
+    if(typeof ResizeObserver!=='undefined'){const ro=new ResizeObserver(scale);ro.observe($('px-stage'));ro.observe($('px-host'))}
+    addEventListener('resize',scale);
+    /* embed helper: transparent inside the case study, report height to the parent page */
+    if(self!==top){$('px-stage').style.minHeight='0';document.body.style.padding='0';document.body.style.background='transparent';document.documentElement.style.background='transparent';let last=0;
+      const post=()=>{const v=Math.ceil($('px-host').getBoundingClientRect().height);if(Math.abs(v-last)>1){last=v;parent.postMessage({type:'proto-height',height:v},'*')}};
+      if(typeof ResizeObserver!=='undefined')new ResizeObserver(post).observe(document.body);addEventListener('load',post);setInterval(post,800)}
+    const start=()=>{setBp(PX.bp);setTimeout(scale,60)};
+    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+  })();
+  </script>
+<script src="../theme-sync.js"></script>
+</body>
+</html>

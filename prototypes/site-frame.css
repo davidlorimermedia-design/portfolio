@@ -1,0 +1,48 @@
+/* Prototype frame in the portfolio's palette (paper / ink / orange).
+   Loaded after each prototype's own styles; only the frame changes, never the product UI. */
+html:root{
+  --bg-canvas:#EDEFEC;--glass-surface-bg:#FBFAF6;--glass-elevated-bg:#EDEFEC;
+  --bg-subtle:#E1E4E0;--bg-subtle-hover:#D3D8D3;
+  --text-primary:#101518;--text-secondary:#4C565B;--text-accent:#101518;--accent-green:#C8E62E;
+  --glass-border-outer:#C9CEC9;--glass-border-strong:#101518;
+  --glass-specular-highlight:0 0 0 0 transparent;
+  --shadow-surface:0 18px 40px -16px rgba(23,22,20,.18),0 2px 6px -2px rgba(23,22,20,.06)}
+html.dark:root{
+  --bg-canvas:#0C1013;--glass-surface-bg:#161B1F;--glass-elevated-bg:#161B1F;
+  --bg-subtle:#1E2429;--bg-subtle-hover:#283036;
+  --text-primary:#E8EDEF;--text-secondary:#A3ADB2;--text-accent:#E8EDEF;--accent-green:#D9F84A;
+  --glass-border-outer:#283036;--glass-border-strong:#E8EDEF;
+  --shadow-surface:0 24px 52px -16px rgba(0,0,0,.6)}
+
+/* host + toolbar */
+#px-host,#esco-tl-embed-host{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-radius:20px!important}
+#px-host .px-toolbar,#esco-tl-embed-host .esco-proto-toolbar{font-family:'Inter',system-ui,sans-serif}
+#px-host .px-toolbar .font-mono,#esco-tl-embed-host .esco-proto-toolbar .font-mono{font-family:'Inter',system-ui,sans-serif!important;letter-spacing:.08em}
+#px-host .px-toolbar .animate-pulse,#esco-tl-embed-host .esco-proto-toolbar .animate-pulse{background:var(--accent-green)}
+.semantic-badge{background:transparent!important;color:var(--text-secondary)!important;border-color:var(--glass-border-outer)!important;backdrop-filter:none!important;font-variant-numeric:tabular-nums}
+
+/* breakpoint toggle */
+#px-host .px-bp-group,#esco-tl-embed-host .esco-bp-group{background:var(--bg-subtle);border-color:var(--glass-border-outer)}
+#px-host .px-bp-btn,#esco-tl-embed-host .esco-bp-btn{color:var(--text-secondary);font-family:'Inter',system-ui,sans-serif;font-weight:600}
+#px-host .px-bp-btn:hover:not(.active),#esco-tl-embed-host .esco-bp-btn:hover:not(.active){color:var(--text-primary);background:var(--bg-subtle-hover)}
+#px-host .px-bp-btn.active,#esco-tl-embed-host .esco-bp-btn.active,
+html.dark #px-host .px-bp-btn.active,html.dark #esco-tl-embed-host .esco-bp-btn.active{background:var(--text-primary);color:var(--bg-canvas);box-shadow:0 2px 6px rgba(23,22,20,.18)}
+#px-host .px-bp-btn:focus-visible,#esco-tl-embed-host .esco-bp-btn:focus-visible,.glass-showcase-btn:focus-visible{outline:2px solid #2346F5!important;outline-offset:2px}
+
+/* theme + reset */
+.glass-showcase-btn{background:transparent!important;color:var(--text-primary)!important;border-color:var(--glass-border-outer)!important;font-family:'Inter',system-ui,sans-serif;font-weight:600}
+.glass-showcase-btn:hover{border-color:var(--glass-border-strong)!important;box-shadow:none!important}
+
+/* stage + device hardware in warm graphite instead of spruce */
+#px-host .px-stage,#esco-tl-embed-host .esco-stage-canvas{background:radial-gradient(circle at 50% 18%,rgba(232,80,30,.07) 0%,rgba(234,230,220,.6) 70%)}
+html.dark #px-host .px-stage,html.dark #esco-tl-embed-host .esco-stage-canvas{background:radial-gradient(circle at 50% 18%,rgba(255,106,61,.08) 0%,rgba(18,18,17,.9) 70%)}
+#px-host .device-shell,#esco-tl-embed-host .device-shell{box-shadow:0 26px 60px -14px rgba(23,22,20,.42),0 0 0 1.5px rgba(23,22,20,.5)!important}
+#px-host .device-shell[data-device],#esco-tl-embed-host .device-shell[data-device]{background:linear-gradient(160deg,#34322E 0%,#101518 100%)!important}
+#px-chrome,#esco-desktop-chrome{background:#1F1E1B!important}
+#px-chrome .text-mint-300,#esco-desktop-chrome .text-mint-300{color:#FF5B37!important}
+#px-chrome [class*="text-emerald"],#esco-desktop-chrome [class*="text-emerald"]{color:rgba(238,235,228,.85)!important}
+#px-stand [class*="bg-[#0C231D]"],#esco-desktop-stand [class*="bg-[#0C231D]"]{background:#1F1E1B!important}
+#px-stand [class*="from-[#061310]"],#esco-desktop-stand [class*="from-[#061310]"]{background:linear-gradient(#101518,#34322E)!important}
+#px-stand [class*="text-emerald"],#esco-desktop-stand [class*="text-emerald"]{color:rgba(238,235,228,.45)!important}
+#px-bezel-top span,#esco-desktop-bezel-top span{background:rgba(238,235,228,.25)!important}
+body>[aria-hidden="true"].fixed{display:none!important}
