@@ -300,3 +300,9 @@ html.gated .gate{visibility:hidden}
 .gate-m{display:flex;gap:10px;align-items:center;font-size:15px;color:var(--ink2)}.gate-m input{width:18px;height:18px;accent-color:var(--ink)}
 #gateF .btn{justify-self:start;margin-top:6px}
 .gate-b{margin-top:24px;font-size:15px}
+
+/* ---------- theme toggle ---------- */
+.tgl{width:42px;height:42px;flex:none;border-radius:50%;border:1.5px solid var(--ink);background:none;color:var(--ink);display:inline-grid;place-items:center;cursor:pointer;padding:0;transition:background .2s,color .2s}.tgl:hover{background:var(--ink);color:var(--paper)}.tgl:focus-visible{outline:3px solid var(--orange);outline-offset:3px}.tgl svg{width:19px;height:19px}.tgl .i-sun{display:none}.tgl[data-d=true] .i-sun{display:block}.tgl[data-d=true] .i-moon{display:none}html.theme-anim,html.theme-anim *{transition:background-color .3s,color .3s,border-color .3s!important}
+.hd .mark,.hd .btn{white-space:nowrap}
+@media(max-width:620px){.hd nav{gap:10px}}
+@media(max-width:400px){.hd .mark{font-size:16px}.hd .btn{padding:0 14px}}
