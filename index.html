@@ -259,12 +259,13 @@ dialog::backdrop{background:rgba(10,10,9,.6)}
 </style>
 <section class="band" aria-labelledby="idxTitle">
   <div class="wrap">
-    <div class="cs-h"><div><h2 id="idxTitle">More case studies</h2><p class="lede">Energy, pensions, drinks and fintech: the problems change, the approach holds.</p></div></div>
+    <div class="cs-h"><div><h2 id="idxTitle">More case studies</h2><p class="lede">Mining, energy, pensions and drinks: the problems change, the approach holds.</p></div></div>
     <div class="csg">
+      <a class="csc" href="weir.html" style="--c:var(--orange);--onc:var(--onpop);--bg:#F1F1F1"><div class="md"><img src="img/pump/d/p093.webp" alt="" loading="lazy" style="object-position:50% 30%"><span class="yr">2024–now</span><span class="sw"></span></div><div class="bd"><p class="cl"><i></i>The Weir Group</p><h3>Industrial field apps and the DLS design system</h3><p class="go"><span>Read case study</span><span aria-hidden="true">→</span></p></div></a>
       <a class="csc" href="totalenergies.html" style="--c:var(--cobalt);--onc:var(--oncobalt);--bg:#F7F7F7"><div class="md"><img src="img/rig/d/r093.webp" alt="" loading="lazy"><span class="yr">2023</span><span class="sw"></span></div><div class="bd"><p class="cl"><i></i>TotalEnergies</p><h3>Atomic MUI design system and offshore field reporting</h3><p class="go"><span>Read case study</span><span aria-hidden="true">→</span></p></div></a>
       <a class="csc" href="royal-london.html" style="--c:var(--butter);--onc:var(--onpop);--bg:#E3E3E2"><div class="md"><img src="img/piggy/d/f093.webp" alt="" loading="lazy"><span class="yr">2023</span><span class="sw"></span></div><div class="bd"><p class="cl"><i></i>Royal London</p><h3>Customer journey architecture and opportunity scoring</h3><p class="go"><span>Read case study</span><span aria-hidden="true">→</span></p></div></a>
       <a class="csc" href="diageo.html" style="--c:var(--orange);--onc:var(--onpop);--bg:#E4E5E4"><div class="md"><img src="img/glass/d/f093.webp" alt="" loading="lazy"><span class="yr">2022–23</span><span class="sw"></span></div><div class="bd"><p class="cl"><i></i>Diageo</p><h3>Motion craft, brand systems and learning paths</h3><p class="go"><span>Read case study</span><span aria-hidden="true">→</span></p></div></a>
-      <button class="csc tx" type="button" id="beeks" aria-haspopup="dialog" style="--c:var(--cobalt);--onc:var(--oncobalt)"><span class="md"><span><b>Beeks</b><small>Financial Cloud</small></span><span class="yr">2021–22</span></span><span class="bd"><span class="cl"><i></i>Beeks Financial Cloud</span><h3>Self-service enterprise customer portal</h3><span class="go"><span>Read summary</span><span aria-hidden="true">+</span></span></span></button>
+      
     </div>
   </div>
   <dialog id="dlg" aria-labelledby="dlgTitle"><div id="dlgBody"></div></dialog>
@@ -386,14 +387,15 @@ function step(d){const v=vis(),k=v.indexOf(cur);show(v[(k+d+v.length)%v.length])
 $('#lbPrev').onclick=()=>step(-1);$('#lbNext').onclick=()=>step(1);$('#lbX').onclick=()=>lb.close();
 lb.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
 lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
-document.querySelector('#gg [data-beeks]').addEventListener('click',()=>$('#beeks').click())}
+}
 /* ---------- talk: click-to-load video ---------- */
 $('#tvPlay').addEventListener('click',()=>{const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/lLrF2QqzW1I?autoplay=1&rel=0';f.title='Guest lecture: Product strategy, design systems and accessibility in practice';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;$('#tvPlay').replaceWith(f)});
 /* ---------- case study cards + Beeks dialog ---------- */
 const dlg=$('#dlg');
-$('#beeks').addEventListener('click',()=>{
+function openBeeks(){
  $('#dlgBody').innerHTML='<div class="dlg-tile" style="background:var(--cobalt);color:var(--oncobalt)">Beeks</div><div class="dlg-b"><p style="margin:0;font-size:15px">Beeks Financial Cloud · 2021–22</p><h3 id="dlgTitle">Self-service enterprise customer portal</h3><p>Defined the product vision, set foundational UX patterns and a design library, and led the end-to-end creation and launch of the self-service enterprise customer portal.</p><div class="tags"><span class="pill">Fintech</span><span class="pill">0 to 1</span><span class="pill">Design library</span></div><div class="acts"><a class="btn pri" href="#contact" data-req="Beeks Financial Cloud">Ask David about this project</a><button class="btn sec" type="button" id="dlgClose">Close</button></div></div>';
- dlg.showModal();$('#dlgClose').focus();$('#dlgClose').addEventListener('click',()=>dlg.close())});
+ dlg.showModal();$('#dlgClose').focus();$('#dlgClose').addEventListener('click',()=>dlg.close())}
+document.querySelectorAll('[data-beeks]').forEach(b=>b.addEventListener('click',openBeeks));
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();const a=e.target.closest('[data-req]');if(a){$('#fTopic').value='Something else';if(!$('#fMsg').value)$('#fMsg').value='Hi David, I\'d like to hear more about your '+a.dataset.req+' work.';dlg.close()}});
 
 /* ---------- testimonials ---------- */
