@@ -306,3 +306,10 @@ html.gated .gate{visibility:hidden}
 .hd .mark,.hd .btn{white-space:nowrap}
 @media(max-width:620px){.hd nav{gap:10px}}
 @media(max-width:400px){.hd .mark{font-size:16px}.hd .btn{padding:0 14px}}
+/* TE deliverables with live prototypes */
+.dl.dl-p{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:start}
+.dl.dl-p .dl-vis{aspect-ratio:auto;background:none;color:inherit;overflow:visible}
+.dl-vid{margin:20px 0 8px}
+.dl-vid video{width:100%;border-radius:6px;background:#000;display:block;aspect-ratio:16/9;object-fit:cover}
+.dl-vid figcaption{font-size:13px;color:var(--ink2);margin-top:8px}
+@media(max-width:860px){.dl.dl-p{grid-template-columns:1fr}}
