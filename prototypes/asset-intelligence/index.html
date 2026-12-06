@@ -2,18 +2,15 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://images.pexels.com; media-src 'self'; frame-src 'self'; connect-src 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>WEIR ESCO Asset Intelligence — Interactive Prototype</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = { darkMode: 'class', theme: { extend: {
-      fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'], mono: ['"JetBrains Mono"', 'monospace'] },
-      colors: { spruce: { 950:'#061310',900:'#0C231D',850:'#102E27',800:'#163B32',750:'#1D493E',700:'#265C4F' }, mint: { 300:'#6EE7B7',400:'#34D399',500:'#10B981',600:'#059669' }, weir: { 900:'#00234A', 800:'#00336B', 700:'#004289', 100:'#E1EEF9', 50:'#F0F6FC' } } } } };
-  </script>
+  <link rel="stylesheet" href="../vendor/fontawesome/css/all.min.css">
+  <link rel="stylesheet" href="tw.css">
   <style>
     :root { --bg-canvas:#F5F8F6; --glass-surface-bg:#FFFFFF; --glass-elevated-bg:#F5F8F6; --bg-subtle:#E8EFEA; --bg-subtle-hover:#D4E4DC; --text-primary:#061310; --text-secondary:#13352C; --text-accent:#044E39; --accent-green:#044E39; --glass-border-outer:rgba(14,56,46,.14); --glass-border-strong:rgba(4,78,57,.42); --glass-specular-highlight:0 0 0 0 transparent; --shadow-surface:0 14px 36px -8px rgba(12,35,29,.12),0 4px 12px -2px rgba(12,35,29,.05); }
     html.dark { --bg-canvas:#05110E; --glass-surface-bg:rgba(12,35,29,.72); --glass-elevated-bg:rgba(16,46,39,.62); --bg-subtle:rgba(52,211,153,.16); --bg-subtle-hover:rgba(52,211,153,.28); --text-primary:#FFFFFF; --text-secondary:#DAF0E7; --text-accent:#6EE7B7; --accent-green:#34D399; --glass-border-outer:rgba(52,211,153,.25); --glass-border-strong:rgba(110,231,183,.52); --glass-specular-highlight:inset 0 1px 0 rgba(110,231,183,.24),inset 0 0 0 1px rgba(52,211,153,.10); --shadow-surface:0 24px 52px -12px rgba(0,0,0,.65),0 8px 20px -4px rgba(0,0,0,.4); }

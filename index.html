@@ -2,6 +2,8 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://i.ytimg.com; media-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://formsubmit.co; form-action 'self' https://formsubmit.co; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <script>try{var t=localStorage.getItem('dl-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>David Lorimer — Product Designer</title>
@@ -35,6 +37,7 @@ h2{font-size:clamp(32px,4.4vw,56px);line-height:1.04;letter-spacing:-.03em;font-
 :focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
 </style>
 <script>{const d=document.documentElement;d.classList.add('js');let s=false;try{s=sessionStorage.getItem('dl-intro')==='1'}catch(e){}if(s||matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('nointro')}</script>
 </head>
@@ -357,10 +360,11 @@ textarea{min-height:140px;resize:vertical}
       <div>
         <h2 id="ctTitle">Hiring for a lead or senior product design role?</h2>
         <p class="lede">I'm happy to walk through any project in detail, including the NDA case studies.</p>
-        <a class="mail" href="mailto:davidlorimermedia@gmail.com">davidlorimermedia@gmail.com</a>
+        <a class="mail" id="mailLink" href="#contact" data-u="davidlorimermedia" data-d="gmail.com">davidlorimermedia [at] gmail.com</a>
         <div class="ct-acts"><button class="btn sec" type="button" id="copyMail">Copy email</button></div>
       </div>
       <form id="form" novalidate>
+        <div class="hp" aria-hidden="true"><label>Leave this field empty<input id="fHoney" name="_honey" tabindex="-1" autocomplete="off"></label></div>
         <label>Your name<input name="name" id="fName" autocomplete="name" required></label>
         <label>Work email<input name="email" id="fEmail" type="email" autocomplete="email" required></label>
         <label>What's it about?<select name="topic" id="fTopic"><option>A role I'm hiring for</option><option>A project on this site</option><option>Speaking or mentoring</option><option>Something else</option></select></label>
@@ -430,14 +434,16 @@ qs.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();st
 
 /* ---------- contact ---------- */
 const out=$('#fMsgOut');
-$('#copyMail').addEventListener('click',async e=>{try{await navigator.clipboard.writeText('davidlorimermedia@gmail.com');e.target.textContent='Copied'}catch(_){e.target.textContent='Select the address above to copy'}setTimeout(()=>e.target.textContent='Copy email',2500)});
+const ML=['davidlorimermedia','gmail.com'].join('@');{const a=$('#mailLink');if(a){a.href='mailto:'+ML;a.textContent=ML}}
+$('#copyMail').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(ML);e.target.textContent='Copied'}catch(_){e.target.textContent='Select the address above to copy'}setTimeout(()=>e.target.textContent='Copy email',2500)});
 $('#form').addEventListener('submit',async e=>{e.preventDefault();
  const n=$('#fName').value.trim(),m=$('#fEmail').value.trim(),msg=$('#fMsg').value.trim();
+ if($('#fHoney').value){out.textContent='Thanks.';return}
  if(!n||!/^\S+@\S+\.\S+$/.test(m)||!msg){out.textContent='Please add your name, a valid email and a message.';return}
  const b=$('#fBtn');b.disabled=true;b.textContent='Sending…';
- try{const r=await fetch('https://formsubmit.co/ajax/davidlorimermedia@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({name:n,email:m,topic:$('#fTopic').value,message:msg,_subject:'Portfolio enquiry: '+$('#fTopic').value})});
+ try{const r=await fetch('https://formsubmit.co/ajax/'+ML,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_honey:$('#fHoney').value,_template:'table',name:n,email:m,topic:$('#fTopic').value,message:msg,_subject:'Portfolio enquiry: '+$('#fTopic').value})});
   if(!r.ok)throw 0;out.textContent='Thanks, '+n+'. Your message is on its way to David.';e.target.reset()}
- catch(_){out.textContent='That didn’t send from here. Please email davidlorimermedia@gmail.com directly.'}
+ catch(_){out.textContent='That didn’t send from here. Please email '+ML+' directly.'}
  b.disabled=false;b.textContent='Send message'});
 }
 
