@@ -182,74 +182,49 @@ makeBook(document.getElementById('hx'),{cover:'<p class="ck">A small book</p><h2
   </div>
 </section>
 
-<!-- ============ WORK: FEATURED ============ -->
+<!-- ============ WORK: GALLERY ============ -->
 <style>
-.work-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
-.feat{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);margin-top:56px;align-items:start}
-.viewer{background:var(--orange);border-radius:4px;padding:clamp(16px,3vw,36px)}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
-.tabs button{min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--onpop);background:transparent;color:var(--onpop);font:500 15px var(--f);cursor:pointer}
-.tabs button[aria-selected=true]{background:var(--onpop);color:#F3F0E9}
-.screen{position:relative;aspect-ratio:3/2;border-radius:4px;overflow:hidden;background:#000;box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
-.screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}
-.screen img.on{opacity:1}
-.cap{margin-top:14px;color:var(--onpop);font-size:15px;min-height:3.2em}
-.fx .client{font-size:15px;color:var(--ink2);display:flex;gap:10px;align-items:center}.fx .client i{width:12px;height:12px;border-radius:6px 6px 0 0;background:var(--orange);display:block}
-.fx h3{font-size:clamp(28px,3vw,40px);letter-spacing:-.025em;line-height:1.1;font-weight:500;margin-top:12px}
-.fx p{margin-top:16px;color:var(--ink2)}
-.facts{margin:28px 0 0;display:grid;grid-template-columns:auto 1fr;gap:12px 20px;font-size:15px;border-top:1px solid var(--line);padding-top:20px}
-.facts dt{color:var(--ink2)}.facts dd{margin:0}
-.fx .btn{margin-top:28px}
-@media(max-width:900px){.feat{grid-template-columns:1fr}}
+.gal-h{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.gfs{display:flex;gap:8px;flex-wrap:wrap;margin-top:clamp(28px,3vw,40px)}
+.gf{min-height:42px;padding:0 16px;border-radius:999px;border:1.5px solid var(--ink);background:none;color:var(--ink);font:500 15px var(--f);cursor:pointer}
+.gf[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.gf:focus-visible,.gb:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.gg{list-style:none;padding:0;margin:clamp(24px,3vw,36px) 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(150px,15vw,220px);grid-auto-flow:dense;gap:clamp(10px,1.2vw,16px)}
+.gi{position:relative;border-radius:8px;overflow:hidden;background:var(--paper2);animation:gin .5s cubic-bezier(.2,.8,.2,1) both}
+.gi.w2{grid-column:span 2}.gi.h2{grid-row:span 2}
+.gi[hidden]{display:none}
+@keyframes gin{from{opacity:0;scale:.97}}
+.gb{position:absolute;inset:0;border:0;padding:0;margin:0;background:none;cursor:zoom-in;display:block;width:100%;height:100%;text-align:left;color:#fff}
+.gb img{width:100%;height:100%;object-fit:cover;transition:scale .7s cubic-bezier(.2,.8,.2,1)}
+.gb:hover img{scale:1.04}
+.gc{position:absolute;left:0;right:0;bottom:0;padding:clamp(12px,1.4vw,18px);display:grid;gap:2px;background:linear-gradient(transparent,rgba(12,12,11,.78));opacity:0;translate:0 8px;transition:opacity .25s,translate .25s}
+.gb:hover .gc,.gb:focus-visible .gc{opacity:1;translate:0 0}
+.gc small{display:flex;gap:7px;align-items:center;font-size:13px;opacity:.9}.gc small i{width:9px;height:9px;border-radius:5px 5px 0 0;background:var(--c)}
+.gc b{font-size:clamp(15px,1.3vw,18px);font-weight:500;line-height:1.2}
+.gtx{background:var(--cobalt);color:var(--oncobalt)}.gtx .gb{cursor:pointer;color:inherit}
+.gt{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;text-align:center;padding:16px;gap:8px}
+.gt b{font-size:clamp(34px,3.4vw,52px);font-weight:500;letter-spacing:-.05em;line-height:.9}.gt small{font-size:14px;opacity:.85;max-width:18ch}
+@media(hover:none){.gc{opacity:1;translate:0 0}}
+@media(max-width:900px){.gg{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:clamp(150px,30vw,240px)}.gi.w2.h2{grid-row:span 1}}
+@media(max-width:520px){.gfs{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad);scrollbar-width:none}.gf{flex:none}.gi.h2{grid-row:span 1}.gc b{font-size:14px}.gc small{font-size:12px}}
+/* lightbox */
+#lb{max-width:min(1100px,calc(100vw - 32px));width:100%}
+.lb-m{background:#121211;display:grid;place-items:center;max-height:70vh;position:relative}
+.lb-m img{max-width:100%;max-height:70vh;object-fit:contain;display:block}
+.lb-b{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:clamp(18px,2.4vw,28px)}
+.lb-b small{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--ink2)}.lb-b small i{width:10px;height:10px;border-radius:5px 5px 0 0;background:var(--c)}
+.lb-b h3{font-size:clamp(22px,2.2vw,28px);font-weight:500;letter-spacing:-.02em;margin-top:4px}.lb-b p{color:var(--ink2);margin-top:6px;max-width:60ch}
+.lb-a{display:flex;gap:10px;align-items:center}
+.lb-n{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);background:none;color:var(--ink);font-size:18px;cursor:pointer}
+.lb-x{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#171614;font-size:20px;cursor:pointer}
 </style>
-<section class="band" id="work" aria-labelledby="workTitle" style="padding-top:0">
+<section class="band" id="work" aria-labelledby="workTitle">
   <div class="wrap">
-    <div class="work-head"><h2 id="workTitle">Selected work</h2><p class="lede" style="margin:0;max-width:44ch">Four full case studies, plus earlier work. Some details are simplified to respect client NDAs.</p></div>
-    <div class="feat">
-      <div class="viewer">
-        <div class="tabs" role="tablist" aria-label="Field inspection app views" id="tabs"></div>
-        <div class="screen" id="screen"></div>
-        <p class="cap" id="cap" aria-live="polite"></p>
-      </div>
-      <div class="fx">
-        <p class="client"><i aria-hidden="true"></i>The Weir Group · 2024 to now</p>
-        <h3>Industrial apps, field tools and a design system to hold them together</h3>
-        <p>I joined a lower-maturity team with fragmented processes. The work started before any interface: researching shop floors, mine sites and dealer workflows to set repeatable foundations and a clear product direction.</p>
-        <p>That led to a native ESCO bucket and G.E.T. inspection app, now in global pilot with internal technician groups, alongside the global DLA tracker, the ESCO Dealer Resource Centre and Asset Intelligence.</p>
-        <dl class="facts"><dt>Role</dt><dd>Lead designer, UX/UI &amp; accessibility</dd><dt>Platforms</dt><dd>Native iPad, web, Power Apps</dd><dt>Standard</dt><dd>WCAG 2.2, EAA</dd><dt>Status</dt><dd>Inspection app in global pilot</dd></dl>
-        <a class="btn pri" href="weir.html">Read the Weir case study →</a>
-      </div>
-    </div>
+    <div class="gal-h"><div><h2 id="workTitle">Work across every client</h2><p class="lede">Field apps, design systems, journeys and brand, from mine sites to pension savers. Select any piece to see it larger. Some details are simplified to respect client NDAs.</p></div></div>
+    <div class="gfs" role="group" aria-label="Filter by client"><button type="button" class="gf" data-f="all" aria-pressed="true">All work</button><button type="button" class="gf" data-f="weir" aria-pressed="false">The Weir Group</button><button type="button" class="gf" data-f="te" aria-pressed="false">TotalEnergies</button><button type="button" class="gf" data-f="rl" aria-pressed="false">Royal London</button><button type="button" class="gf" data-f="dg" aria-pressed="false">Diageo</button><button type="button" class="gf" data-f="bk" aria-pressed="false">Beeks</button></div>
+    <ul class="gg" id="gg"><li class="gi w2 h2" data-k="weir" style="--c:var(--orange)"><button type="button" class="gb" data-i="0" aria-label="Inspection app, on site, The Weir Group. View larger"><img src="img/bucket.webp" alt="" loading="lazy"><span class="gc"><small><i></i>The Weir Group</small><b>Inspection app, on site</b></span></button></li><li class="gi w2" data-k="weir" style="--c:var(--orange)"><button type="button" class="gb" data-i="1" aria-label="DLS design language system, The Weir Group. View larger"><img src="img/dls.webp" alt="" loading="lazy"><span class="gc"><small><i></i>The Weir Group</small><b>DLS design language system</b></span></button></li><li class="gi w2" data-k="te" style="--c:var(--cobalt)"><button type="button" class="gb" data-i="2" aria-label="Offshore operations, TotalEnergies. View larger"><img src="img/offshore.webp" alt="" loading="lazy"><span class="gc"><small><i></i>TotalEnergies</small><b>Offshore operations</b></span></button></li><li class="gi " data-k="weir" style="--c:var(--orange)"><button type="button" class="gb" data-i="3" aria-label="Guided photo capture, The Weir Group. View larger"><img src="img/capture.webp" alt="" loading="lazy"><span class="gc"><small><i></i>The Weir Group</small><b>Guided photo capture</b></span></button></li><li class="gi " data-k="rl" style="--c:var(--butter)"><button type="button" class="gb" data-i="4" aria-label="Customer journeys, Royal London. View larger"><img src="img/royal.webp" alt="" loading="lazy"><span class="gc"><small><i></i>Royal London</small><b>Customer journeys</b></span></button></li><li class="gi w2 h2" data-k="weir" style="--c:var(--orange)"><button type="button" class="gb" data-i="5" aria-label="DLA tracker, The Weir Group. View larger"><img src="img/dla.webp" alt="" loading="lazy"><span class="gc"><small><i></i>The Weir Group</small><b>DLA tracker</b></span></button></li><li class="gi h2" data-k="dg" style="--c:var(--orange)"><button type="button" class="gb" data-i="6" aria-label="Brand and motion, Diageo. View larger"><img src="img/diageo.webp" alt="" loading="lazy"><span class="gc"><small><i></i>Diageo</small><b>Brand and motion</b></span></button></li><li class="gi " data-k="weir" style="--c:var(--orange)"><button type="button" class="gb" data-i="7" aria-label="ESCO Dealer Resource Centre, The Weir Group. View larger"><img src="img/resource.webp" alt="" loading="lazy"><span class="gc"><small><i></i>The Weir Group</small><b>ESCO Dealer Resource Centre</b></span></button></li><li class="gi " data-k="te" style="--c:var(--cobalt)"><button type="button" class="gb" data-i="8" aria-label="From parts to one platform, TotalEnergies. View larger"><img src="img/rig/d/r093.webp" alt="" loading="lazy"><span class="gc"><small><i></i>TotalEnergies</small><b>From parts to one platform</b></span></button></li><li class="gi h2" data-k="weir" style="--c:var(--orange)"><button type="button" class="gb" data-i="9" aria-label="On the factory floor, The Weir Group. View larger"><img src="img/site.webp" alt="" loading="lazy"><span class="gc"><small><i></i>The Weir Group</small><b>On the factory floor</b></span></button></li><li class="gi " data-k="rl" style="--c:var(--butter)"><button type="button" class="gb" data-i="10" aria-label="Shared value, Royal London. View larger"><img src="img/piggy/d/f093.webp" alt="" loading="lazy"><span class="gc"><small><i></i>Royal London</small><b>Shared value</b></span></button></li><li class="gi " data-k="dg" style="--c:var(--orange)"><button type="button" class="gb" data-i="11" aria-label="Poured in layers, Diageo. View larger"><img src="img/glass/d/f093.webp" alt="" loading="lazy"><span class="gc"><small><i></i>Diageo</small><b>Poured in layers</b></span></button></li><li class="gi " data-k="weir" style="--c:var(--orange)"><button type="button" class="gb" data-i="12" aria-label="Warman slurry pump, The Weir Group. View larger"><img src="img/pump.webp" alt="" loading="lazy"><span class="gc"><small><i></i>The Weir Group</small><b>Warman slurry pump</b></span></button></li><li class="gi gtx" data-k="bk" style="--c:var(--cobalt)"><button type="button" class="gb" data-beeks aria-label="Beeks Financial Cloud, self-service enterprise customer portal. Read summary"><span class="gt"><b>Beeks</b><small>Self-service enterprise customer portal</small></span><span class="gc"><small><i></i>Beeks Financial Cloud</small><b>Read summary</b></span></button></li></ul>
   </div>
-</section>
-
-<!-- ============ WORK: DESIGN SYSTEM HOTSPOTS ============ -->
-<style>
-.ds{background:var(--cobalt);color:var(--oncobalt)}
-.ds .lede{color:inherit;opacity:.85}
-.ds-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(28px,4vw,64px);align-items:center}
-.ds-stats{display:flex;gap:40px;margin-top:36px;flex-wrap:wrap}
-.ds-stats b{display:block;font-size:clamp(48px,5vw,72px);font-weight:500;letter-spacing:-.04em;line-height:1}
-.ds-stats span{font-size:15px;opacity:.85}
-.board{position:relative;border-radius:4px;overflow:hidden;background:#fff}
-.hs{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:0;background:var(--butter);color:var(--onpop);font:600 15px var(--f);cursor:pointer;box-shadow:0 0 0 6px rgba(242,198,75,.35);transition:transform .2s}
-.hs:hover,.hs[aria-expanded=true]{transform:scale(1.15)}
-.hs[aria-expanded=true]{background:var(--onpop);color:var(--butter)}
-.tip{margin-top:16px;min-height:5.4em;font-size:16px}
-.tip b{font-weight:600}
-@media(max-width:900px){.ds-grid{grid-template-columns:1fr}.hs{width:30px;height:30px;margin:-15px 0 0 -15px;font-size:13px}}
-</style>
-<section class="ds band" aria-labelledby="dsTitle">
-  <div class="wrap ds-grid">
-    <div>
-      <h2 id="dsTitle">DLS, Weir's design language system</h2>
-      <p class="lede">I scaled a rough, early library into a multi-brand system that squads build from in Figma and in code, optimised for MCP so AI tools can use it too.</p>
-      <div class="ds-stats"><div><b>85+</b><span>components</span></div><div><b>Multi</b><span>brand tokens</span></div></div>
-      <p class="tip" id="tip" aria-live="polite">Select a marker on the board to explore it.</p>
-      <a class="btn" href="weir.html#dls" style="border-color:currentColor;color:inherit">See DLS in the Weir case study →</a>
-    </div>
-    <div class="board" id="board"><img src="img/dls.webp" alt="DLS overview board showing typography, colour, buttons, form fields, dropdowns and notifications" width="1536" height="1024" loading="lazy"></div>
-  </div>
+  <dialog id="lb" aria-labelledby="lbT"><div class="lb-m"><img id="lbI" alt=""><button type="button" class="lb-x" id="lbX" aria-label="Close">×</button></div><div class="lb-b" id="lbB"><div><small><i></i><span id="lbC"></span></small><h3 id="lbT"></h3><p id="lbP"></p></div><div class="lb-a"><button type="button" class="lb-n" id="lbPrev" aria-label="Previous piece">←</button><button type="button" class="lb-n" id="lbNext" aria-label="Next piece">→</button><a class="btn pri" id="lbH" href="#">Open case study →</a></div></div></dialog>
 </section>
 
 <!-- ============ WORK: CASE STUDY CARDS ============ -->
@@ -400,32 +375,18 @@ const nav=$('#nav'),mb=$('#menuBtn');
 mb.addEventListener('click',()=>{const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.textContent=o?'Close':'Menu'});
 nav.addEventListener('click',e=>{if(e.target.tagName==='A'&&nav.classList.contains('open')){nav.classList.remove('open');mb.setAttribute('aria-expanded','false');mb.textContent='Menu'}});
 
-/* ---------- featured viewer ---------- */
-const V=[
- {t:'On site',img:'img/bucket.webp',alt:'Technician in gloves inspecting an ESCO mining bucket with the iPad app',c:'ESCO bucket and G.E.T. inspection: a native iPad app, in global pilot with internal technician groups.'},
- {t:'Capture',img:'img/capture.webp',alt:'iPad camera view framing a worn bucket tooth during inspection',c:'Guided photo capture during an inspection, sized for gloved hands.'},
- {t:'Shop floor',img:'img/dla.webp',alt:'Tablet showing the DLA Manager kanban board in a factory',c:'The global Daily Layered Accountability tracker, used in shop-floor rituals.'},
- {t:'Dealer portal',img:'img/resource.webp',alt:'ESCO Dealer Resource Centre training library on desktop',c:'ESCO Dealer Resource Centre: training and product content for dealers.'}];
-$('#screen').innerHTML=V.map((v,i)=>'<img src="'+v.img+'" alt="'+esc(v.alt)+'" id="vp'+i+'" role="tabpanel" aria-labelledby="vt'+i+'" loading="lazy"'+(i?' hidden':'')+'>').join('');
-$('#tabs').innerHTML=V.map((v,i)=>'<button type="button" role="tab" id="vt'+i+'" aria-controls="vp'+i+'" aria-selected="'+(i===0)+'" tabindex="'+(i?-1:0)+'">'+v.t+'</button>').join('');
-const tabs=[...$('#tabs').children],shots=[...$('#screen').children];
-function setV(i,focus){tabs.forEach((b,k)=>{b.setAttribute('aria-selected',k===i);b.tabIndex=k===i?0:-1});shots.forEach((s,k)=>{s.hidden=k!==i;s.classList.toggle('on',k===i)});$('#cap').textContent=V[i].c;if(focus)tabs[i].focus()}
-setV(0);
-tabs.forEach((b,i)=>{b.addEventListener('click',()=>setV(i));b.addEventListener('keydown',e=>{const n=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(n){e.preventDefault();setV((i+n+V.length)%V.length,true)}})});
-
-/* ---------- design system hotspots ---------- */
-const H=[
- {x:46,y:17,t:'Typography',d:'Display, headline and paragraph styles, shared by every product team.'},
- {x:79,y:15,t:'Colour',d:'System blue ramp with highlight and hover values, tokenised for each brand.'},
- {x:66,y:36,t:'Buttons',d:'Primary, secondary, tertiary and destructive, each with hover, pressed and disabled states.'},
- {x:50,y:58,t:'Form fields',d:'Labelled inputs with default and focused states, built to WCAG 2.2.'},
- {x:65,y:82,t:'Notifications',d:'Info, success, warning and error messages with consistent icons and dismiss actions.'}];
-const board=$('#board');
-board.insertAdjacentHTML('beforeend',H.map((h,i)=>'<button type="button" class="hs" style="left:'+h.x+'%;top:'+h.y+'%" aria-expanded="false" aria-controls="tip" aria-label="'+h.t+'">'+(i+1)+'</button>').join(''));
-const hs=[...board.querySelectorAll('.hs')];
-hs.forEach((b,i)=>b.addEventListener('click',()=>{const was=b.getAttribute('aria-expanded')==='true';hs.forEach(x=>x.setAttribute('aria-expanded','false'));b.setAttribute('aria-expanded',!was);
- $('#tip').innerHTML=was?'Select a marker on the board to explore it.':'<b>'+esc(H[i].t)+'.</b> '+esc(H[i].d)}));
-
+/* ---------- work gallery ---------- */
+{const G=[{"img": "img/bucket.webp", "k": "weir", "cn": "The Weir Group", "t": "Inspection app, on site", "c": "A native iPad app for ESCO bucket and G.E.T. inspections, in global pilot with technician groups.", "h": "weir.html"}, {"img": "img/dls.webp", "k": "weir", "cn": "The Weir Group", "t": "DLS design language system", "c": "A multi-brand system in Figma and code: 85+ components and multi-brand tokens.", "h": "weir.html"}, {"img": "img/offshore.webp", "k": "te", "cn": "TotalEnergies", "t": "Offshore operations", "c": "Control-room and field tools for offshore teams, built on an atomic MUI design system.", "h": "totalenergies.html"}, {"img": "img/capture.webp", "k": "weir", "cn": "The Weir Group", "t": "Guided photo capture", "c": "Step-by-step capture with motion guides, so wear photos are consistent across sites.", "h": "weir.html"}, {"img": "img/royal.webp", "k": "rl", "cn": "Royal London", "t": "Customer journeys", "c": "Journey architecture across pensions, protection and wealth, scored by customer impact.", "h": "royal-london.html"}, {"img": "img/dla.webp", "k": "weir", "cn": "The Weir Group", "t": "DLA tracker", "c": "Shop-floor issues tracked from report to resolution, replacing shared spreadsheets.", "h": "weir.html"}, {"img": "img/diageo.webp", "k": "dg", "cn": "Diageo", "t": "Brand and motion", "c": "Static and motion concepts for four Diageo engagements, refined in tissue workshops.", "h": "diageo.html"}, {"img": "img/resource.webp", "k": "weir", "cn": "The Weir Group", "t": "ESCO Dealer Resource Centre", "c": "Training, documents and launches for ESCO dealers, in one place.", "h": "weir.html"}, {"img": "img/rig/d/r093.webp", "k": "te", "cn": "TotalEnergies", "t": "From parts to one platform", "c": "An atomic MUI system in Figma, synced to React on an 8-point grid.", "h": "totalenergies.html"}, {"img": "img/site.webp", "k": "weir", "cn": "The Weir Group", "t": "On the factory floor", "c": "Research happens where the work does: foundries, shop floors and mine sites.", "h": "weir.html"}, {"img": "img/piggy/d/f093.webp", "k": "rl", "cn": "Royal London", "t": "Shared value", "c": "Cross-department workshops ranked pain points by customer impact and business value.", "h": "royal-london.html"}, {"img": "img/glass/d/f093.webp", "k": "dg", "cn": "Diageo", "t": "Poured in layers", "c": "Motion graphics and brand systems, built up from concepts to rollout.", "h": "diageo.html"}, {"img": "img/pump.webp", "k": "weir", "cn": "The Weir Group", "t": "Warman slurry pump", "c": "The kind of equipment the field apps are built around.", "h": "weir.html"}];const items=[...document.querySelectorAll('#gg .gi')],chips=[...document.querySelectorAll('.gf')];
+chips.forEach(c=>c.addEventListener('click',()=>{const f=c.dataset.f;chips.forEach(x=>x.setAttribute('aria-pressed',x===c));items.forEach(it=>{it.hidden=!(f==='all'||it.dataset.k===f);if(!it.hidden){it.style.animation='none';it.offsetWidth;it.style.animation=''}})}));
+const lb=$('#lb');let cur=0;
+function vis(){return items.filter(it=>!it.hidden).map(it=>it.querySelector('[data-i]')).filter(Boolean).map(b=>+b.dataset.i)}
+function show(i){cur=i;const g=G[i];$('#lbI').src=g.img;$('#lbI').alt=g.t;$('#lbC').textContent=g.cn;$('#lbT').textContent=g.t;$('#lbP').textContent=g.c;$('#lbH').href=g.h;$('#lbB').style.setProperty('--c',items[i].style.getPropertyValue('--c'))}
+document.querySelectorAll('#gg [data-i]').forEach(b=>b.addEventListener('click',()=>{show(+b.dataset.i);lb.showModal()}));
+function step(d){const v=vis(),k=v.indexOf(cur);show(v[(k+d+v.length)%v.length])}
+$('#lbPrev').onclick=()=>step(-1);$('#lbNext').onclick=()=>step(1);$('#lbX').onclick=()=>lb.close();
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+document.querySelector('#gg [data-beeks]').addEventListener('click',()=>$('#beeks').click())}
 /* ---------- talk: click-to-load video ---------- */
 $('#tvPlay').addEventListener('click',()=>{const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/lLrF2QqzW1I?autoplay=1&rel=0';f.title='Guest lecture: Product strategy, design systems and accessibility in practice';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;$('#tvPlay').replaceWith(f)});
 /* ---------- case study cards + Beeks dialog ---------- */
