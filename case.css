@@ -450,3 +450,11 @@ html.gated .gate{visibility:hidden}
 @media(max-width:900px){.dg-j,.dg-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.dg-hh{grid-template-columns:1fr}}
 @media(max-width:520px){.dg-j,.dg-steps{grid-template-columns:1fr}.dg-j{gap:12px}.dg-j a{flex-direction:row;align-items:center;gap:14px}.dg-jm{width:104px;flex:none;margin:0}.dg-j b{font-size:16px}}
 .wt video:focus-visible,.dx video:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.dx-h .dx-res{grid-column:1/-1;display:flex;gap:14px;align-items:flex-start;margin-top:8px;padding:16px 20px;border-radius:8px;background:var(--paper2);border-left:4px solid var(--pop-ink);font-size:17px;line-height:1.5;color:var(--ink);max-width:none!important}
+.dx-h .dx-res span{flex:none;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);padding-top:4px}
+@media(max-width:600px){.dx-res{flex-direction:column;gap:6px}}
+
+.gate-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px;margin-top:28px}
+.gate-stats div{border-top:2px solid var(--pop-ink);padding-top:10px}
+.gate-stats b{display:block;font-size:26px;font-weight:500;letter-spacing:-.02em}
+.gate-stats span{font-size:14px;color:var(--ink2);line-height:1.4}
