@@ -458,3 +458,4 @@ html.gated .gate{visibility:hidden}
 .gate-stats div{border-top:2px solid var(--pop-ink);padding-top:10px}
 .gate-stats b{display:block;font-size:26px;font-weight:500;letter-spacing:-.02em}
 .gate-stats span{font-size:14px;color:var(--ink2);line-height:1.4}
+.scrub picture{display:contents}
