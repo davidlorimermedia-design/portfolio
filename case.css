@@ -498,3 +498,4 @@ html.gated .gate{visibility:hidden}
 .ld-res span{flex:none;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);padding-top:4px}
 @media(max-width:900px){.ld-g,.ld-pr{grid-template-columns:1fr}.ld-res{flex-direction:column;gap:6px}}
 .role .cards > .card:nth-child(3):last-child{grid-column:1/-1}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
