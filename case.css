@@ -492,7 +492,7 @@ html.gated .gate{visibility:hidden}
 .ld-aims li{display:flex;gap:10px;font-size:16px;line-height:1.45;color:var(--paper)}
 .ld-aims li::before{content:'';flex:none;width:8px;height:8px;border-radius:50%;background:light-dark(#C8E62E,#4E6600);margin-top:.55em}
 .ld-pr{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,2.4vw,32px)}
-.ld-pr li{display:grid;gap:6px;border-top:2px solid var(--ink);padding-top:14px}
+.ld-pr li{display:grid;gap:6px;align-content:start;border-top:2px solid var(--ink);padding-top:14px}
 .ld-pr b{font-size:17px;font-weight:600}.ld-pr span{font-size:15px;line-height:1.5;color:var(--ink2)}
 .ld-res{display:flex;gap:14px;align-items:flex-start;margin-top:clamp(32px,4vw,48px);padding:16px 20px;border-radius:8px;background:var(--paper2);border-left:4px solid var(--pop-ink);font-size:17px;line-height:1.5;color:var(--ink)}
 .ld-res span{flex:none;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);padding-top:4px}
