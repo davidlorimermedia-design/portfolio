@@ -459,3 +459,26 @@ html.gated .gate{visibility:hidden}
 .gate-stats b{display:block;font-size:26px;font-weight:500;letter-spacing:-.02em}
 .gate-stats span{font-size:14px;color:var(--ink2);line-height:1.4}
 .scrub picture{display:contents}
+/* Diageo — strategy and Contentful pathway */
+.dg-ph{list-style:none;padding:0;margin:clamp(24px,3vw,36px) 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.dg-ph li{position:relative;display:grid;gap:6px;padding:18px 20px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+.dg-ph li:not(:last-child)::after{content:'→';position:absolute;right:-12px;top:50%;translate:50% -50%;font-size:18px;color:var(--ink2);z-index:1}
+.dg-ph li.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.dg-ph li.on span{color:var(--paper);opacity:1}
+.dg-ph b{font-size:17px;font-weight:600}.dg-ph span{font-size:15px;line-height:1.5;color:var(--ink2)}
+.dg-ct{background:var(--paper2)}
+.dg-ct h2{font-size:clamp(30px,3.4vw,46px);font-weight:500;letter-spacing:-.03em}
+.dg-ct .lede{max-width:70ch;margin-top:14px}
+.dg-h3{font-size:18px;font-weight:600;margin:clamp(36px,4vw,52px) 0 0}
+.dg-map{margin-top:18px;display:grid;gap:10px;max-width:820px}
+.dg-axis{display:flex;justify-content:space-between;font-size:13px;color:var(--ink2);border-bottom:2px solid var(--ink);padding-bottom:6px}
+.dg-bar{margin-left:var(--s);width:var(--w);background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--pop-ink);border-radius:0;padding:10px 14px}
+.dg-bar i{font-style:normal;font-size:15px;font-weight:500}
+.dg-note{font-size:13px;color:var(--ink2);margin-top:8px}
+.dg-fmt{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+.dg-fmt li{display:grid;gap:6px;border-top:2px solid var(--ink);padding-top:14px}
+.dg-fmt b{font-size:17px;font-weight:600}.dg-fmt span{font-size:15px;line-height:1.5;color:var(--ink2)}
+.dg-ct .dg-res{display:flex;gap:14px;align-items:flex-start;margin-top:clamp(32px,4vw,48px);padding:16px 20px;border-radius:8px;background:var(--paper);border-left:4px solid var(--pop-ink);font-size:17px;line-height:1.5;color:var(--ink)}
+.dg-ct .dg-res span{flex:none;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);padding-top:4px}
+.dg-soon-n{margin-top:18px;font-size:15px;color:var(--ink2)}
+@media(max-width:900px){.dg-ph,.dg-fmt{grid-template-columns:1fr}.dg-ph li:not(:last-child)::after{content:'↓';right:50%;top:auto;bottom:-14px;translate:50% 50%}.dg-ct .dg-res{flex-direction:column;gap:6px}}
