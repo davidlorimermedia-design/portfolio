@@ -482,3 +482,18 @@ html.gated .gate{visibility:hidden}
 .dg-ct .dg-res span{flex:none;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);padding-top:4px}
 .dg-soon-n{margin-top:18px;font-size:15px;color:var(--ink2)}
 @media(max-width:900px){.dg-ph,.dg-fmt{grid-template-columns:1fr}.dg-ph li:not(:last-child)::after{content:'↓';right:50%;top:auto;bottom:-14px;translate:50% 50%}.dg-ct .dg-res{flex-direction:column;gap:6px}}
+/* How I led — reusable across case studies */
+.ld h2{font-size:clamp(30px,3.4vw,46px);font-weight:500;letter-spacing:-.03em}
+.ld .lede{max-width:70ch;margin-top:14px}
+.ld-g{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:clamp(24px,4vw,64px);margin-top:clamp(28px,3vw,44px);align-items:start}
+.ld-aims{background:var(--ink);color:var(--paper);border-radius:10px;padding:clamp(20px,2.4vw,28px)}
+.ld-aims h3{font-size:15px;font-weight:600;color:var(--paper);margin-bottom:14px}
+.ld-aims ul{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.ld-aims li{display:flex;gap:10px;font-size:16px;line-height:1.45;color:var(--paper)}
+.ld-aims li::before{content:'';flex:none;width:8px;height:8px;border-radius:50%;background:light-dark(#C8E62E,#4E6600);margin-top:.55em}
+.ld-pr{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,2.4vw,32px)}
+.ld-pr li{display:grid;gap:6px;border-top:2px solid var(--ink);padding-top:14px}
+.ld-pr b{font-size:17px;font-weight:600}.ld-pr span{font-size:15px;line-height:1.5;color:var(--ink2)}
+.ld-res{display:flex;gap:14px;align-items:flex-start;margin-top:clamp(32px,4vw,48px);padding:16px 20px;border-radius:8px;background:var(--paper2);border-left:4px solid var(--pop-ink);font-size:17px;line-height:1.5;color:var(--ink)}
+.ld-res span{flex:none;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);padding-top:4px}
+@media(max-width:900px){.ld-g,.ld-pr{grid-template-columns:1fr}.ld-res{flex-direction:column;gap:6px}}
