@@ -497,3 +497,4 @@ html.gated .gate{visibility:hidden}
 .ld-res{display:flex;gap:14px;align-items:flex-start;margin-top:clamp(32px,4vw,48px);padding:16px 20px;border-radius:8px;background:var(--paper2);border-left:4px solid var(--pop-ink);font-size:17px;line-height:1.5;color:var(--ink)}
 .ld-res span{flex:none;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);padding-top:4px}
 @media(max-width:900px){.ld-g,.ld-pr{grid-template-columns:1fr}.ld-res{flex-direction:column;gap:6px}}
+.role .cards > .card:nth-child(3):last-child{grid-column:1/-1}
