@@ -1,69 +1,90 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="UTF-8" />
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://images.pexels.com; media-src 'self'; frame-src 'self'; connect-src 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Weir Asset Intelligence: inspection prototype for PPE</title>
-<meta name="robots" content="noindex">
-<meta name="claude:search" content="An interactive tablet prototype of the ground engaging tools (GET) inspection for a mining shovel bucket, adapted for use with gloves and safety gear. Answer GET questions, record or upload a 3D tooth scan, tap parts on a bucket diagram to declare outgoing GET and choose incoming replacements. Navy-branded portrait tablet beside notes explaining each change made for PPE.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-/* VOICE: practical design review for a product team
-   IDEA: the field tablet on a review desk, with notes on what changed for gloves
-   PICTURE: the working prototype itself in a rugged tablet frame
-   COLOUR and TYPE: Weir navy to blue, primary blue buttons, green / amber / red for status; Poppins
-   LAYOUT: top bar with tour stops, tablet on the left, notes on the right, stacked below 1000px */
-:root{color-scheme:light dark;--bg:light-dark(#D5D9DF,#12161C);--panel:light-dark(#FFFFFF,#1C222A);--ink:light-dark(#0F1A2A,#E9ECF0);--muted:light-dark(#4A5563,#AAB2BD);--line:light-dark(#C9CED6,#313944)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Poppins,system-ui,sans-serif;overflow-x:clip}
-button,input,textarea{font-family:inherit}button{cursor:pointer;touch-action:manipulation}button:disabled{cursor:default}
-:focus-visible{outline:3px solid #F2B705;outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
-<style>
-.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px max(2vw,14px);background:var(--panel);border-bottom:1px solid var(--line)}
-.top h1{margin:0;font-size:17px;font-weight:600;flex:1 1 240px}
-.stops{display:flex;flex-wrap:wrap;gap:6px}
-.stop,.ghost{height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:13px;font-weight:600}
-.ghost{border-radius:8px;font-weight:500}
-.stop[aria-current=step]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
-.wrap{display:flex;gap:16px;padding:16px max(2vw,14px);align-items:flex-start}
-.stage{flex:1 1 0}
-.devbox{position:relative;width:100%}
-.dev{position:absolute;top:0;left:0;width:940px;height:1300px;transform-origin:0 0;border-radius:26px;overflow:hidden;box-shadow:0 0 0 14px #1B1F24,0 0 0 16px #3A4048,0 24px 60px rgba(0,0,0,.35)}
-.notes{width:380px;flex:none;background:var(--panel);border-radius:14px;padding:20px;position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto}
-.notes h2{margin:0 0 4px;font-size:19px;line-height:1.25}
-.notes .sub{margin:0 0 14px;color:var(--muted);font-size:14px}
-.notes ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:10px;font-size:14px}
-.notes b{font-weight:600}
-.notes h3{margin:20px 0 8px;font-size:13px;color:var(--muted);font-weight:600}
-.notes ul{margin:0;padding-left:20px;font-size:13px;display:flex;flex-direction:column;gap:6px}
-.notes .nav{display:flex;gap:8px;margin-top:18px}
-.notes .nav button{flex:1;height:44px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:600;font-size:14px}
-.notes .nav button.pri{background:var(--ink);color:var(--panel)}
-.hidenotes .notes{display:none}
-@media(max-width:1000px){.wrap{flex-direction:column}.notes{width:100%;position:static;max-height:none}.stage{width:100%}}
-</style>
-<div class="top">
-<h1>Asset Intelligence: tablet inspection prototype adapted for PPE</h1>
-<div class="stops" id="stops"></div>
-<button class="ghost" id="reset" type="button">Reset demo</button>
-<button class="ghost" id="tog" type="button" aria-pressed="true">Hide notes</button>
-</div>
-<div class="wrap" id="wrap">
-<div class="stage"><div class="devbox" id="devbox"><div class="dev" id="dev"></div></div></div>
-<aside class="notes" id="notes" aria-live="polite"></aside>
-</div>
-
-<style>
-/* tablet app, scoped to .dev */
-.dev{background:#E4E6E9;color:#1A1A1A;font-family:Poppins,system-ui,sans-serif;display:flex;flex-direction:column}
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WEIR ESCO Asset Intelligence — Interactive Prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../vendor/fontawesome/css/all.min.css">
+  <link rel="stylesheet" href="tw.css">
+  <style>
+    :root { --bg-canvas:#F5F8F6; --glass-surface-bg:#FFFFFF; --glass-elevated-bg:#F5F8F6; --bg-subtle:#E8EFEA; --bg-subtle-hover:#D4E4DC; --text-primary:#061310; --text-secondary:#13352C; --text-accent:#044E39; --accent-green:#044E39; --glass-border-outer:rgba(14,56,46,.14); --glass-border-strong:rgba(4,78,57,.42); --glass-specular-highlight:0 0 0 0 transparent; --shadow-surface:0 14px 36px -8px rgba(12,35,29,.12),0 4px 12px -2px rgba(12,35,29,.05); }
+    html.dark { --bg-canvas:#05110E; --glass-surface-bg:rgba(12,35,29,.72); --glass-elevated-bg:rgba(16,46,39,.62); --bg-subtle:rgba(52,211,153,.16); --bg-subtle-hover:rgba(52,211,153,.28); --text-primary:#FFFFFF; --text-secondary:#DAF0E7; --text-accent:#6EE7B7; --accent-green:#34D399; --glass-border-outer:rgba(52,211,153,.25); --glass-border-strong:rgba(110,231,183,.52); --glass-specular-highlight:inset 0 1px 0 rgba(110,231,183,.24),inset 0 0 0 1px rgba(52,211,153,.10); --shadow-surface:0 24px 52px -12px rgba(0,0,0,.65),0 8px 20px -4px rgba(0,0,0,.4); }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; background-color:var(--bg-canvas); color:var(--text-primary); font-family:'Plus Jakarta Sans',sans-serif; transition:background-color .3s ease,color .3s ease; }
+    .text-semantic-primary{color:var(--text-primary)} .bg-semantic-accent{background-color:var(--accent-green)}
+    .semantic-badge{background-color:var(--bg-subtle);color:var(--text-accent);border-color:var(--glass-border-outer);backdrop-filter:blur(10px)}
+    .glass-showcase-btn{background-color:var(--bg-subtle);color:var(--text-accent);border:1px solid var(--glass-border-outer);transition:background-color .18s ease,border-color .18s ease,transform .14s cubic-bezier(.16,1,.3,1),box-shadow .18s ease}
+    .glass-showcase-btn:hover{background-color:var(--bg-subtle-hover);border-color:var(--glass-border-strong);transform:translateY(-1px);box-shadow:0 4px 12px -2px rgba(6,19,16,.14)}
+    .glass-showcase-btn:active{transform:scale(.95) translateY(0);box-shadow:inset 0 2px 4px rgba(6,19,16,.18)}
+    .glass-showcase-btn:focus-visible{outline:2px solid #34D399;outline-offset:2px}
+    #px-host{display:block;width:100%;font-family:'Plus Jakarta Sans',sans-serif;background-color:var(--glass-surface-bg);border-color:var(--glass-border-outer);backdrop-filter:blur(22px) saturate(165%);-webkit-backdrop-filter:blur(22px) saturate(165%);box-shadow:var(--shadow-surface),var(--glass-specular-highlight)}
+    #px-host .px-toolbar{background-color:var(--glass-elevated-bg);border-bottom:1px solid var(--glass-border-outer)}
+    #px-host .px-bp-group{background-color:var(--bg-subtle);border:1px solid var(--glass-border-outer)}
+    #px-host .px-bp-btn{color:var(--text-secondary);transition:background-color .18s ease,color .18s ease,transform .14s cubic-bezier(.16,1,.3,1),box-shadow .18s ease}
+    #px-host .px-bp-btn:hover:not(.active){color:var(--text-accent);background-color:rgba(16,185,129,.12)}
+    #px-host .px-bp-btn:active{transform:scale(.95)}
+    #px-host .px-bp-btn:focus-visible{outline:2px solid #34D399;outline-offset:1px}
+    #px-host .px-bp-btn.active{background-color:#044E39;color:#FFFFFF;box-shadow:0 2px 8px rgba(6,19,16,.22)}
+    html.dark #px-host .px-bp-btn.active{background-color:#34D399;color:#061310;box-shadow:0 2px 10px rgba(52,211,153,.32)}
+    #px-host .px-stage{display:flex;justify-content:center;align-items:flex-start;width:100%;min-height:520px;background:radial-gradient(circle at 50% 20%,rgba(16,185,129,.08) 0%,rgba(232,239,234,.72) 100%)}
+    html.dark #px-host .px-stage{background:radial-gradient(circle at 50% 20%,rgba(52,211,153,.12) 0%,rgba(6,19,16,.92) 100%)}
+    #px-scale-outer{position:relative;display:flex;justify-content:center;align-items:flex-start;flex:0 0 auto}
+    #px-host .device-shell{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;display:flex;flex-direction:column;flex:0 0 auto;transition:width .25s cubic-bezier(.16,1,.3,1),height .25s cubic-bezier(.16,1,.3,1),border-radius .25s ease;box-shadow:0 26px 60px -12px rgba(6,19,16,.44),0 0 0 1.5px rgba(52,211,153,.26);transform-origin:top center;will-change:transform}
+    #px-host .device-shell[data-device="desktop"]{width:1308px;height:816px;border-radius:20px;padding:14px 14px 0 14px;background:linear-gradient(180deg,#163B32 0%,#0C231D 100%)}
+    #px-host .device-shell[data-device="tablet"]{width:976px;height:1390px;border-radius:36px;padding:18px;background:linear-gradient(145deg,#163B32 0%,#061310 100%)}
+    #px-host .device-shell[data-device="mobile"]{width:403px;height:806px;border-radius:44px;padding:14px;background:linear-gradient(145deg,#1D493E 0%,#061310 100%)}
+    #px-glass{width:100%;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow:hidden;background-color:#F4F6F8}
+    #px-host .device-shell[data-device="desktop"] #px-glass{border-radius:10px 10px 0 0}
+    #px-host .device-shell[data-device="tablet"] #px-glass{border-radius:20px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+    #px-host .device-shell[data-device="mobile"] #px-glass{border-radius:30px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+    #px-screen{width:100%;flex:1 1 0;min-height:0}
+    #px-viewport{height:100%;scrollbar-width:thin;scrollbar-color:rgba(14,56,46,.25) transparent}
+    #px-viewport::-webkit-scrollbar{width:6px} #px-viewport::-webkit-scrollbar-thumb{background-color:rgba(14,56,46,.25);border-radius:9999px}
+    #px-screen button:focus-visible,#px-screen [tabindex]:focus-visible,#px-screen input:focus-visible,#px-screen select:focus-visible,#px-screen textarea:focus-visible{outline:2px solid #004289;outline-offset:2px}
+    /* shared in-app interaction styles (same as Resource Centre) */
+    .app-card{transition:transform .22s cubic-bezier(.16,1,.3,1),box-shadow .22s ease,border-color .22s ease,background-color .18s ease}
+    .app-card:hover{transform:translateY(-3px);border-color:rgba(0,66,137,.45);box-shadow:0 12px 24px -8px rgba(0,42,92,.16),0 4px 10px -2px rgba(0,0,0,.05)}
+    .app-card:active{transform:translateY(0) scale(.985);background-color:#F8FAFC;border-color:#004289}
+    .app-row{transition:transform .18s cubic-bezier(.16,1,.3,1),box-shadow .18s ease,border-color .18s ease,background-color .18s ease}
+    .app-row:hover{transform:translateX(3px);background-color:#F0F6FC;border-color:rgba(0,66,137,.42);box-shadow:0 6px 16px -6px rgba(0,42,92,.14)}
+    .app-row:active{transform:translateX(1px) scale(.988);background-color:#E1EEF9;border-color:#004289}
+    .btn-primary{background-color:#004289;color:#fff;transition:background-color .16s ease,transform .14s cubic-bezier(.16,1,.3,1),box-shadow .16s ease}
+    .btn-primary:hover:not(:disabled){background-color:#00336B;transform:translateY(-1px);box-shadow:0 6px 14px -4px rgba(0,66,137,.42)}
+    .btn-primary:active:not(:disabled){background-color:#00234A;transform:scale(.97);box-shadow:inset 0 2px 4px rgba(0,0,0,.25)}
+    .btn-secondary{background-color:#fff;color:#374151;border:1px solid #D1D5DB;transition:background-color .16s ease,border-color .16s ease,color .16s ease,transform .14s cubic-bezier(.16,1,.3,1)}
+    .btn-secondary:hover:not(:disabled){background-color:#F3F4F6;border-color:#9CA3AF;color:#111827;transform:translateY(-1px)}
+    .btn-secondary:active:not(:disabled){background-color:#E5E7EB;border-color:#6B7280;transform:scale(.97)}
+    .pill{transition:background-color .16s ease,border-color .16s ease,color .16s ease,transform .14s cubic-bezier(.16,1,.3,1),box-shadow .16s ease}
+    .pill:hover{transform:translateY(-1px);box-shadow:0 3px 8px -2px rgba(0,0,0,.12)} .pill:active{transform:scale(.95)}
+    @keyframes slideInRight{from{transform:translateX(100%);opacity:.6}to{transform:translateX(0);opacity:1}}
+    @keyframes slideInUp{from{transform:translateY(100%);opacity:.6}to{transform:translateY(0);opacity:1}}
+    @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+    .sheet-right{animation:slideInRight .28s cubic-bezier(.16,1,.3,1) forwards} .sheet-bottom{animation:slideInUp .28s cubic-bezier(.16,1,.3,1) forwards} .fade-in{animation:fadeIn .2s ease forwards}
+    .tabular-nums{font-variant-numeric:tabular-nums}
+    .toast{position:absolute;left:50%;bottom:22px;transform:translate(-50%,140%);opacity:0;pointer-events:none;transition:transform .3s cubic-bezier(.16,1,.3,1),opacity .2s;z-index:70}
+    .toast.on{transform:translate(-50%,0);opacity:1}
+    html.px-full,html.px-full body{height:100%}
+    html.px-full body{padding:0!important;display:block!important}
+    html.px-full #px-host{max-width:none;width:100%;height:100vh;height:100dvh;display:flex;flex-direction:column;border-radius:0!important;border:0;box-shadow:none}
+    html.px-full #px-host .px-stage{flex:1 1 auto;min-height:0;padding:16px;align-items:center;overflow:hidden}
+    html.px-full #px-host.native .px-stage{padding:0}
+    html.px-full #px-host.native #px-scale-outer{width:100%!important;height:100%!important}
+    html.px-full #px-host.native .device-shell{width:100%!important;height:100%!important;padding:0!important;border-radius:0!important;box-shadow:none!important;transform:none!important;transition:none}
+    html.px-full #px-host.native #px-glass{border-radius:0!important;box-shadow:none!important}
+    html.px-full #px-host.native #px-status,html.px-full #px-host.native #px-home,html.px-full #px-host.native #px-bezel-top,html.px-full #px-host.native #px-stand,html.px-full #px-host.native #px-chrome{display:none!important}
+    @media(max-width:640px){html.px-full #px-host .px-toolbar{padding:8px 10px;gap:8px}html.px-full #px-host .px-toolbar .font-mono.uppercase,html.px-full #px-zoom,html.px-full #px-reset span{display:none}html.px-full #px-host .px-toolbar{flex-wrap:nowrap}html.px-full #px-host .px-toolbar>div:first-child{display:none}}
+    /* tablet app, scoped to .dev */
+#app-root{height:100%}
+#px-viewport:has(#dev){overflow:hidden}
+.dev{position:relative;height:100%;background:#E4E6E9;color:#1A1A1A;font-family:Poppins,system-ui,sans-serif;font-size:16px;line-height:1.5;display:flex;flex-direction:column;text-align:left}
+.dev *{box-sizing:border-box;min-width:0}.dev button,.dev input,.dev textarea{font-family:inherit}.dev button{cursor:pointer;touch-action:manipulation}.dev button:disabled{cursor:default}
+.dev :focus-visible{outline:3px solid #F2B705;outline-offset:2px}
 .dev .bar{height:72px;flex:none;display:flex;align-items:center;gap:16px;padding:0 8px 0 20px;background:linear-gradient(90deg,#0B2552,#0A55B5);color:#fff}
 
 .dev .bar .app{font-size:15px;font-weight:500;flex:none}
@@ -114,9 +135,65 @@ button,input,textarea{font-family:inherit}button{cursor:pointer;touch-action:man
 .dev .grouplbl::before,.dev .grouplbl::after{content:"";flex:1;height:1px;background:#BDBDBD}
 @keyframes rec{0%,100%{opacity:1}50%{opacity:.3}}
 @keyframes fill{from{width:0}to{width:100%}}
-</style>
 
-<script>
+.dev .grid2>button[data-a=asset]{height:100%;justify-content:flex-start}
+.dev svg.i{display:inline-block}.dev ul{list-style:disc}.dev ol{list-style:decimal}.dev img{max-width:100%;height:auto}.dev .bar,.dev .foot{text-align:left}
+
+  </style>
+  <link rel="stylesheet" href="../site-frame.css">
+</head>
+<body class="p-3 sm:p-6 md:p-8 flex flex-col items-center justify-start">
+  <div aria-hidden="true" class="hidden dark:block fixed inset-0 pointer-events-none overflow-hidden z-0">
+    <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-mint-500/15 blur-3xl"></div>
+    <div class="absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-emerald-500/15 blur-3xl"></div>
+  </div>
+  <div id="px-host" class="relative z-10 w-full max-w-6xl rounded-3xl overflow-hidden border select-none">
+    <div class="px-toolbar px-4 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-2.5 shrink-0">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-semantic-accent animate-pulse" aria-hidden="true"></span>
+        <span class="text-[11px] font-mono font-extrabold uppercase tracking-wider text-semantic-primary">Interactive Prototype</span>
+        <span id="px-zoom" class="semantic-badge px-2.5 py-0.5 rounded-full border text-[10px] font-mono font-bold">Fit 100%</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" id="px-theme" aria-label="Switch to dark theme" class="glass-showcase-btn w-7 h-7 rounded-full flex items-center justify-center text-[11px] cursor-pointer" title="Toggle Light / Dark Portfolio Frame"><i class="fa-solid fa-moon" aria-hidden="true"></i></button>
+        <button type="button" id="px-reset" class="glass-showcase-btn px-3 py-1 rounded-full text-[11px] font-bold flex items-center gap-1.5 cursor-pointer" title="Reset prototype"><i class="fa-solid fa-rotate-left text-[10px]" aria-hidden="true"></i><span>Reset</span></button>
+      </div>
+    </div>
+    <div id="px-stage" class="px-stage relative w-full p-4 sm:p-6">
+      <div id="px-scale-outer">
+        <div id="px-shell" class="device-shell" data-device="desktop">
+          <div id="px-bezel-top" class="shrink-0 flex items-center justify-center pb-2"><span class="w-2 h-2 rounded-full bg-emerald-400/50 border border-white/20"></span></div>
+          <div id="px-glass">
+            <div id="px-chrome" class="shrink-0 bg-[#0B1F1A] px-3.5 py-2 flex items-center justify-between border-b border-white/10">
+              <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-400/80"></span><span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span><span class="w-2.5 h-2.5 rounded-full bg-emerald-400/80"></span></div>
+              <div class="px-4 py-1 rounded-md bg-white/10 text-[11px] font-mono text-emerald-100/90 flex items-center gap-2"><i class="fa-solid fa-lock text-[9px] text-mint-300" aria-hidden="true"></i><span>assetintel.weir/inspections</span></div>
+              <div class="w-10"></div>
+            </div>
+            <div id="px-status" class="hidden shrink-0 bg-[#111827] text-white px-5 pt-2 pb-1.5 items-center justify-between text-[11px] font-bold border-b border-white/10 relative z-40">
+              <span class="w-12 text-left tracking-tight">9:41</span>
+              <div id="px-island" class="hidden w-24 h-4 bg-black rounded-full mx-auto shadow-inner items-center justify-end pr-2 border border-white/10"><span class="w-1.5 h-1.5 rounded-full bg-[#1F2937]"></span></div>
+              <div class="w-12 flex items-center justify-end gap-1.5 text-[10px] text-gray-200"><i class="fa-solid fa-signal" aria-hidden="true"></i><i class="fa-solid fa-wifi" aria-hidden="true"></i><i class="fa-solid fa-battery-full" aria-hidden="true"></i></div>
+            </div>
+            <div id="px-screen" class="relative bg-[#F4F6F8] text-[#111827] overflow-hidden flex flex-col">
+              <div id="px-viewport" class="flex-1 overflow-y-auto overflow-x-hidden relative">
+                <div id="app-header" class="sticky top-0 z-30"></div>
+                <div id="app-root"></div>
+              </div>
+              <div id="app-overlay"></div>
+              <div id="px-toast" class="toast bg-[#111827] text-white text-xs font-semibold px-4 py-2.5 rounded-lg shadow-lg flex items-center gap-2" role="status"></div>
+            </div>
+            <div id="px-home" class="hidden shrink-0 bg-white border-t border-gray-100 py-2.5 items-center justify-center"><span class="w-32 h-1 rounded-full bg-gray-900/85"></span></div>
+          </div>
+          <div id="px-stand" class="shrink-0 flex flex-col items-center">
+            <div class="w-full h-6 bg-[#0C231D] rounded-b-xl border-t border-white/10 flex items-center justify-center"><span class="text-[9px] font-mono tracking-widest uppercase text-emerald-300/60">WEIR ESCO</span></div>
+            <div class="w-24 h-5 bg-gradient-to-b from-[#061310] to-[#163B32]"></div>
+            <div class="w-44 h-2 rounded-full bg-[#1D493E] shadow-md"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
 {
 const $ = (id) => document.getElementById(id);
 const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -492,60 +569,6 @@ function section() {
     : stdSection(sc);
   return bar() + '<div class="scroll" data-keep="1">' + pageHead('insp', sc.name, 'Inspection – CS-001 · Cable Shovel • DIP-12345') + secChips() + body + '</div>' + foot();
 }
-/* ---------- notes ---------- */
-const STOPS = [['home', '1 Home'], ['asset', '2 Asset'], ['insp', '3 Inspection'], ['door', '4 Section'], ['get', '5 GET']];
-const NOTES = {
-  home: ['Home', 'Find assets with outstanding or scheduled actions.', [
-    '<b>Whole asset card is one target.</b> The original relies on a small chevron; now the full card opens the asset.',
-    '<b>Machine type filters are 64px tall</b> and scroll sideways, so long names no longer wrap to two lines.',
-    '<b>Sync status has an icon, a word and a border</b>, so “Not synced” reads in glare without relying on red text alone.',
-    '<b>Grey label text is darker</b> across the app (#3E3E3E and up) to keep contrast through scratched or tinted screens.']],
-  asset: ['Asset page', 'History, context and light editing.', [
-    '<b>Inspect asset stays the biggest button</b> (80px) and sits where the thumb lands in portrait.',
-    '<b>Changing operational status asks for confirmation.</b> A brushed tap on Maintenance or Parked would otherwise change a live machine status.',
-    '<b>Remove is no longer the same size and weight as Edit.</b> Edit is the wide primary; Remove is narrower and asks “Remove this action?” before acting, with Undo afterwards.',
-    '<b>Tabs and the All / Open / Scheduled filter are 64px.</b>',
-    '<b>Scan lengths are 20px figures</b>; shorter teeth turn amber and missing ones show an icon and the word Missing, not just colour.',
-    'Try: change status, remove an action, open Report history.']],
-  insp: ['Inspection landing', 'The full menu of sections, gated by safety.', [
-    '<b>Safety checks are 84px rows with 44px boxes</b> instead of small checkboxes. Tap anywhere on the row.',
-    '<b>Sections stay locked until both checks are confirmed</b>, with a lock icon and a line saying why. (Open question: should this be enforced?)',
-    '<b>Each section row is 96px</b> and shows a status pill with an icon plus progress, so it is clear what is left.',
-    '<b>Complete inspection is disabled until every section is complete</b>.']],
-  door: ['Section page', 'Answer quickly and add evidence. Shown with Door System.', [
-    '<b>Section chips at the top</b> jump straight to any other section in one tap, and show their status.',
-    '<b>Answers are 72px buttons</b> with a tick when chosen. Selection is a solid fill, not a subtle tint.',
-    '<b>Add photo is a labelled 60px button</b> that counts photos, replacing the small camera icon.',
-    '<b>Record voice note is 64px</b> and turns red with “Stop recording” while active, so it is obvious it is listening.',
-    '<b>Recommended action is four 96px buttons</b> with icons. Action comments and scheduling only appear once an action other than None is chosen.',
-    '<b>Dates are quick chips</b> (Today, Tomorrow, Next shutdown, Pick a date) rather than typing DD/MM/YYYY with gloves.',
-    '<b>The bottom bar is fixed</b>: Saved status, All sections and a large Next button.']],
-  get: ['Lip & GET: GET tab', 'Why each part is coming off, and what replaces it.', [
-    '<b>Tap to cycle:</b> 1 tap Regular, 2 taps Damaged, 3 taps Missing, 4th tap back to default. A numbered guide above the diagram spells out the order, so nobody has to remember it.',
-    '<b>Parts keep the original shapes and layout</b>: wing shrouds Up / Mid / Low, center shrouds offset between positions, adapters and points with their number badges. Each part has a hit area wider and taller than the drawing (about 88 × 94–144px). A chosen reason fills the shape, adds its icon in a white circle, and Regular and Damaged also get diagonal stripes, so the three states differ by more than colour.',
-    '<b>Last change and Undo</b> sit under the diagram, so overshooting the cycle is one tap to fix.',
-    '<b>Incoming GET starts with a master question:</b> will the inspector declare replacements, or will the customer or a third party? Choosing No hides the rows and leaves them pending, so the section can still be completed.',
-    '<b>Incoming rows follow the original design:</b> position, GET type, outgoing status, the replacement line and the position strip. Undeclared rows open with New part, Used part and No replacement yet as 72px buttons; declared rows collapse with a 64px Change button in place of the small edit icon.',
-    '<b>Record video and Choose file are 72px.</b> Try Record video to see the scan update.',
-    '<b>Length history</b> is a labelled button rather than a small text link.']]
-};
-const QUESTIONS = ['Should safety confirmation block the sections, or only warn?', 'How often do technicians overshoot the 4-tap cycle with gloves on? Worth watching in a field test.', 'Which actions need a confirm step on site, beyond Remove and status changes?', 'Does a 940px-wide portrait layout match the rugged tablets in use?'];
-function noteKey() { return S.screen === 'section' ? (S.sec === 'lipget' && S.lipTab === 'get' ? 'get' : 'door') : S.screen; }
-function renderNotes() {
-  const k = noteKey(), n = NOTES[k], i = STOPS.findIndex((x) => x[0] === k);
-  $('notes').innerHTML = '<h2>' + n[0] + '</h2><p class="sub">' + n[1] + '</p><h3 style="margin-top:0">Changes for PPE</h3><ol>' + n[2].map((x) => '<li>' + x + '</li>').join('') + '</ol>' +
-    '<h3>Open questions</h3><ul>' + QUESTIONS.filter((q) => !/safety|confirm step/i.test(q)).map((x) => '<li>' + x + '</li>').join('') + '</ul>' +
-    '<div class="nav"><button type="button" data-stop="' + (STOPS[i - 1] ? STOPS[i - 1][0] : '') + '" ' + (i > 0 ? '' : 'disabled') + '>← Previous</button><button type="button" class="pri" data-stop="' + (STOPS[i + 1] ? STOPS[i + 1][0] : '') + '" ' + (i < STOPS.length - 1 ? '' : 'disabled') + '>Next →</button></div>';
-  $('stops').innerHTML = STOPS.map(([key, l]) => '<button class="stop" type="button" data-stop="' + key + '" ' + (key === k ? 'aria-current="step"' : '') + '>' + l + '</button>').join('');
-}
-function goStop(k) {
-  if (!k) return;
-  if (k === 'door') { S.screen = 'section'; S.sec = 'door'; S.safety = { lock: true, photo: true }; }
-  else if (k === 'get') { S.screen = 'section'; S.sec = 'lipget'; S.lipTab = 'get'; S.safety = { lock: true, photo: true }; }
-  else S.screen = k;
-  render(true);
-}
-
 /* ---------- render ---------- */
 function render(reset) {
   const old = $('dev').querySelector('[data-keep]'), top = old && !reset ? old.scrollTop : 0;
@@ -559,11 +582,11 @@ function render(reset) {
     const on = t.querySelector('[aria-selected=true],[aria-current=page]');
     if (on && (on.offsetLeft < t.scrollLeft || on.offsetLeft + on.offsetWidth > t.scrollLeft + t.clientWidth)) t.scrollLeft = on.offsetLeft - 8;
   });
-  renderNotes();
 }
 function toast(m, undo) { clearTimeout(TT); S.toast = { m, undo }; TT = setTimeout(() => { S.toast = null; render(); }, 4000); }
 function snap() { S.hist = S.hist.concat([{ parts: { ...S.parts }, rep: { ...S.rep }, last: S.last }]).slice(-40); }
 
+function bind() {
 $('dev').addEventListener('click', (e) => {
   const b = e.target.closest('[data-a]');
   if (!b || b.disabled || b.tagName === 'INPUT') return;
@@ -615,27 +638,54 @@ $('dev').addEventListener('click', (e) => {
   render(reset);
 });
 $('dev').addEventListener('change', (e) => { if (e.target.dataset.a === 'file' && e.target.files[0]) { S.upload = e.target.files[0].name; toast('Scan file selected: ' + S.upload); render(); } });
-document.addEventListener('click', (e) => { const b = e.target.closest('[data-stop]'); if (b && !b.disabled) goStop(b.dataset.stop); });
-$('reset').addEventListener('click', () => { clearTimeout(T); clearTimeout(TT); S = fresh(); render(true); });
-$('tog').addEventListener('click', (e) => { const h = $('wrap').classList.toggle('hidenotes'); e.currentTarget.textContent = h ? 'Show notes' : 'Hide notes'; e.currentTarget.setAttribute('aria-pressed', String(!h)); fit(); });
+}
+window.App = { render() { if (!$('dev')) { document.getElementById('app-root').innerHTML = '<div class="dev" id="dev"></div>'; bind(); } render(); }, reset() { clearTimeout(T); clearTimeout(TT); S = fresh(); if ($('dev')) render(true); } };
+}
 
-function fit() {
-  const box = $('devbox'), w = box.clientWidth - 32;
-  const avail = Math.max(420, window.innerHeight - (box.getBoundingClientRect().top + window.scrollY) - 40);
-  const sc = Math.min(w / 940, avail / 1300, 1);
-  $('dev').style.transform = 'translate(' + Math.max(16, Math.round((box.clientWidth - 940 * sc) / 2)) + 'px,16px) scale(' + sc + ')';
-  box.style.height = Math.ceil(1300 * sc + 32) + 'px';
-  if (self !== top && innerWidth < 700) { try { parent.postMessage({ type: 'proto-height', height: $('wrap').offsetTop + $('wrap').offsetHeight + 8 }, '*'); } catch (e) {} }
-}
-const ro = new ResizeObserver(fit);
-ro.observe($('devbox'));
-window.addEventListener('resize', fit);
-if (self !== top) { $('wrap').classList.add('hidenotes'); $('tog').textContent = 'Show notes'; $('tog').setAttribute('aria-pressed', 'false'); }
-addEventListener('message', (e) => { if (e.data && e.data.type === 'dl-theme') document.documentElement.dataset.theme = e.data.dark ? 'dark' : 'light'; });
-try { if (self !== top) parent.postMessage({ type: 'proto-ready' }, '*'); } catch (e) {}
-render(true);
-fit();
-}
-</script>
+  </script>
+
+  <script>
+  (function(){
+    const DIMS={desktop:{width:1308,height:816},tablet:{width:976,height:1390},mobile:{width:403,height:806}};
+    const $=id=>document.getElementById(id);
+    window.PX={bp:'tablet',
+      toast(msg,icon){const t=$('px-toast');t.innerHTML=(icon?'<i class="fa-solid '+icon+' text-emerald-300" aria-hidden="true"></i>':'')+'<span></span>';t.querySelector('span').textContent=msg;t.classList.add('on');clearTimeout(PX._tt);PX._tt=setTimeout(()=>t.classList.remove('on'),2200)},
+      overlay(html){$('app-overlay').innerHTML=html||''},
+      top(){const v=$('px-viewport');if(v)v.scrollTop=0},
+      esc:s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),
+      render(){App.render(PX.bp);requestAnimationFrame(scale)}};
+    const FULL=self===top;
+    if(FULL){document.documentElement.classList.add('px-full');const vw=innerWidth;if(vw<640)PX.bp='mobile';else if(vw<1024&&PX.bp==='desktop')PX.bp='tablet'}
+    function scale(){const stage=$('px-stage'),outer=$('px-scale-outer'),shell=$('px-shell'),host=$('px-host');const d=DIMS[PX.bp];
+      if(FULL){const vw=innerWidth,native=vw<d.width*1.06&&vw>=({desktop:1024,tablet:640,mobile:0})[PX.bp];host.classList.toggle('native',native);
+        if(native){shell.style.transform='';outer.style.width='';outer.style.height='';$('px-zoom').textContent='100%';return}
+        const aw=stage.clientWidth-32,ah=stage.clientHeight-32;const k=Math.max(.2,Math.min(1.5,aw/d.width,ah/d.height));
+        shell.style.transform='scale('+k.toFixed(4)+')';outer.style.width=Math.round(d.width*k)+'px';outer.style.height=Math.round(d.height*k)+'px';
+        $('px-zoom').textContent=Math.abs(k-1)<.01?'100%':(k>1?'Zoom ':'Fit ')+Math.round(k*100)+'%';return}
+      const w=stage.clientWidth||innerWidth;const D=DIMS.desktop;const kd=Math.max(.2,Math.min(1,(w-32)/D.width));const H=d.height*Math.min(1,(w-32)/d.width);
+      const k=Math.min(kd*D.width/d.width,1,H/d.height);const dy=Math.max(0,(H-d.height*k)/2);
+      shell.style.transform='translateY('+dy.toFixed(1)+'px) scale('+k.toFixed(4)+')';outer.style.width=Math.round(d.width*k)+'px';outer.style.height=Math.round(H)+'px';
+      $('px-zoom').textContent=k>=.99?'100%':'Fit '+Math.round(k*100)+'%'}
+    function setBp(bp){PX.bp=bp;$('px-shell').dataset.device=bp;const dk=bp==='desktop';
+      document.querySelectorAll('.px-bp-btn').forEach(b=>{const on=b.dataset.bp===bp;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});
+      ['px-bezel-top','px-chrome','px-stand'].forEach(i=>$(i).classList.toggle('hidden',!dk));
+      $('px-status').classList.toggle('hidden',dk);$('px-status').classList.toggle('flex',!dk);
+      $('px-island').classList.toggle('hidden',bp!=='mobile');$('px-island').classList.toggle('flex',bp==='mobile');
+      $('px-home').classList.toggle('hidden',dk);$('px-home').classList.toggle('flex',!dk);
+      PX.render()}
+    document.querySelectorAll('.px-bp-btn').forEach(b=>b.addEventListener('click',()=>setBp(b.dataset.bp)));
+    $('px-theme').addEventListener('click',()=>{const d=document.documentElement.classList.toggle('dark');const b=$('px-theme');b.setAttribute('aria-label',d?'Switch to light theme':'Switch to dark theme');b.innerHTML=d?'<i class="fa-solid fa-sun text-amber-300" aria-hidden="true"></i>':'<i class="fa-solid fa-moon" aria-hidden="true"></i>'});
+    $('px-reset').addEventListener('click',()=>{PX.overlay('');App.reset();PX.top();PX.render()});
+    if(typeof ResizeObserver!=='undefined'){const ro=new ResizeObserver(scale);ro.observe($('px-stage'));ro.observe($('px-host'))}
+    addEventListener('resize',scale);
+    /* embed helper: transparent inside the case study, report height to the parent page */
+    if(self!==top){$('px-stage').style.minHeight='0';document.body.style.padding='0';document.body.style.background='transparent';document.documentElement.style.background='transparent';let last=0;
+      const post=()=>{const v=Math.ceil($('px-host').getBoundingClientRect().height);if(Math.abs(v-last)>1){last=v;parent.postMessage({type:'proto-height',height:v},'*')}};
+      if(typeof ResizeObserver!=='undefined')new ResizeObserver(post).observe(document.body);addEventListener('load',post);setInterval(post,800)}
+    const start=()=>{setBp(PX.bp);setTimeout(scale,60)};
+    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+  })();
+  </script>
+<script src="../theme-sync.js"></script>
 </body>
 </html>
