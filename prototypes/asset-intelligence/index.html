@@ -494,11 +494,12 @@ function getTab() {
   const outCount = Object.keys(S.parts).length;
   const legend = ['regular', 'damaged', 'missing'].map((k) => { const R = REASONS[k]; return '<span style="display:flex;align-items:center;gap:8px;font-size:15px;font-weight:500"><span style="width:32px;height:32px;border-radius:16px;display:flex;align-items:center;justify-content:center;background:' + R.bg + ';color:' + R.fg + ';border:2px solid ' + R.bd + '">' + ic(R.i, 'width:18px;height:18px') + '</span>' + R.l + '</span>'; }).join('') +
     '<span style="display:flex;align-items:center;gap:8px;font-size:15px;font-weight:500"><span style="width:32px;height:32px;border-radius:16px;border:2px solid #8A8A8A;background:#fff"></span>No changeout selected</span>';
+  const tapSteps = ['regular', 'damaged', 'missing', null].map((k, i) => '<li style="display:flex;align-items:center;gap:10px"><b style="width:28px;height:28px;border-radius:14px;background:#0B2552;color:#fff;font-size:14px;display:flex;align-items:center;justify-content:center;flex:none">' + (i + 1) + '</b>' + (k ? (i + 1) + (i ? ' taps' : ' tap') + ': ' + REASONS[k].l : '4th tap: back to no changeout') + '</li>').join('');
   const tapGuide = ['regular', 'damaged', 'missing', null].map((k, i) => '<span style="display:flex;align-items:center;gap:6px"><b style="width:28px;height:28px;border-radius:14px;background:#0B2552;color:#fff;font-size:14px;display:flex;align-items:center;justify-content:center">' + (i + 1) + '</b>' + (k ? REASONS[k].s : 'Back to default') + '</span>').join('<span aria-hidden="true" style="color:#6B6B6B">→</span>');
   const divider = (label) => '<div style="display:flex;align-items:center;gap:0;margin-top:6px"><span style="flex:1;height:1.5px;background:#BDBDBD"></span><span style="background:#E4E4E4;border-radius:4px;padding:4px 16px;font-size:15px;color:#333">' + label + '</span><span style="flex:1;height:1.5px;background:#BDBDBD"></span></div>';
   const wing = (side) => {
-    const ps = PARTS.filter((p) => p.id.startsWith(side));
-    return '<div style="display:flex;flex-direction:column;gap:6px"><span style="text-align:center;background:#E4E4E4;border-radius:3px;padding:3px;font-size:15px;color:#333">' + (side === 'WL' ? 'Left' : 'Right') + ' wing shrouds</span><div style="border:1.5px solid #ABABAB;border-radius:6px;padding:4px 6px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))">' + ps.map((p) => partBtn(p)).join('') + '</div></div>';
+    const ps = ['Up', 'Mid', 'Low'].map((x) => BY[side + '-' + x]);
+    return '<div style="display:flex;flex-direction:column;gap:6px"><span style="text-align:center;background:#E4E4E4;border-radius:3px;padding:3px;font-size:15px;color:#333">' + (side === 'WL' ? 'Left' : 'Right') + ' wing</span><div style="border:1.5px solid #ABABAB;border-radius:6px;padding:2px 6px;display:flex;flex-direction:column">' + ps.map((p) => partBtn(p)).join('') + '</div><span style="text-align:center;font-size:13px;color:#3E3E3E">Lip end</span></div>';
   };
   const row = (t) => '<div style="display:grid;grid-template-columns:repeat(18,minmax(0,1fr))">' +
     PARTS.filter((p) => p.t === t).map((p, i) => '<div style="grid-column:' + (t === 'center' ? 2 + i * 2 : 1 + i * 2) + ' / span 2">' + partBtn(p) + '</div>').join('') + '</div>';
@@ -551,9 +552,12 @@ function getTab() {
     '<img src="get-scan.jpg" alt="3D point cloud of the bucket teeth with measured lengths" style="width:100%;display:block">' + lens +
     (scanState === 'done' ? '<div style="background:#E3F3E8;border:1.5px solid #1B5E20;border-radius:4px;padding:12px 16px;font-size:16px;display:flex;gap:10px;align-items:center">' + ic('okc', 'color:#1B5E20') + 'New scan processed. Point 4 is 6 mm shorter than last time.</div>' : '') +
     '<span class="lbl" style="font-size:15px">New scan</span>' + scanPanel + '</section>' +
-    '<section class="card"><h3>Outgoing GET</h3><span class="lbl" style="font-size:15px">Reason for changeout</span><div style="display:flex;flex-wrap:wrap;gap:10px 22px">' + legend + '</div>' +
-    '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;font-size:15px;background:#F4F6F9;border-radius:4px;padding:12px 14px"><b style="font-weight:600;margin-right:4px">Tap a part:</b>' + tapGuide + '</div>' +
-    HATCH + '<div style="display:grid;grid-template-columns:minmax(0,1fr) 110px minmax(0,1fr)">' + wing('WL') + '<span></span>' + wing('WR') + '</div>' +
+    '<section class="card"><h3>Outgoing GET</h3>' +
+    HATCH + '<div style="display:grid;grid-template-columns:130px minmax(0,1fr) 130px;gap:16px;align-items:start">' + wing('WL') +
+    '<div style="display:flex;flex-direction:column;gap:14px;background:#F4F6F9;border-radius:6px;padding:16px 18px;align-self:stretch;justify-content:center">' +
+    '<span class="lbl" style="font-size:15px">Reason for changeout</span><div style="display:flex;flex-direction:column;gap:10px">' + legend + '</div>' +
+    '<span style="height:1px;background:#D0D4DA"></span><b style="font-size:15px;font-weight:600">Tap a part to cycle</b><ol style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:15px">' + tapSteps + '</ol></div>' +
+    wing('WR') + '</div>' +
     divider('Center shrouds') + row('center') + divider('Adapters') + row('adapter') + divider('Points') + row('point') +
     '<div style="display:flex;align-items:center;gap:14px;border-top:1px solid #D0D0D0;padding-top:14px"><div aria-live="polite" style="flex:1;display:flex;flex-direction:column"><span class="lbl">Last change</span><b style="font-size:18px;font-weight:600">' + esc(S.last || 'None yet') + '</b></div><span style="font-size:15px">' + outCount + ' parts outgoing</span><button class="btn" type="button" data-a="undo" ' + (S.hist.length ? '' : 'disabled') + ' style="height:72px">' + ic('undo') + 'Undo</button></div></section>' +
     '<section class="card" style="border:2px solid #0A59C2"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><h3>Incoming GET (' + outCount + ')</h3>' + (S.repMode === 'yes' && outCount ? '<span style="font-size:15px">' + declared + ' of ' + outCount + ' declared</span>' : '') + '</div>' + (outCount ? master : '') + incBody + '</section>' +
@@ -587,6 +591,7 @@ function toast(m, undo) { clearTimeout(TT); S.toast = { m, undo }; TT = setTimeo
 function snap() { S.hist = S.hist.concat([{ parts: { ...S.parts }, rep: { ...S.rep }, last: S.last }]).slice(-40); }
 
 function bind() {
+const vp = document.getElementById('px-viewport'); if (vp) vp.addEventListener('scroll', () => { if (vp.scrollTop) vp.scrollTop = 0; });
 $('dev').addEventListener('click', (e) => {
   const b = e.target.closest('[data-a]');
   if (!b || b.disabled || b.tagName === 'INPUT') return;
