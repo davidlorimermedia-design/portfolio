@@ -1137,7 +1137,7 @@ html.px-full #esco-tl-embed-host.native #esco-mobile-statusbar,html.px-full #esc
       ]
     };
 
-    const ESCO_FULL = self === top;
+    const ESCO_QS = new URLSearchParams(location.search), ESCO_FULL = self === top || ESCO_QS.has('full');
     function escoUpdateScale() {
       const stage = document.getElementById('esco-scale-stage');
       const outer = document.getElementById('esco-scale-outer');
@@ -1995,7 +1995,7 @@ html.px-full #esco-tl-embed-host.native #esco-mobile-statusbar,html.px-full #esc
         ro.observe(host);
       }
       window.addEventListener('resize', escoUpdateScale);
-      if (ESCO_FULL) { document.documentElement.classList.add('px-full'); if (innerWidth < 640) escoState.breakpoint = 'mobile'; else if (innerWidth < 1024 && escoState.breakpoint === 'desktop') escoState.breakpoint = 'tablet'; }
+      if (ESCO_FULL) { document.documentElement.classList.add('px-full'); if (ESCO_QS.get('bp')) escoState.breakpoint = ESCO_QS.get('bp'); else if (innerWidth < 640) escoState.breakpoint = 'mobile'; else if (innerWidth < 1024 && escoState.breakpoint === 'desktop') escoState.breakpoint = 'tablet'; }
       escoSetBreakpoint(escoState.breakpoint || 'desktop');
       setTimeout(escoUpdateScale, 60);
     }
@@ -2010,7 +2010,7 @@ html.px-full #esco-tl-embed-host.native #esco-mobile-statusbar,html.px-full #esc
   <script>
     /* Portfolio embed helper: transparent background inside the case study, and report height to the parent page */
     (function(){
-      if (self === top) return;
+      if (self === top || new URLSearchParams(location.search).has('full')) return;
       document.body.style.padding = '0';
       var stg = document.getElementById('esco-scale-stage'); if (stg) stg.style.minHeight = '0';
       document.body.style.background = 'transparent';

@@ -298,8 +298,8 @@ window.App = {
       top(){const v=$('px-viewport');if(v)v.scrollTop=0},
       esc:s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),
       render(){App.render(PX.bp);requestAnimationFrame(scale)}};
-    const FULL=self===top;
-    if(FULL){document.documentElement.classList.add('px-full');const vw=innerWidth;if(vw<640)PX.bp='mobile';else if(vw<1024&&PX.bp==='desktop')PX.bp='tablet'}
+    const QS=new URLSearchParams(location.search),FULL=self===top||QS.has('full');
+    if(FULL){document.documentElement.classList.add('px-full');const vw=innerWidth,can=!!document.querySelector('.px-bp-btn');if(QS.get('bp')&&can)PX.bp=QS.get('bp');else if(can){if(vw<640)PX.bp='mobile';else if(vw<1024&&PX.bp==='desktop')PX.bp='tablet'}}
     function scale(){const stage=$('px-stage'),outer=$('px-scale-outer'),shell=$('px-shell'),host=$('px-host');const d=DIMS[PX.bp];
       if(FULL){const vw=innerWidth,native=vw<d.width*1.06&&vw>=({desktop:1024,tablet:640,mobile:0})[PX.bp];host.classList.toggle('native',native);
         if(native){shell.style.transform='';outer.style.width='';outer.style.height='';$('px-zoom').textContent='100%';return}
@@ -323,7 +323,7 @@ window.App = {
     if(typeof ResizeObserver!=='undefined'){const ro=new ResizeObserver(scale);ro.observe($('px-stage'));ro.observe($('px-host'))}
     addEventListener('resize',scale);
     /* embed helper: transparent inside the case study, report height to the parent page */
-    if(self!==top){$('px-stage').style.minHeight='0';document.body.style.padding='0';document.body.style.background='transparent';document.documentElement.style.background='transparent';let last=0;
+    if(self!==top&&!QS.has('full')){$('px-stage').style.minHeight='0';document.body.style.padding='0';document.body.style.background='transparent';document.documentElement.style.background='transparent';let last=0;
       const post=()=>{const v=Math.ceil($('px-host').getBoundingClientRect().height);if(Math.abs(v-last)>1){last=v;parent.postMessage({type:'proto-height',height:v},'*')}};
       if(typeof ResizeObserver!=='undefined')new ResizeObserver(post).observe(document.body);addEventListener('load',post);setInterval(post,800)}
     const start=()=>{setBp(PX.bp);setTimeout(scale,60)};
