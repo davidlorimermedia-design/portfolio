@@ -260,8 +260,12 @@ makeBook(document.getElementById('hx'),{cover:'<p class="ck">A small book</p><h2
 .csc.tx .md{display:grid;place-items:center;background:var(--cobalt);color:var(--oncobalt)}
 .csc.tx .md b{font-size:clamp(40px,4vw,60px);font-weight:500;letter-spacing:-.05em;line-height:.9;text-align:center}
 .csc.tx .md small{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-top:10px;opacity:.8;font-weight:500}
+.csc .md{aspect-ratio:4/3.3;background:var(--mdbg,var(--bg))}
+.csc .md img:not(.ui){mix-blend-mode:multiply;filter:grayscale(1) brightness(1.2) contrast(1.2);inset:auto;left:-14%;top:8%;width:96%;height:84%;object-fit:cover;object-position:50% 40%}
+.csc .md img.ui{width:62%;inset:auto 0 0 auto;border:0;border-radius:8px 0 0 0;box-shadow:-12px -12px 36px -14px rgba(0,0,0,.4)}
+.csc .md .sw{display:none}
 @media(max-width:1000px){.csg{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.csg{grid-template-columns:1fr}.csc .md{aspect-ratio:16/10}}
+@media(max-width:560px){.csg{grid-template-columns:1fr}}
 dialog{border:0;border-radius:8px;padding:0;max-width:min(720px,calc(100vw - 32px));width:100%;background:var(--paper);color:var(--ink)}
 dialog::backdrop{background:rgba(10,10,9,.6)}
 .dlg-tile{aspect-ratio:16/8;display:grid;place-items:center;font-size:clamp(40px,8vw,80px);font-weight:500;letter-spacing:-.05em}
@@ -273,10 +277,10 @@ dialog::backdrop{background:rgba(10,10,9,.6)}
   <div class="wrap">
     <div class="cs-h"><div><h2 id="idxTitle">Case studies</h2><p class="lede">Mining, energy, pensions and drinks: the problems change, the approach holds.</p></div></div>
     <div class="csg">
-      <a class="csc" href="weir.html" style="--c:var(--signal);--onc:var(--onsignal);--bg:#F1F1F1"><div class="md"><img src="img/pump/d/p093.webp" alt="" loading="lazy" style="object-position:50% 30%"><img class="ui" src="img/thumb/weir.webp" alt="" loading="lazy" width="640" height="400"><span class="yr">2024–now</span><span class="sw"></span></div><div class="bd"><p class="cl"><i></i>The Weir Group</p><h3>Industrial field apps and the DLS design system</h3><p class="go"><span>Read case study</span><span aria-hidden="true">→</span></p></div></a>
-      <a class="csc" href="totalenergies.html" style="--c:var(--cobalt);--onc:var(--oncobalt);--bg:#F7F7F7"><div class="md"><img src="img/rig/d/r093.webp" alt="" loading="lazy"><img class="ui" src="img/thumb/te.webp" alt="" loading="lazy" width="640" height="400"><span class="yr">2023</span><span class="sw"></span></div><div class="bd"><p class="cl"><i></i>TotalEnergies</p><h3>Atomic MUI design system and offshore field reporting</h3><p class="go"><span>Read case study</span><span aria-hidden="true">→</span></p></div></a>
-      <a class="csc" href="royal-london.html" style="--c:var(--coral-ink);--onc:var(--onsignal);--bg:#E3E3E2"><div class="md"><img src="img/piggy/d/f093.webp" alt="" loading="lazy"><img class="ui" src="img/thumb/rl.webp" alt="" loading="lazy" width="640" height="400"><span class="yr">2023</span><span class="sw"></span></div><div class="bd"><p class="cl"><i></i>Royal London</p><h3>Customer journey architecture and opportunity scoring</h3><p class="go"><span>Read case study</span><span aria-hidden="true">→</span></p></div></a>
-      <a class="csc" href="diageo.html" style="--c:var(--signal);--onc:var(--onsignal);--bg:#E4E5E4"><div class="md"><img src="img/glass/d/f093.webp" alt="" loading="lazy"><img class="ui" src="img/thumb/diageo.webp" alt="" loading="lazy" width="640" height="400"><span class="yr">2022–23</span><span class="sw"></span></div><div class="bd"><p class="cl"><i></i>Diageo</p><h3>From brand work to a Contentful learning pathway</h3><p class="go"><span>Read case study</span><span aria-hidden="true">→</span></p></div></a>
+      <a class="csc" href="weir.html" style="--mdbg:#C8E62E;--c:var(--signal);--onc:var(--onsignal);--bg:#F1F1F1"><div class="md"><img src="img/pump/d/p093.webp" alt="" loading="lazy" style="object-position:50% 30%"><img class="ui" src="img/thumb/weir.webp" alt="" loading="lazy" width="640" height="400"><span class="yr">2024–now</span><span class="sw"></span></div><div class="bd"><p class="cl"><i></i>The Weir Group</p><h3>Industrial field apps and the DLS design system</h3><p class="go"><span>Read case study</span><span aria-hidden="true">→</span></p></div></a>
+      <a class="csc" href="totalenergies.html" style="--mdbg:#2346F5;--c:var(--cobalt);--onc:var(--oncobalt);--bg:#F7F7F7"><div class="md"><img src="img/rig/d/r093.webp" alt="" loading="lazy"><img class="ui" src="img/thumb/te.webp" alt="" loading="lazy" width="640" height="400"><span class="yr">2023</span><span class="sw"></span></div><div class="bd"><p class="cl"><i></i>TotalEnergies</p><h3>Atomic MUI design system and offshore field reporting</h3><p class="go"><span>Read case study</span><span aria-hidden="true">→</span></p></div></a>
+      <a class="csc" href="royal-london.html" style="--mdbg:#FF5B37;--c:var(--coral-ink);--onc:var(--onsignal);--bg:#E3E3E2"><div class="md"><img src="img/piggy/d/f093.webp" alt="" loading="lazy"><img class="ui" src="img/thumb/rl.webp" alt="" loading="lazy" width="640" height="400"><span class="yr">2023</span><span class="sw"></span></div><div class="bd"><p class="cl"><i></i>Royal London</p><h3>Customer journey architecture and opportunity scoring</h3><p class="go"><span>Read case study</span><span aria-hidden="true">→</span></p></div></a>
+      <a class="csc" href="diageo.html" style="--mdbg:#7891FF;--c:#5D74F0;--onc:#fff;--bg:#E4E5E4"><div class="md"><img src="img/glass/d/f093.webp" alt="" loading="lazy"><img class="ui" src="img/thumb/diageo.webp" alt="" loading="lazy" width="640" height="400"><span class="yr">2022–23</span><span class="sw"></span></div><div class="bd"><p class="cl"><i></i>Diageo</p><h3>From brand work to a Contentful learning pathway</h3><p class="go"><span>Read case study</span><span aria-hidden="true">→</span></p></div></a>
       
     </div>
   </div>
@@ -287,8 +291,8 @@ dialog::backdrop{background:rgba(10,10,9,.6)}
 <style>
 .kw{background:var(--orange);color:var(--onpop)}
 .kw-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
-.kw-nav{display:flex;gap:10px}.kw-nav button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--onpop);background:none;color:var(--onpop);font-size:20px;cursor:pointer}
-.kw-nav button:hover{background:var(--onpop);color:var(--orange)}
+.kw-nav{display:flex;gap:12px;align-items:center}.kw-nav button{width:48px;height:48px;display:grid;place-items:center;padding:0;border-radius:50%;border:0;background:var(--onpop);color:var(--orange);cursor:pointer;transition:transform .15s,opacity .2s}.kw-nav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.kw-nav .kw-prev svg{transform:scaleX(-1)}.kw-nav button:disabled{opacity:.3;cursor:default}.kw-ct{font-size:15px;font-variant-numeric:tabular-nums;min-width:3.2em;text-align:center}
+.kw-nav button:not(:disabled):hover{transform:scale(1.06)}
 .quotes{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:40px;padding-bottom:12px;scrollbar-width:none}
 .quotes::-webkit-scrollbar{display:none}
 .q{flex:0 0 min(640px,86%);scroll-snap-align:start;display:flex;flex-direction:column;justify-content:space-between;gap:32px;border-top:1.5px solid var(--onpop);padding-top:24px}
@@ -299,7 +303,7 @@ dialog::backdrop{background:rgba(10,10,9,.6)}
 </style>
 <section class="kw band" id="kind-words" aria-labelledby="kwTitle">
   <div class="wrap">
-    <div class="kw-head"><h2 id="kwTitle">What colleagues say</h2><div class="kw-nav"><button type="button" id="qPrev" aria-label="Previous quote">←</button><button type="button" id="qNext" aria-label="Next quote">→</button></div></div>
+    <div class="kw-head"><h2 id="kwTitle">What colleagues say</h2><div class="kw-nav"><button type="button" id="qPrev" class="kw-prev" aria-label="Previous quote"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><span class="kw-ct" id="qCt" aria-live="polite">1 / 4</span><button type="button" id="qNext" aria-label="Next quote"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>
     <div class="quotes" id="quotes" tabindex="0" aria-label="Testimonials, scroll sideways"></div>
   </div>
 </section>
@@ -433,6 +437,7 @@ const qs=$('#quotes');
 qs.innerHTML=Q.map(x=>'<figure class="q" style="margin:0"><blockquote>“'+esc(x.q)+'”</blockquote><footer><span class="av" aria-hidden="true">'+x.n.split(' ').map(w=>w[0]).join('')+'</span><span><b>'+esc(x.n)+'</b>'+esc(x.r)+'</span></footer></figure>').join('');
 const step=d=>{const w=qs.firstElementChild.getBoundingClientRect().width+24;qs.scrollBy({left:d*w,behavior:RM?'auto':'smooth'})};
 $('#qPrev').addEventListener('click',()=>step(-1));$('#qNext').addEventListener('click',()=>step(1));
+const qUpd=()=>{const w=qs.firstElementChild.getBoundingClientRect().width+24,mx=qs.scrollWidth-qs.clientWidth;const i=mx<=2?0:Math.round(qs.scrollLeft/w);const last=qs.scrollLeft>=mx-2;$('#qPrev').disabled=qs.scrollLeft<=2;$('#qNext').disabled=last;$('#qCt').textContent=(last?Q.length:Math.min(i+1,Q.length))+' / '+Q.length};qs.addEventListener('scroll',()=>requestAnimationFrame(qUpd),{passive:true});addEventListener('resize',qUpd);qUpd();
 qs.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
 
 /* ---------- contact ---------- */
