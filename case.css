@@ -653,7 +653,6 @@ html.gated .gate{visibility:hidden}
 .pslot.poster+.pj-tools{display:none}
 /* mobile: fewer screens to scroll */
 @media(max-width:760px){
- .scrubbing .scrub{height:112vh}
  .ld-pr,.now,.fzs,.dl-list,.dg-steps,.dg-fmt{display:flex!important;grid-template-columns:none!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px!important;margin-left:calc(var(--pad,20px)*-1)!important;margin-right:calc(var(--pad,20px)*-1)!important;padding:0 var(--pad,20px) 12px!important;scroll-padding:0 var(--pad,20px);scrollbar-width:none;overscroll-behavior-x:contain}
  .ld-pr::-webkit-scrollbar,.now::-webkit-scrollbar,.fzs::-webkit-scrollbar,.dl-list::-webkit-scrollbar,.dg-steps::-webkit-scrollbar,.dg-fmt::-webkit-scrollbar{display:none}
  .ld-pr>*,.now>*,.fzs>*,.dg-steps>*,.dg-fmt>*{flex:0 0 78%;scroll-snap-align:start}
@@ -719,3 +718,44 @@ details.pj-acc>summary h4{margin:0}
  .tset .dx-b .dx-vid{margin-bottom:12px}
 }
 @media(max-width:760px){.tset .dx-notes h4{border-top:0;padding-top:0;margin:0}.tset .dx-notes p{padding-bottom:14px}}
+
+/* TotalEnergies mobile slide order matches Weir: title, text sections, then media */
+.dx-mres{display:none}
+@media(max-width:760px){
+ .tset .dx{display:flex!important;flex-direction:column}
+ .tset .dx-h{order:1}
+ .tset .dx-h .dx-res{display:none}
+ .tset .dx-b{display:contents!important}
+ .tset .dx-notes{order:2;margin-top:12px}
+ .tset .dx-mres{display:block}
+ .tset .dx-m{order:3;margin-top:16px}
+ .tset .dx-b>.dx-vid{order:4;margin-top:12px}
+}
+/* calmer, editorial carousel styling */
+.tset-bar{gap:22px;padding-bottom:0;border-bottom:1px solid var(--line)}
+.tset-bar [role=tab]{min-height:48px;padding:10px 0 12px;border:0!important;border-radius:0;background:none!important;color:var(--ink2)!important;font-size:15px;gap:6px;box-shadow:none}
+.tset-bar [role=tab] span{font-size:11px;font-weight:500;color:var(--ink2);transform:translateY(-5px)}
+.tset-bar [role=tab]:hover{color:var(--ink)!important}
+.tset-bar [role=tab][aria-selected=true]{color:var(--ink)!important;font-weight:600;box-shadow:inset 0 -2px 0 var(--ink)}
+.tset-bar [role=tab][aria-selected=true] span{color:var(--ink)}
+.tset-nx button{background:none;color:var(--ink);border:1px solid var(--ink);padding:9px 18px}
+.tset-nx button:hover{background:var(--ink);color:var(--paper)}
+@media(max-width:760px){
+ .tset-bar{gap:18px;margin-bottom:0;padding-bottom:0}
+ .tset-ctl{border-top:0;padding:14px 0 14px}
+ .tset-ctl button{width:40px;height:40px;background:none;color:var(--ink);border:1px solid var(--line)}
+ .tset-ctl button:not(:disabled):active{background:var(--paper2)}
+ .tset-ctl svg{width:16px;height:16px;stroke-width:1.75}
+ .tset-ct{flex:1;font-size:12px;color:var(--ink2);font-weight:500;letter-spacing:.04em;text-transform:uppercase}
+ .tset-ct b{font-size:16px;font-weight:600;letter-spacing:-.01em;text-transform:none;color:var(--ink);margin-top:2px}
+ .tset-hint{display:none}
+ .tset-p.on>.pj,.tset-p.on>.dx{box-shadow:none!important;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+ .tset-p:not(.on){opacity:.4;transform:none}
+ /* smaller, quieter accordion indicator */
+ details.pj-acc>summary::after{width:22px;height:22px;border:0;border-radius:50%;transform:none;background:var(--paper2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23101518' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 10l4 4 4-4'/%3E%3C/svg%3E") center/14px no-repeat;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+ details.pj-acc[open]>summary::after{transform:rotate(180deg)}
+ .tset details.pj-acc>summary{min-height:48px}
+}
+@media(max-width:760px) and (prefers-color-scheme:dark){details.pj-acc>summary::after{filter:invert(1)}}
+:root[data-theme=dark] details.pj-acc>summary::after{filter:invert(1)}
+:root[data-theme=light] details.pj-acc>summary::after{filter:none}
