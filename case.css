@@ -546,18 +546,17 @@ html.gated .gate{visibility:hidden}
 .dgc-th i{position:absolute;inset:auto 6px 6px auto;font-style:normal;font-size:11px;color:#fff;background:rgba(0,0,0,.55);border-radius:999px;padding:2px 6px}
 @media(max-width:900px){.dgc .dgc-hd,.dgc-p{grid-template-columns:1fr}.dgc-bar{flex-direction:column;align-items:stretch}.dgc-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.dgc-tabs button{flex:none}.dgc-ctl{justify-content:space-between}}
 .dl-tx .dl-out{margin:16px 0 12px;grid-template-columns:1fr;font-size:17px}
-/* result data visuals */
-.ld-res p,.dx-h .dx-res p{margin:0}
-.vz{margin:16px 0 0;font-size:14px;letter-spacing:0;line-height:1.3;max-width:460px}
-.vz figcaption{color:var(--ink2);margin-bottom:10px;font-size:14px}
-.vz-r{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3.5em;gap:12px;align-items:center;margin-top:8px}
-.vz-n{color:var(--ink2)}
-.vz-r b{font-weight:600;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
-.vz-t{height:12px;background:color-mix(in srgb,var(--ink) 8%,transparent);border-radius:2px;overflow:hidden}
-.vz-t i{display:block;height:100%;background:var(--ink)}
-.vz-r:last-child .vz-t i{background:var(--pop-ink,var(--ink))}
-.vz-u{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:20px}
-.vz-u i{width:20px;height:20px;border-radius:4px;background:var(--pop-ink,var(--ink))}
-.vz-u em{font-style:normal;color:var(--ink2);font-size:13px}
-.vz-cnt{grid-template-columns:minmax(0,1fr) 3.5em}
-.pj-res .vz-r{grid-template-columns:6em minmax(0,1fr) 3em}
+/* animated key-fact visuals */
+.stats .sv{width:52px;height:52px;margin-bottom:16px}
+.stats .sv svg{width:100%;height:100%;overflow:visible;display:block}
+.stats .sv:not(.sv-i) svg{transform:rotate(-90deg)}
+.stats .sv circle{fill:none;stroke-width:3.5}
+.stats .sv .sv-tr{stroke:currentColor;opacity:.2}
+.stats .sv .sv-a{stroke:currentColor;stroke-linecap:butt}
+.stats .sv-i path{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.stats .sv-i{width:44px;height:44px;margin-bottom:24px}
+.stats.ready .sv-a{stroke-dasharray:0 999!important}
+.stats.ready .sv-i path{stroke-dasharray:1;stroke-dashoffset:1}
+.stats.ready.in .sv-a{stroke-dasharray:var(--len) 999!important;transition:stroke-dasharray .9s cubic-bezier(.3,.7,.2,1) var(--d,0s)}
+.stats.ready.in .sv-i path{stroke-dashoffset:0;transition:stroke-dashoffset 1.1s ease-out .1s}
+@media (prefers-reduced-motion:reduce){.stats .sv *{transition:none!important}}
