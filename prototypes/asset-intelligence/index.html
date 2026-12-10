@@ -1,440 +1,641 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://images.pexels.com; media-src 'self'; frame-src 'self'; connect-src 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WEIR ESCO Asset Intelligence — Interactive Prototype</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../vendor/fontawesome/css/all.min.css">
-  <link rel="stylesheet" href="tw.css">
-  <style>
-    :root { --bg-canvas:#F5F8F6; --glass-surface-bg:#FFFFFF; --glass-elevated-bg:#F5F8F6; --bg-subtle:#E8EFEA; --bg-subtle-hover:#D4E4DC; --text-primary:#061310; --text-secondary:#13352C; --text-accent:#044E39; --accent-green:#044E39; --glass-border-outer:rgba(14,56,46,.14); --glass-border-strong:rgba(4,78,57,.42); --glass-specular-highlight:0 0 0 0 transparent; --shadow-surface:0 14px 36px -8px rgba(12,35,29,.12),0 4px 12px -2px rgba(12,35,29,.05); }
-    html.dark { --bg-canvas:#05110E; --glass-surface-bg:rgba(12,35,29,.72); --glass-elevated-bg:rgba(16,46,39,.62); --bg-subtle:rgba(52,211,153,.16); --bg-subtle-hover:rgba(52,211,153,.28); --text-primary:#FFFFFF; --text-secondary:#DAF0E7; --text-accent:#6EE7B7; --accent-green:#34D399; --glass-border-outer:rgba(52,211,153,.25); --glass-border-strong:rgba(110,231,183,.52); --glass-specular-highlight:inset 0 1px 0 rgba(110,231,183,.24),inset 0 0 0 1px rgba(52,211,153,.10); --shadow-surface:0 24px 52px -12px rgba(0,0,0,.65),0 8px 20px -4px rgba(0,0,0,.4); }
-    * { box-sizing:border-box; }
-    body { margin:0; min-height:100vh; background-color:var(--bg-canvas); color:var(--text-primary); font-family:'Plus Jakarta Sans',sans-serif; transition:background-color .3s ease,color .3s ease; }
-    .text-semantic-primary{color:var(--text-primary)} .bg-semantic-accent{background-color:var(--accent-green)}
-    .semantic-badge{background-color:var(--bg-subtle);color:var(--text-accent);border-color:var(--glass-border-outer);backdrop-filter:blur(10px)}
-    .glass-showcase-btn{background-color:var(--bg-subtle);color:var(--text-accent);border:1px solid var(--glass-border-outer);transition:background-color .18s ease,border-color .18s ease,transform .14s cubic-bezier(.16,1,.3,1),box-shadow .18s ease}
-    .glass-showcase-btn:hover{background-color:var(--bg-subtle-hover);border-color:var(--glass-border-strong);transform:translateY(-1px);box-shadow:0 4px 12px -2px rgba(6,19,16,.14)}
-    .glass-showcase-btn:active{transform:scale(.95) translateY(0);box-shadow:inset 0 2px 4px rgba(6,19,16,.18)}
-    .glass-showcase-btn:focus-visible{outline:2px solid #34D399;outline-offset:2px}
-    #px-host{display:block;width:100%;font-family:'Plus Jakarta Sans',sans-serif;background-color:var(--glass-surface-bg);border-color:var(--glass-border-outer);backdrop-filter:blur(22px) saturate(165%);-webkit-backdrop-filter:blur(22px) saturate(165%);box-shadow:var(--shadow-surface),var(--glass-specular-highlight)}
-    #px-host .px-toolbar{background-color:var(--glass-elevated-bg);border-bottom:1px solid var(--glass-border-outer)}
-    #px-host .px-bp-group{background-color:var(--bg-subtle);border:1px solid var(--glass-border-outer)}
-    #px-host .px-bp-btn{color:var(--text-secondary);transition:background-color .18s ease,color .18s ease,transform .14s cubic-bezier(.16,1,.3,1),box-shadow .18s ease}
-    #px-host .px-bp-btn:hover:not(.active){color:var(--text-accent);background-color:rgba(16,185,129,.12)}
-    #px-host .px-bp-btn:active{transform:scale(.95)}
-    #px-host .px-bp-btn:focus-visible{outline:2px solid #34D399;outline-offset:1px}
-    #px-host .px-bp-btn.active{background-color:#044E39;color:#FFFFFF;box-shadow:0 2px 8px rgba(6,19,16,.22)}
-    html.dark #px-host .px-bp-btn.active{background-color:#34D399;color:#061310;box-shadow:0 2px 10px rgba(52,211,153,.32)}
-    #px-host .px-stage{display:flex;justify-content:center;align-items:flex-start;width:100%;min-height:520px;background:radial-gradient(circle at 50% 20%,rgba(16,185,129,.08) 0%,rgba(232,239,234,.72) 100%)}
-    html.dark #px-host .px-stage{background:radial-gradient(circle at 50% 20%,rgba(52,211,153,.12) 0%,rgba(6,19,16,.92) 100%)}
-    #px-scale-outer{position:relative;display:flex;justify-content:center;align-items:flex-start;flex:0 0 auto}
-    #px-host .device-shell{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;display:flex;flex-direction:column;flex:0 0 auto;transition:width .25s cubic-bezier(.16,1,.3,1),height .25s cubic-bezier(.16,1,.3,1),border-radius .25s ease;box-shadow:0 26px 60px -12px rgba(6,19,16,.44),0 0 0 1.5px rgba(52,211,153,.26);transform-origin:top center;will-change:transform}
-    #px-host .device-shell[data-device="desktop"]{width:1308px;height:816px;border-radius:20px;padding:14px 14px 0 14px;background:linear-gradient(180deg,#163B32 0%,#0C231D 100%)}
-    #px-host .device-shell[data-device="tablet"]{width:804px;height:810px;border-radius:36px;padding:18px;background:linear-gradient(145deg,#163B32 0%,#061310 100%)}
-    #px-host .device-shell[data-device="mobile"]{width:403px;height:806px;border-radius:44px;padding:14px;background:linear-gradient(145deg,#1D493E 0%,#061310 100%)}
-    #px-glass{width:100%;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow:hidden;background-color:#F4F6F8}
-    #px-host .device-shell[data-device="desktop"] #px-glass{border-radius:10px 10px 0 0}
-    #px-host .device-shell[data-device="tablet"] #px-glass{border-radius:20px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
-    #px-host .device-shell[data-device="mobile"] #px-glass{border-radius:30px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
-    #px-screen{width:100%;flex:1 1 0;min-height:0}
-    #px-viewport{height:100%;scrollbar-width:thin;scrollbar-color:rgba(14,56,46,.25) transparent}
-    #px-viewport::-webkit-scrollbar{width:6px} #px-viewport::-webkit-scrollbar-thumb{background-color:rgba(14,56,46,.25);border-radius:9999px}
-    #px-screen button:focus-visible,#px-screen [tabindex]:focus-visible,#px-screen input:focus-visible,#px-screen select:focus-visible,#px-screen textarea:focus-visible{outline:2px solid #004289;outline-offset:2px}
-    /* shared in-app interaction styles (same as Resource Centre) */
-    .app-card{transition:transform .22s cubic-bezier(.16,1,.3,1),box-shadow .22s ease,border-color .22s ease,background-color .18s ease}
-    .app-card:hover{transform:translateY(-3px);border-color:rgba(0,66,137,.45);box-shadow:0 12px 24px -8px rgba(0,42,92,.16),0 4px 10px -2px rgba(0,0,0,.05)}
-    .app-card:active{transform:translateY(0) scale(.985);background-color:#F8FAFC;border-color:#004289}
-    .app-row{transition:transform .18s cubic-bezier(.16,1,.3,1),box-shadow .18s ease,border-color .18s ease,background-color .18s ease}
-    .app-row:hover{transform:translateX(3px);background-color:#F0F6FC;border-color:rgba(0,66,137,.42);box-shadow:0 6px 16px -6px rgba(0,42,92,.14)}
-    .app-row:active{transform:translateX(1px) scale(.988);background-color:#E1EEF9;border-color:#004289}
-    .btn-primary{background-color:#004289;color:#fff;transition:background-color .16s ease,transform .14s cubic-bezier(.16,1,.3,1),box-shadow .16s ease}
-    .btn-primary:hover:not(:disabled){background-color:#00336B;transform:translateY(-1px);box-shadow:0 6px 14px -4px rgba(0,66,137,.42)}
-    .btn-primary:active:not(:disabled){background-color:#00234A;transform:scale(.97);box-shadow:inset 0 2px 4px rgba(0,0,0,.25)}
-    .btn-secondary{background-color:#fff;color:#374151;border:1px solid #D1D5DB;transition:background-color .16s ease,border-color .16s ease,color .16s ease,transform .14s cubic-bezier(.16,1,.3,1)}
-    .btn-secondary:hover:not(:disabled){background-color:#F3F4F6;border-color:#9CA3AF;color:#111827;transform:translateY(-1px)}
-    .btn-secondary:active:not(:disabled){background-color:#E5E7EB;border-color:#6B7280;transform:scale(.97)}
-    .pill{transition:background-color .16s ease,border-color .16s ease,color .16s ease,transform .14s cubic-bezier(.16,1,.3,1),box-shadow .16s ease}
-    .pill:hover{transform:translateY(-1px);box-shadow:0 3px 8px -2px rgba(0,0,0,.12)} .pill:active{transform:scale(.95)}
-    @keyframes slideInRight{from{transform:translateX(100%);opacity:.6}to{transform:translateX(0);opacity:1}}
-    @keyframes slideInUp{from{transform:translateY(100%);opacity:.6}to{transform:translateY(0);opacity:1}}
-    @keyframes fadeIn{from{opacity:0}to{opacity:1}}
-    .sheet-right{animation:slideInRight .28s cubic-bezier(.16,1,.3,1) forwards} .sheet-bottom{animation:slideInUp .28s cubic-bezier(.16,1,.3,1) forwards} .fade-in{animation:fadeIn .2s ease forwards}
-    .tabular-nums{font-variant-numeric:tabular-nums}
-    .toast{position:absolute;left:50%;bottom:22px;transform:translate(-50%,140%);opacity:0;pointer-events:none;transition:transform .3s cubic-bezier(.16,1,.3,1),opacity .2s;z-index:70}
-    .toast.on{transform:translate(-50%,0);opacity:1}
-    html.px-full,html.px-full body{height:100%}
-    html.px-full body{padding:0!important;display:block!important}
-    html.px-full #px-host{max-width:none;width:100%;height:100vh;height:100dvh;display:flex;flex-direction:column;border-radius:0!important;border:0;box-shadow:none}
-    html.px-full #px-host .px-stage{flex:1 1 auto;min-height:0;padding:16px;align-items:center;overflow:hidden}
-    html.px-full #px-host.native .px-stage{padding:0}
-    html.px-full #px-host.native #px-scale-outer{width:100%!important;height:100%!important}
-    html.px-full #px-host.native .device-shell{width:100%!important;height:100%!important;padding:0!important;border-radius:0!important;box-shadow:none!important;transform:none!important;transition:none}
-    html.px-full #px-host.native #px-glass{border-radius:0!important;box-shadow:none!important}
-    html.px-full #px-host.native #px-status,html.px-full #px-host.native #px-home,html.px-full #px-host.native #px-bezel-top,html.px-full #px-host.native #px-stand,html.px-full #px-host.native #px-chrome{display:none!important}
-    @media(max-width:640px){html.px-full #px-host .px-toolbar{padding:8px 10px;gap:8px}html.px-full #px-host .px-toolbar .font-mono.uppercase,html.px-full #px-zoom,html.px-full #px-reset span{display:none}html.px-full #px-host .px-toolbar{flex-wrap:nowrap}html.px-full #px-host .px-toolbar>div:first-child{display:none}}
-    
-  </style>
-  <link rel="stylesheet" href="../site-frame.css">
+<title>Weir Asset Intelligence: inspection prototype for PPE</title>
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="An interactive tablet prototype of the ground engaging tools (GET) inspection for a mining shovel bucket, adapted for use with gloves and safety gear. Answer GET questions, record or upload a 3D tooth scan, tap parts on a bucket diagram to declare outgoing GET and choose incoming replacements. Navy-branded portrait tablet beside notes explaining each change made for PPE.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: practical design review for a product team
+   IDEA: the field tablet on a review desk, with notes on what changed for gloves
+   PICTURE: the working prototype itself in a rugged tablet frame
+   COLOUR and TYPE: Weir navy to blue, primary blue buttons, green / amber / red for status; Poppins
+   LAYOUT: top bar with tour stops, tablet on the left, notes on the right, stacked below 1000px */
+:root{color-scheme:light dark;--bg:light-dark(#D5D9DF,#12161C);--panel:light-dark(#FFFFFF,#1C222A);--ink:light-dark(#0F1A2A,#E9ECF0);--muted:light-dark(#4A5563,#AAB2BD);--line:light-dark(#C9CED6,#313944)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Poppins,system-ui,sans-serif;overflow-x:clip}
+button,input,textarea{font-family:inherit}button{cursor:pointer;touch-action:manipulation}button:disabled{cursor:default}
+:focus-visible{outline:3px solid #F2B705;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
 </head>
-<body class="p-3 sm:p-6 md:p-8 flex flex-col items-center justify-start">
-  <div aria-hidden="true" class="hidden dark:block fixed inset-0 pointer-events-none overflow-hidden z-0">
-    <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-mint-500/15 blur-3xl"></div>
-    <div class="absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-emerald-500/15 blur-3xl"></div>
-  </div>
-  <div id="px-host" class="relative z-10 w-full max-w-6xl rounded-3xl overflow-hidden border select-none">
-    <div class="px-toolbar px-4 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-2.5 shrink-0">
-      <div class="flex items-center gap-2">
-        <span class="w-2 h-2 rounded-full bg-semantic-accent animate-pulse" aria-hidden="true"></span>
-        <span class="text-[11px] font-mono font-extrabold uppercase tracking-wider text-semantic-primary">Interactive Prototype</span>
-        <span id="px-zoom" class="semantic-badge px-2.5 py-0.5 rounded-full border text-[10px] font-mono font-bold">Fit 100%</span>
-      </div>
-      <div role="group" aria-label="Switch prototype device breakpoint" class="px-bp-group p-1 rounded-full flex items-center gap-1">
-        <button type="button" data-bp="desktop" aria-pressed="false" class="px-bp-btn px-3 py-1 rounded-full text-[11px] font-bold flex items-center gap-1.5 cursor-pointer"><i class="fa-solid fa-desktop text-[10px]" aria-hidden="true"></i><span>Desktop</span></button>
-        <button type="button" data-bp="tablet" aria-pressed="false" class="px-bp-btn px-3 py-1 rounded-full text-[11px] font-bold flex items-center gap-1.5 cursor-pointer"><i class="fa-solid fa-tablet-screen-button text-[10px]" aria-hidden="true"></i><span>Tablet</span></button>
-        <button type="button" data-bp="mobile" aria-pressed="false" class="px-bp-btn px-3 py-1 rounded-full text-[11px] font-bold flex items-center gap-1.5 cursor-pointer"><i class="fa-solid fa-mobile-screen-button text-[10px]" aria-hidden="true"></i><span>Mobile</span></button>
-      </div>
-      <div class="flex items-center gap-2">
-        <button type="button" id="px-theme" aria-label="Switch to dark theme" class="glass-showcase-btn w-7 h-7 rounded-full flex items-center justify-center text-[11px] cursor-pointer" title="Toggle Light / Dark Portfolio Frame"><i class="fa-solid fa-moon" aria-hidden="true"></i></button>
-        <button type="button" id="px-reset" class="glass-showcase-btn px-3 py-1 rounded-full text-[11px] font-bold flex items-center gap-1.5 cursor-pointer" title="Reset prototype"><i class="fa-solid fa-rotate-left text-[10px]" aria-hidden="true"></i><span>Reset</span></button>
-      </div>
-    </div>
-    <div id="px-stage" class="px-stage relative w-full p-4 sm:p-6">
-      <div id="px-scale-outer">
-        <div id="px-shell" class="device-shell" data-device="desktop">
-          <div id="px-bezel-top" class="shrink-0 flex items-center justify-center pb-2"><span class="w-2 h-2 rounded-full bg-emerald-400/50 border border-white/20"></span></div>
-          <div id="px-glass">
-            <div id="px-chrome" class="shrink-0 bg-[#0B1F1A] px-3.5 py-2 flex items-center justify-between border-b border-white/10">
-              <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-400/80"></span><span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span><span class="w-2.5 h-2.5 rounded-full bg-emerald-400/80"></span></div>
-              <div class="px-4 py-1 rounded-md bg-white/10 text-[11px] font-mono text-emerald-100/90 flex items-center gap-2"><i class="fa-solid fa-lock text-[9px] text-mint-300" aria-hidden="true"></i><span>assetintel.weir/inspections</span></div>
-              <div class="w-10"></div>
-            </div>
-            <div id="px-status" class="hidden shrink-0 bg-[#111827] text-white px-5 pt-2 pb-1.5 items-center justify-between text-[11px] font-bold border-b border-white/10 relative z-40">
-              <span class="w-12 text-left tracking-tight">9:41</span>
-              <div id="px-island" class="hidden w-24 h-4 bg-black rounded-full mx-auto shadow-inner items-center justify-end pr-2 border border-white/10"><span class="w-1.5 h-1.5 rounded-full bg-[#1F2937]"></span></div>
-              <div class="w-12 flex items-center justify-end gap-1.5 text-[10px] text-gray-200"><i class="fa-solid fa-signal" aria-hidden="true"></i><i class="fa-solid fa-wifi" aria-hidden="true"></i><i class="fa-solid fa-battery-full" aria-hidden="true"></i></div>
-            </div>
-            <div id="px-screen" class="relative bg-[#F4F6F8] text-[#111827] overflow-hidden flex flex-col">
-              <div id="px-viewport" class="flex-1 overflow-y-auto overflow-x-hidden relative">
-                <div id="app-header" class="sticky top-0 z-30"></div>
-                <div id="app-root"></div>
-              </div>
-              <div id="app-overlay"></div>
-              <div id="px-toast" class="toast bg-[#111827] text-white text-xs font-semibold px-4 py-2.5 rounded-lg shadow-lg flex items-center gap-2" role="status"></div>
-            </div>
-            <div id="px-home" class="hidden shrink-0 bg-white border-t border-gray-100 py-2.5 items-center justify-center"><span class="w-32 h-1 rounded-full bg-gray-900/85"></span></div>
-          </div>
-          <div id="px-stand" class="shrink-0 flex flex-col items-center">
-            <div class="w-full h-6 bg-[#0C231D] rounded-b-xl border-t border-white/10 flex items-center justify-center"><span class="text-[9px] font-mono tracking-widest uppercase text-emerald-300/60">WEIR ESCO</span></div>
-            <div class="w-24 h-5 bg-gradient-to-b from-[#061310] to-[#163B32]"></div>
-            <div class="w-44 h-2 rounded-full bg-[#1D493E] shadow-md"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <script>
-/* =====================================================================
-   WEIR ESCO ASSET INTELLIGENCE — FIELD INSPECTION PROTOTYPE
-   NDA-safe: customer, site, asset IDs and readings are fictional.
-   ===================================================================== */
-const IMG = '../../img/';
-const PARTS = (() => {
-  const a = [];
-  for (let i = 0; i < 7; i++) a.push({ id: 'T' + (i + 1), kind: 'Tooth', x: 86 + i * 78 });
-  for (let i = 0; i < 6; i++) a.push({ id: 'S' + (i + 1), kind: 'Lip shroud', x: 125 + i * 78 });
-  return a;
-})();
-const HISTORY = { T1: [12, 24, 38], T2: [10, 22, 31], T3: [18, 41, 63], T4: [9, 19, 27], T5: [15, 33, 52], T6: [11, 20, 29], T7: [20, 44, 71] };
-const ASSETS = [
-  { id: 'EX-204', name: '22 m³ excavator bucket', mach: 'Hydraulic shovel HS-04', due: 'Overdue 3 days', st: 'over', last: '12 Nov', img: 'bucket.webp' },
-  { id: 'LD-117', name: '14 m³ loader bucket', mach: 'Wheel loader WL-11', due: 'Due today', st: 'due', last: '19 Nov', img: null, c: '#1E3A5F' },
-  { id: 'EX-318', name: '18 m³ excavator bucket', mach: 'Hydraulic excavator EX-31', due: 'Due today', st: 'due', last: '20 Nov', img: null, c: '#3F3F46' },
-  { id: 'DL-009', name: 'Dragline bucket, 40 t', mach: 'Dragline DL-09', due: 'Due in 6 days', st: 'ok', last: '28 Nov', img: null, c: '#44403C' }
-];
-const S = {};
-function init() {
-  Object.assign(S, { view: 'assets', asset: ASSETS[0], sel: null, tab: 'record', parts: {}, photos: {}, notes: {}, queued: 3, online: false, filter: 'all', lead: {}, camera: false });
-}
-init();
-const cond = w => w == null ? null : w >= 70 ? 'replace' : w >= 40 ? 'monitor' : 'good';
-const COL = { good: '#15803D', monitor: '#D97706', replace: '#DC2626', none: '#CBD5E1' };
-const LABEL = { good: 'Good', monitor: 'Monitor', replace: 'Replace' };
-const done = () => Object.keys(S.parts).length;
+<body>
+<style>
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px max(2vw,14px);background:var(--panel);border-bottom:1px solid var(--line)}
+.top h1{margin:0;font-size:17px;font-weight:600;flex:1 1 240px}
+.stops{display:flex;flex-wrap:wrap;gap:6px}
+.stop,.ghost{height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:13px;font-weight:600}
+.ghost{border-radius:8px;font-weight:500}
+.stop[aria-current=step]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.wrap{display:flex;gap:16px;padding:16px max(2vw,14px);align-items:flex-start}
+.stage{flex:1 1 0}
+.devbox{position:relative;width:100%}
+.dev{position:absolute;top:0;left:0;width:940px;height:1300px;transform-origin:0 0;border-radius:26px;overflow:hidden;box-shadow:0 0 0 14px #1B1F24,0 0 0 16px #3A4048,0 24px 60px rgba(0,0,0,.35)}
+.notes{width:380px;flex:none;background:var(--panel);border-radius:14px;padding:20px;position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto}
+.notes h2{margin:0 0 4px;font-size:19px;line-height:1.25}
+.notes .sub{margin:0 0 14px;color:var(--muted);font-size:14px}
+.notes ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:10px;font-size:14px}
+.notes b{font-weight:600}
+.notes h3{margin:20px 0 8px;font-size:13px;color:var(--muted);font-weight:600}
+.notes ul{margin:0;padding-left:20px;font-size:13px;display:flex;flex-direction:column;gap:6px}
+.notes .nav{display:flex;gap:8px;margin-top:18px}
+.notes .nav button{flex:1;height:44px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:600;font-size:14px}
+.notes .nav button.pri{background:var(--ink);color:var(--panel)}
+.hidenotes .notes{display:none}
+@media(max-width:1000px){.wrap{flex-direction:column}.notes{width:100%;position:static;max-height:none}.stage{width:100%}}
+</style>
+<div class="top">
+<h1>Asset Intelligence: tablet inspection prototype adapted for PPE</h1>
+<div class="stops" id="stops"></div>
+<button class="ghost" id="reset" type="button">Reset demo</button>
+<button class="ghost" id="tog" type="button" aria-pressed="true">Hide notes</button>
+</div>
+<div class="wrap" id="wrap">
+<div class="stage"><div class="devbox" id="devbox"><div class="dev" id="dev"></div></div></div>
+<aside class="notes" id="notes" aria-live="polite"></aside>
+</div>
 
-function header(bp) {
-  const m = bp === 'mobile';
-  return `
-  <div class="bg-[#004289] text-white px-4 sm:px-6 h-12 flex items-center justify-between shadow-sm">
-    <div class="flex items-center gap-2.5 min-w-0">
-      <button type="button" onclick="go('assets')" class="flex items-center rounded px-1 py-0.5 hover:opacity-90 active:scale-95 transition-all cursor-pointer" title="Back to assets"><svg class="h-5 w-auto fill-current" viewBox="0 0 112 28" aria-label="WEIR"><path d="M0 3h6.5l3.2 14.5L13.2 3h5.6l3.5 14.5L25.5 3H32l-6.2 22h-6.1l-3.7-14.2L12.3 25H6.2L0 3zm35 0h19v4.8H41.5v3.8h11v4.6h-11v4h12.8V25H35V3zm22.5 0H64v22h-6.5V3zm10.5 0h12.8c4.8 0 7.7 2.5 7.7 6.8 0 3.1-1.6 5.2-4.3 6.1L89.5 25h-7.3l-4.4-8.2H74.5V25H68V3zm6.5 4.6v4.8h5.4c1.6 0 2.6-.9 2.6-2.4s-1-2.4-2.6-2.4h-5.4z"/></svg></button>
-      <span class="h-4 w-px bg-white/25"></span>
-      <span class="text-[10px] sm:text-[11px] font-bold tracking-[0.11em] uppercase truncate">${m ? 'Asset Intel.' : 'ESCO Asset Intelligence'}</span>
-    </div>
-    <div class="flex items-center gap-2">
-      <button type="button" onclick="toggleSync()" class="pill inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold border cursor-pointer ${S.online ? 'bg-emerald-500/20 border-emerald-300/50 text-emerald-100' : 'bg-amber-400/20 border-amber-300/50 text-amber-100'}">
-        <i class="fa-solid ${S.online ? 'fa-cloud' : 'fa-cloud-arrow-up'}" aria-hidden="true"></i>
-        <span>${m ? (S.queued || '✓') : S.online ? (S.queued ? 'Online · ' + S.queued + ' to sync' : 'All synced') : 'Offline · ' + S.queued + ' queued'}</span>
-      </button>
-      <span class="w-7 h-7 rounded-full bg-[#F59E0B] text-[#111827] font-extrabold text-[11px] flex items-center justify-center">TK</span>
-    </div>
-  </div>
-  <div class="bg-white border-b border-gray-200 px-4 sm:px-6 flex items-center justify-between gap-3">
-    <nav aria-label="Sections" class="flex items-center gap-5 text-xs font-semibold text-gray-600">
-      <button type="button" onclick="go('assets')" class="py-3 cursor-pointer ${S.view === 'assets' ? 'text-[#004289] font-bold border-b-2 border-[#004289]' : 'hover:text-gray-900'}">Assets</button>
-      <button type="button" onclick="${S.view === 'assets' ? "go('inspect')" : ''}" class="py-3 cursor-pointer ${S.view !== 'assets' ? 'text-[#004289] font-bold border-b-2 border-[#004289]' : 'hover:text-gray-900'}">Inspection</button>
-      ${m ? '' : '<span class="py-3 text-gray-400 cursor-default">Drawings</span><span class="py-3 text-gray-400 cursor-default">Reports</span>'}
-    </nav>
-    <span class="text-[11px] text-gray-500 truncate"><i class="fa-solid fa-location-dot text-[#004289] mr-1" aria-hidden="true"></i>${m ? 'North Ridge' : 'North Ridge Quarry (demo site)'}</span>
-  </div>`;
-}
+<style>
+/* tablet app, scoped to .dev */
+.dev{background:#E4E6E9;color:#1A1A1A;font-family:Poppins,system-ui,sans-serif;display:flex;flex-direction:column}
+.dev .bar{height:72px;flex:none;display:flex;align-items:center;gap:16px;padding:0 8px 0 20px;background:linear-gradient(90deg,#0B2552,#0A55B5);color:#fff}
 
-function assetThumb(a, cls) {
-  return a.img ? `<img src="${IMG + a.img}" alt="" class="w-full h-full object-cover ${cls || ''}">`
-    : `<svg viewBox="0 0 320 180" class="w-full h-full" aria-hidden="true"><rect width="320" height="180" fill="${a.c}"/><path d="M40 50h240l14 70H26z" fill="rgba(255,255,255,.18)"/>${[0,1,2,3,4,5].map(i=>`<path d="M${52+i*40} 120h22l-5 34q-6 8-12 0z" fill="rgba(255,255,255,.32)"/>`).join('')}</svg>`;
-}
+.dev .bar .app{font-size:15px;font-weight:500;flex:none}
+.dev .site{height:48px;margin-left:24px;padding:0 16px;border-radius:8px;background:rgba(255,255,255,.14);border:0;color:#fff;font-size:15px;display:flex;align-items:center;gap:8px}
+.dev .menu{margin-left:auto;width:64px;height:64px;border:0;background:transparent;color:#fff;display:flex;align-items:center;justify-content:center}
+.dev svg.i{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.dev .scroll{flex:1;min-height:0;overflow-y:auto;padding:20px 24px 28px;display:flex;flex-direction:column;gap:16px}
+.dev .card{background:#fff;border-radius:6px;padding:22px 24px;display:flex;flex-direction:column;gap:14px}
+.dev h3{margin:0;font-size:21px;font-weight:500}
+.dev h4{margin:0;font-size:18px;font-weight:600}
+.dev .muted{color:#4A4A4A}
+.dev .ph{display:flex;align-items:center;gap:16px}
+.dev .back{width:64px;height:64px;border:0;border-radius:12px;background:transparent;color:#6B6B6B;display:flex;align-items:center;justify-content:center;flex:none}
+.dev .back svg{width:34px;height:34px;stroke-width:3}
+.dev .ph h2{margin:0;font-size:36px;font-weight:500;line-height:1.1;letter-spacing:.01em}
+.dev .ph .s{font-size:17px;font-weight:500;color:#333}
+.dev .cta{height:80px;padding:0 30px;border-radius:4px;border:0;background:#0A59C2;color:#fff;font-size:22px;font-weight:500;display:flex;align-items:center;gap:12px;flex:none}
+.dev .cta:disabled{background:#B8C4D6;color:#35445A}
+.dev .scroll>*{flex:none}
+.dev .tabs{flex:none;scrollbar-width:none;display:flex;padding:4px;border-radius:40px;background:#D1D3D6;gap:4px;overflow-x:auto}
+.dev .tab{flex:1 0 auto;height:64px;padding:0 18px;border:0;border-radius:32px;background:transparent;color:#2A2A2A;font-size:16px;font-weight:500;white-space:nowrap}
+.dev .tab[aria-selected=true]{background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.15);color:#0A0A0A;font-weight:600}
+.dev .btn{height:64px;padding:0 20px;border-radius:4px;border:2px solid #6B6B6B;background:#fff;color:#1A1A1A;font-size:17px;font-weight:500;display:flex;align-items:center;justify-content:center;gap:10px}
+.dev .btn.pri{background:#0A59C2;border-color:#0A59C2;color:#fff}
+.dev .btn.sel,.dev .btn[aria-pressed=true]{background:#E3ECFA;border-color:#0A59C2;border-width:3px;color:#062F6E;font-weight:600}
+.dev .btn:disabled{background:#E2E4E7;border-color:#E2E4E7;color:#555}
+.dev .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.dev .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.dev .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.dev .ans{height:72px;border-radius:4px;border:2px solid #8A8A8A;background:#fff;font-size:19px;font-weight:500;color:#1A1A1A;display:flex;align-items:center;justify-content:center;gap:10px}
+.dev .ans[aria-pressed=true]{background:#0A59C2;border-color:#0A59C2;color:#fff;font-weight:600}
+.dev .pill{height:30px;padding:0 12px;border-radius:15px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;border:1.5px solid}
+.dev .find{background:#E6EDF6;border-radius:4px;padding:14px 18px}
+.dev .find ul{margin:6px 0 0;padding-left:22px;font-size:15px;display:flex;flex-direction:column;gap:2px}
+.dev .lbl{font-size:13px;font-weight:600;color:#3A3A3A;letter-spacing:.02em}
+.dev .kv{display:flex;justify-content:space-between;gap:12px;font-size:15px;padding:6px 0}
+.dev .kv span:first-child{color:#3E3E3E}
+.dev textarea{width:100%;min-height:110px;border:2px solid #8A8A8A;border-radius:4px;padding:14px;font-size:18px;resize:vertical;color:#1A1A1A;background:#fff}
+.dev .chip{height:64px;padding:0 18px;border-radius:32px;border:2px solid #8A8A8A;background:#fff;font-size:16px;font-weight:500;color:#1A1A1A}
+.dev .chip[aria-pressed=true]{background:#0A59C2;border-color:#0A59C2;color:#fff}
+.dev .foot{flex:none;height:96px;background:#fff;border-top:1px solid #C7CBD1;display:flex;align-items:center;gap:12px;padding:0 20px 0 24px}
+.dev .toast{position:absolute;left:50%;bottom:120px;transform:translateX(-50%);background:#1A1A1A;color:#fff;border-radius:8px;padding:0 8px 0 20px;height:72px;display:flex;align-items:center;gap:16px;font-size:16px;box-shadow:0 8px 24px rgba(0,0,0,.3);z-index:5}
+.dev .toast button{height:56px;padding:0 18px;border-radius:6px;border:0;background:#F2B705;color:#1A1A1A;font-weight:600;font-size:16px}
+.dev .part{border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px;font-weight:600}
+.dev .part b{font-size:13px;letter-spacing:.02em;white-space:nowrap}
+.dev .part em{font-style:normal;font-size:12px;font-weight:600;white-space:nowrap}
+.dev .grouplbl{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:600;color:#2A2A2A}
+.dev .grouplbl::before,.dev .grouplbl::after{content:"";flex:1;height:1px;background:#BDBDBD}
+@keyframes rec{0%,100%{opacity:1}50%{opacity:.3}}
+@keyframes fill{from{width:0}to{width:100%}}
+</style>
 
-function viewAssets(bp) {
-  const m = bp === 'mobile', d = bp === 'desktop';
-  const list = ASSETS.filter(a => S.filter === 'all' || a.st === S.filter);
-  const chip = a => a.st === 'over' ? 'bg-rose-50 text-rose-700 border-rose-200' : a.st === 'due' ? 'bg-amber-50 text-amber-800 border-amber-200' : 'bg-emerald-50 text-emerald-700 border-emerald-200';
-  const kpi = [['Overdue', 1, 'text-rose-700'], ['Due today', 2, 'text-amber-700'], ['Done this week', 7, 'text-[#004289]'], ['Waiting to sync', S.queued, 'text-gray-900']];
-  const pills = [['all', 'All'], ['over', 'Overdue'], ['due', 'Due today'], ['ok', 'Up to date']].map(([k, l]) => `<button type="button" onclick="S.filter='${k}';PX.render()" aria-pressed="${S.filter === k}" class="pill ${S.filter === k ? 'bg-[#52525B] text-white border-[#52525B]' : 'bg-white text-gray-700 border-gray-300 hover:bg-gray-50'} px-3 py-1.5 rounded-full border text-[11px] font-semibold cursor-pointer whitespace-nowrap">${l}</button>`).join('');
-  return `
-  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 pt-5 pb-8">
-    ${S.online ? '' : `<div class="mb-4 rounded-lg border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-[11px] text-amber-900 flex items-start gap-2"><i class="fa-solid fa-wifi text-amber-600 mt-0.5" aria-hidden="true"></i><span><strong>No signal on this bench.</strong> Drawings, manuals and report history are stored on this device. Inspections will sync when you're back in range.</span></div>`}
-    <div class="grid ${m ? 'grid-cols-2' : 'grid-cols-4'} gap-3 mb-5">
-      ${kpi.map(([l, v, c]) => `<div class="bg-white rounded-xl border border-gray-200 p-3.5 shadow-sm"><div class="text-[11px] text-gray-500 font-semibold">${l}</div><div class="text-2xl font-extrabold tabular-nums mt-0.5 ${c}">${v}</div></div>`).join('')}
-    </div>
-    <div class="flex ${m ? 'flex-col items-start' : 'items-center justify-between'} gap-2 mb-3">
-      <h1 class="text-lg font-extrabold text-gray-900">Buckets on this site</h1>
-      <div class="flex flex-wrap gap-1.5">${pills}</div>
-    </div>
-    <div class="grid ${m ? 'grid-cols-1' : d ? 'grid-cols-3' : 'grid-cols-2'} gap-4">
-      ${list.map(a => `
-      <article tabindex="0" role="button" onclick="openAsset('${a.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openAsset('${a.id}')}" class="app-card bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm cursor-pointer group">
-        <div class="relative h-32 bg-gray-900 overflow-hidden">${assetThumb(a, 'group-hover:scale-105 transition-transform duration-500')}<span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-white/95 text-gray-900 text-[10px] font-bold shadow-sm">${a.id}</span></div>
-        <div class="p-4">
-          <div class="flex items-center justify-between gap-2"><h3 class="font-bold text-sm text-gray-900 group-hover:text-[#004289] transition-colors">${a.name}</h3><i class="fa-solid fa-arrow-right text-xs text-[#004289] opacity-0 group-hover:opacity-100 transition-opacity" aria-hidden="true"></i></div>
-          <p class="text-[11px] text-gray-500 mt-0.5">${a.mach} · last inspected ${a.last}</p>
-          <span class="inline-block mt-2.5 px-2 py-0.5 rounded-full border text-[10px] font-bold ${chip(a)}">${a.due}</span>
-        </div>
-      </article>`).join('') || '<div class="col-span-full bg-white rounded-xl p-8 text-center text-xs text-gray-500 border border-gray-200">No buckets match this filter.</div>'}
-    </div>
-  </div>`;
-}
-
-function bucketSvg() {
-  const part = p => {
-    const st = S.parts[p.id], c = COL[cond(st) || 'none'], sel = S.sel === p.id, txt = st == null ? '#334155' : '#fff';
-    const lbl = `${p.kind} ${p.id}${st != null ? ', ' + LABEL[cond(st)] + ' ' + st + '% worn' : ', not inspected'}`;
-    if (p.kind === 'Tooth') return `<g role="button" tabindex="0" aria-label="${lbl}" onclick="pick('${p.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();pick('${p.id}')}" class="cursor-pointer outline-none group">
-      <rect x="${p.x - 18}" y="236" width="36" height="30" rx="4" fill="#64748B"/>
-      <path d="M${p.x - 20} 262h40l-9 ${92 - (st || 0) * .35}q-11 12-22 0z" fill="${c}" stroke="${sel ? '#004289' : '#0F172A'}" stroke-width="${sel ? 5 : 1.5}" class="transition-all"/>
-      <text x="${p.x}" y="${306 - (st || 0) * .12}" text-anchor="middle" font-size="12" font-weight="800" fill="${txt}" pointer-events="none">${p.id}</text></g>`;
-    return `<g role="button" tabindex="0" aria-label="${lbl}" onclick="pick('${p.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();pick('${p.id}')}" class="cursor-pointer outline-none">
-      <path d="M${p.x - 14} 226h28l-4 30h-20z" fill="${c}" stroke="${sel ? '#004289' : '#0F172A'}" stroke-width="${sel ? 4 : 1.2}"/>
-      <text x="${p.x}" y="246" text-anchor="middle" font-size="9" font-weight="800" fill="${txt}" pointer-events="none">${p.id}</text></g>`;
-  };
-  return `<svg viewBox="0 0 640 380" class="w-full h-auto" role="group" aria-label="Bucket front view. Select a tooth or shroud to inspect it.">
-    <defs><linearGradient id="bk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#475569"/><stop offset="1" stop-color="#1E293B"/></linearGradient></defs>
-    <path d="M50 30h540l22 200H28z" fill="url(#bk)"/><path d="M88 52h464l14 150H74z" fill="#334155"/>
-    <path d="M28 222h584v14H28z" fill="#94A3B8"/><text x="320" y="132" text-anchor="middle" font-size="13" font-weight="700" fill="#CBD5E1" letter-spacing="3">${S.asset.id} · FRONT VIEW</text>
-    ${PARTS.filter(p => p.kind !== 'Tooth').map(part).join('')}${PARTS.filter(p => p.kind === 'Tooth').map(part).join('')}
-  </svg>`;
-}
-
-function panel(bp) {
-  if (!S.sel) return `<div class="h-full flex flex-col items-center justify-center text-center p-6 text-gray-500"><span class="w-12 h-12 rounded-full bg-[#E1EEF9] text-[#004289] flex items-center justify-center mb-3"><i class="fa-solid fa-hand-pointer" aria-hidden="true"></i></span><p class="text-sm font-bold text-gray-900">Select a part</p><p class="text-xs mt-1 max-w-[220px]">Tap a tooth or lip shroud on the bucket to record its wear.</p></div>`;
-  const p = PARTS.find(x => x.id === S.sel), w = S.parts[p.id] ?? 0, c = cond(S.parts[p.id]), hist = HISTORY[p.id] || [8, 17, 26];
-  const tabs = [['record', 'Record'], ['drawing', 'Drawing'], ['history', 'History']].map(([k, l]) => `<button type="button" onclick="S.tab='${k}';PX.render()" class="pill px-3 py-1 rounded-full text-[11px] font-bold cursor-pointer ${S.tab === k ? 'bg-[#004289] text-white' : 'bg-gray-200 hover:bg-gray-300 text-gray-700'}">${l}</button>`).join('');
-  let body = '';
-  if (S.tab === 'record') body = `
-    <label class="block text-[11px] font-bold text-gray-800" for="wear">Wear: <span class="tabular-nums text-[#004289]">${w}%</span></label>
-    <input id="wear" type="range" min="0" max="100" step="1" value="${w}" oninput="setWear(+this.value)" class="w-full accent-[#004289] mt-1.5">
-    <div class="flex justify-between text-[10px] text-gray-400 font-mono"><span>New</span><span>Monitor 40%</span><span>Replace 70%</span></div>
-    <div class="grid grid-cols-3 gap-1.5 mt-3">${['good', 'monitor', 'replace'].map(k => `<button type="button" onclick="setWear(${k === 'good' ? 20 : k === 'monitor' ? 55 : 80})" aria-pressed="${c === k}" class="pill py-2 rounded-lg border text-[11px] font-bold cursor-pointer ${c === k ? 'text-white border-transparent' : 'bg-white text-gray-700 border-gray-300 hover:bg-gray-50'}" style="${c === k ? 'background:' + COL[k] : ''}">${LABEL[k]}</button>`).join('')}</div>
-    <label class="block text-[11px] font-bold text-gray-800 mt-4" for="note">Condition note</label>
-    <textarea id="note" oninput="S.notes['${p.id}']=this.value" rows="2" placeholder="e.g. Uneven wear on leading edge" class="mt-1 w-full bg-white border border-gray-300 hover:border-gray-400 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-[#004289] resize-none">${PX.esc(S.notes[p.id] || '')}</textarea>
-    <div class="flex items-center gap-2.5 mt-3">
-      ${S.photos[p.id] ? `<img src="${IMG}bucket.webp" alt="Photo of ${p.id}" class="w-16 h-12 rounded-md object-cover border border-gray-200" style="object-position:18% 75%">` : '<span class="w-16 h-12 rounded-md bg-gray-100 border border-dashed border-gray-300 flex items-center justify-center text-gray-400"><i class="fa-solid fa-image" aria-hidden="true"></i></span>'}
-      <button type="button" onclick="S.camera=true;PX.render()" class="btn-secondary px-3 py-2 rounded-md text-[11px] font-bold cursor-pointer flex items-center gap-1.5"><i class="fa-solid fa-camera text-[10px]" aria-hidden="true"></i>${S.photos[p.id] ? 'Retake' : 'Capture photo'}</button>
-    </div>`;
-  if (S.tab === 'drawing') body = `
-    <div class="bg-white rounded-xl border border-gray-300 overflow-hidden">
-      <div class="bg-gray-100 px-3 py-1.5 border-b border-gray-200 flex items-center justify-between text-[10px] font-mono font-bold text-gray-600"><span>DWG-${p.kind === 'Tooth' ? 'TTH' : 'SHR'}-DEMO-04</span><span class="text-emerald-700"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Offline</span></div>
-      <svg viewBox="0 0 260 150" class="w-full" aria-label="Technical drawing">
-        <rect width="260" height="150" fill="#F8FAFC"/>${p.kind === 'Tooth' ? '<path d="M40 50h120l50 25-50 25H40z" fill="none" stroke="#004289" stroke-width="2"/><path d="M40 62h110" stroke="#94A3B8" stroke-dasharray="4 3"/>' : '<path d="M60 40h140l-20 70H80z" fill="none" stroke="#004289" stroke-width="2"/>'}
-        <path d="M40 120h170" stroke="#DC2626"/><path d="M40 115v10M210 115v10" stroke="#DC2626"/><text x="125" y="138" text-anchor="middle" font-size="10" font-family="monospace" fill="#DC2626">${p.kind === 'Tooth' ? 'L new 412 mm' : 'W 286 mm'}</text>
-        <path d="M222 50v50" stroke="#DC2626"/><text x="236" y="80" font-size="10" font-family="monospace" fill="#DC2626">${p.kind === 'Tooth' ? '96' : '70'}</text>
-      </svg>
-    </div>
-    <p class="text-[11px] text-gray-600 mt-2.5 leading-relaxed">Replace when length falls below <strong>${p.kind === 'Tooth' ? '290 mm' : '200 mm'}</strong>. Manual and fitting guide stored on device.</p>`;
-  if (S.tab === 'history') body = `
-    <div class="bg-white rounded-xl border border-gray-200 p-3.5">
-      <div class="text-[11px] font-bold text-gray-800 mb-3">Wear at ${p.id}, last 3 inspections</div>
-      <div class="flex items-end gap-3 h-24">${hist.map((v, i) => `<div class="flex-1 flex flex-col items-center gap-1"><span class="text-[10px] font-bold tabular-nums" style="color:${COL[cond(v)]}">${v}%</span><div class="w-full rounded-t" style="height:${v}%;background:${COL[cond(v)]}"></div><span class="text-[10px] text-gray-500">${['Sep', 'Oct', 'Nov'][i]}</span></div>`).join('')}</div>
-    </div>
-    <p class="text-[11px] text-gray-600 mt-2.5">At this rate ${p.id} reaches replacement in about <strong>${Math.max(1, Math.round((70 - hist[2]) / Math.max(1, (hist[2] - hist[0]) / 2)))} weeks</strong>.</p>`;
-  return `
-  <div class="flex flex-col h-full">
-    <div class="px-4 py-3 border-b border-gray-200 flex items-center justify-between gap-2">
-      <div><div class="text-[10px] font-bold text-gray-500 uppercase tracking-wider">${p.kind}</div><h3 class="text-sm font-extrabold text-gray-900">Position ${p.id}</h3></div>
-      ${c ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold text-white" style="background:${COL[c]}">${LABEL[c]}</span>` : '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-gray-200 text-gray-600">Not inspected</span>'}
-      ${bp === 'mobile' ? '<button type="button" onclick="S.sel=null;PX.render()" aria-label="Close" class="w-7 h-7 rounded-full hover:bg-gray-100 flex items-center justify-center text-gray-600 cursor-pointer"><i class="fa-solid fa-xmark text-xs" aria-hidden="true"></i></button>' : ''}
-    </div>
-    <div class="px-4 pt-3 flex gap-1.5">${tabs}</div>
-    <div class="p-4 flex-1 overflow-y-auto">${body}</div>
-    <div class="px-4 py-3 border-t border-gray-200 bg-gray-50 flex gap-2">
-      <button type="button" onclick="nextPart()" class="btn-primary flex-1 py-2.5 rounded-md font-bold text-xs cursor-pointer">${S.parts[p.id] == null ? 'Save and next part' : 'Next part'}</button>
-    </div>
-  </div>`;
-}
-
-function viewInspect(bp) {
-  const m = bp === 'mobile', d = bp === 'desktop', n = done(), tot = PARTS.length;
-  const legend = ['good', 'monitor', 'replace'].map(k => `<span class="inline-flex items-center gap-1.5"><i class="w-2.5 h-2.5 rounded-sm inline-block" style="background:${COL[k]}"></i>${LABEL[k]}</span>`).join('') + '<span class="inline-flex items-center gap-1.5"><i class="w-2.5 h-2.5 rounded-sm inline-block bg-slate-300"></i>Not inspected</span>';
-  const main = `
-    <div class="bg-white rounded-xl border border-gray-200 shadow-sm p-3 sm:p-4">
-      <div class="flex items-center justify-between mb-2"><div class="text-xs font-bold text-gray-900">${S.asset.name}</div><button type="button" onclick="quickFill()" class="text-[11px] font-semibold text-[#004289] hover:underline cursor-pointer">Fill demo readings</button></div>
-      ${bucketSvg()}
-      <div class="flex flex-wrap gap-x-4 gap-y-1 text-[10px] text-gray-600 font-semibold mt-2">${legend}</div>
-    </div>`;
-  const side = d ? `<aside class="col-span-3 space-y-3">
-      <div class="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm"><div class="h-28 bg-gray-900">${assetThumb(S.asset)}</div><div class="p-3.5"><div class="text-[10px] font-bold text-gray-500">${S.asset.id}</div><div class="text-sm font-extrabold">${S.asset.name}</div><div class="text-[11px] text-gray-500 mt-0.5">${S.asset.mach}</div></div></div>
-      <div class="bg-white rounded-xl border border-gray-200 p-3.5 shadow-sm text-[11px] space-y-1.5"><div class="font-bold text-gray-900 text-xs mb-1">On this device</div><div class="flex items-center gap-2 text-gray-700"><i class="fa-solid fa-file-pdf text-rose-600" aria-hidden="true"></i>Fitting manual (offline)</div><div class="flex items-center gap-2 text-gray-700"><i class="fa-solid fa-compass-drafting text-[#004289]" aria-hidden="true"></i>13 part drawings</div><div class="flex items-center gap-2 text-gray-700"><i class="fa-solid fa-clock-rotate-left text-gray-500" aria-hidden="true"></i>3 past reports</div></div>
-    </aside>` : '';
-  return `
-  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 pt-4 pb-24">
-    <div class="flex items-center gap-1.5 text-[11px] text-[#004289] font-semibold mb-3"><button type="button" onclick="go('assets')" class="hover:underline cursor-pointer">Assets</button><span class="text-gray-400">▸</span><span class="text-gray-600">${S.asset.id} inspection</span></div>
-    <div class="flex items-center justify-between mb-3 gap-3">
-      <h1 class="text-base sm:text-lg font-extrabold text-gray-900">Inspect ${S.asset.id}</h1>
-      <div class="text-right text-[11px]"><div class="font-bold text-[#004289] tabular-nums">${n} of ${tot} parts</div><div class="w-28 h-1.5 bg-gray-200 rounded-full overflow-hidden mt-1"><div class="h-full bg-[#004289] rounded-full transition-all" style="width:${n / tot * 100}%"></div></div></div>
-    </div>
-    <div class="grid ${d ? 'grid-cols-12' : m ? 'grid-cols-1' : 'grid-cols-12'} gap-4">
-      ${side}
-      <div class="${d ? 'col-span-6' : m ? '' : 'col-span-7'}">${main}</div>
-      ${m ? '' : `<div class="${d ? 'col-span-3' : 'col-span-5'} bg-white rounded-xl border border-gray-200 shadow-sm min-h-[420px] overflow-hidden">${panel(bp)}</div>`}
-    </div>
-  </div>
-  <div class="sticky bottom-0 z-20 bg-white/95 backdrop-blur border-t border-gray-200 px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
-    <span class="text-[11px] text-gray-600">${n < tot ? 'Inspect all ' + tot + ' parts to finish' : 'All parts recorded'}</span>
-    <button type="button" onclick="go('summary')" ${n < 3 ? 'disabled' : ''} class="btn-primary px-4 py-2 rounded-md text-xs font-bold cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">Review inspection</button>
-  </div>`;
-}
-
-function viewSummary(bp) {
-  const m = bp === 'mobile';
-  const counts = { good: 0, monitor: 0, replace: 0 };
-  Object.values(S.parts).forEach(w => counts[cond(w)]++);
-  const rep = PARTS.filter(p => cond(S.parts[p.id]) === 'replace');
-  return `
-  <div class="max-w-3xl mx-auto px-4 sm:px-6 pt-5 pb-10">
-    <div class="flex items-center gap-1.5 text-[11px] text-[#004289] font-semibold mb-3"><button type="button" onclick="go('inspect')" class="hover:underline cursor-pointer">${S.asset.id} inspection</button><span class="text-gray-400">▸</span><span class="text-gray-600">Summary</span></div>
-    <h1 class="text-lg font-extrabold text-gray-900 mb-4">Inspection summary · ${S.asset.id}</h1>
-    <div class="grid grid-cols-3 gap-3 mb-4">${['good', 'monitor', 'replace'].map(k => `<div class="bg-white rounded-xl border border-gray-200 p-3.5 shadow-sm"><div class="text-[11px] font-semibold text-gray-500">${LABEL[k]}</div><div class="text-2xl font-extrabold tabular-nums" style="color:${COL[k]}">${counts[k]}</div></div>`).join('')}</div>
-    <div class="bg-white rounded-xl border border-gray-200 shadow-sm mb-4">
-      <div class="px-4 py-3 border-b border-gray-100 flex items-center justify-between"><span class="text-xs font-extrabold text-gray-900">Parts to replace</span><span class="text-[10px] text-gray-500">Flag for the dealer to quote</span></div>
-      ${rep.length ? rep.map(p => `<label class="px-4 py-2.5 border-b border-gray-100 last:border-0 flex items-center justify-between gap-3 text-xs cursor-pointer hover:bg-gray-50"><span class="flex items-center gap-2.5"><span class="w-2 h-2 rounded-full bg-rose-600"></span><strong>${p.id}</strong> ${p.kind} · ${S.parts[p.id]}% worn ${S.photos[p.id] ? '<i class="fa-solid fa-camera text-gray-400 text-[10px]" aria-label="has photo"></i>' : ''}</span><span class="flex items-center gap-2 text-[11px] text-gray-600"><input type="checkbox" ${S.lead[p.id] !== false ? 'checked' : ''} onchange="S.lead['${p.id}']=this.checked" class="accent-[#004289]">Quote</span></label>`).join('') : '<p class="px-4 py-4 text-xs text-gray-500">Nothing needs replacing yet.</p>'}
-    </div>
-    <div class="bg-white rounded-xl border border-gray-200 p-4 shadow-sm mb-5">
-      <label for="cust" class="text-xs font-extrabold text-gray-900">Note for the customer</label>
-      <textarea id="cust" rows="2" class="mt-1.5 w-full bg-white border border-gray-300 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-[#004289] resize-none">Plan a change-out for flagged teeth at the next shutdown.</textarea>
-    </div>
-    <div class="flex ${m ? 'flex-col' : 'flex-row-reverse'} gap-2">
-      <button type="button" onclick="finish()" class="btn-primary px-5 py-2.5 rounded-md text-xs font-bold cursor-pointer flex items-center justify-center gap-2"><i class="fa-solid fa-cloud-arrow-up text-[11px]" aria-hidden="true"></i>Save report${S.online ? ' and sync' : ' to sync later'}</button>
-      <button type="button" onclick="go('inspect')" class="btn-secondary px-4 py-2.5 rounded-md text-xs font-bold cursor-pointer">Back to inspection</button>
-    </div>
-  </div>`;
-}
-
-function camera() {
-  return `<div class="absolute inset-0 z-[60] bg-black flex flex-col fade-in" role="dialog" aria-label="Camera">
-    <div class="relative flex-1 overflow-hidden"><img src="${IMG}bucket.webp" alt="" class="w-full h-full object-cover opacity-90" style="object-position:18% 75%;transform:scale(1.6);transform-origin:18% 75%">
-      <div class="absolute inset-[14%] border-2 border-white/70 rounded-lg"></div>
-      <span class="absolute top-3 left-3 px-2 py-0.5 rounded bg-black/60 text-white text-[10px] font-mono">${S.sel} · align part inside frame</span>
-    </div>
-    <div class="h-24 shrink-0 bg-black flex items-center justify-around">
-      <button type="button" onclick="S.camera=false;PX.render()" class="text-white text-xs font-semibold cursor-pointer px-3 py-2">Cancel</button>
-      <button type="button" onclick="S.photos[S.sel]=1;S.camera=false;PX.render();PX.toast('Photo attached to ${S.sel}','fa-camera')" aria-label="Take photo" class="w-16 h-16 rounded-full border-4 border-white bg-white/20 hover:bg-white/40 active:scale-90 transition-all cursor-pointer"></button>
-      <span class="w-14"></span>
-    </div>
-  </div>`;
-}
-
-/* actions */
-window.S = S;
-window.go = v => { S.view = v; if (v !== 'inspect') S.sel = null; PX.render(); PX.top(); };
-window.openAsset = id => { S.asset = ASSETS.find(a => a.id === id); S.parts = {}; S.photos = {}; S.notes = {}; S.sel = null; S.tab = 'record'; go('inspect'); };
-window.pick = id => { S.sel = id; S.tab = 'record'; PX.render(); };
-window.setWear = w => { S.parts[S.sel] = w; PX.render(); const el = document.getElementById('wear'); if (el) el.focus(); };
-window.nextPart = () => { if (S.parts[S.sel] == null) S.parts[S.sel] = 15; const nx = PARTS.find(p => S.parts[p.id] == null); S.sel = nx ? nx.id : null; S.tab = 'record'; PX.render(); if (!nx) PX.toast('All parts recorded', 'fa-circle-check'); };
-window.quickFill = () => { const v = [18, 24, 63, 27, 52, 29, 74, 12, 20, 35, 22, 41, 16]; PARTS.forEach((p, i) => S.parts[p.id] = v[i]); S.photos.T7 = 1; S.sel = null; PX.render(); };
-window.toggleSync = () => { S.online = !S.online; if (S.online && S.queued) { PX.render(); PX.toast('Back in signal · syncing ' + S.queued + ' inspections', 'fa-cloud'); setTimeout(() => { S.queued = 0; PX.render(); PX.toast('All inspections synced', 'fa-circle-check'); }, 1600); } else PX.render(); };
-window.finish = () => { S.queued += 1; const msg = S.online ? 'Report synced to the customer portal' : 'Report saved offline · will sync when back in signal'; S.view = 'assets'; S.sel = null; PX.render(); PX.top(); PX.toast(msg, 'fa-circle-check'); if (S.online) setTimeout(() => { S.queued = 0; PX.render(); }, 1200); };
-
-window.App = {
-  render(bp) {
-    document.getElementById('app-header').innerHTML = header(bp);
-    const r = document.getElementById('app-root');
-    r.innerHTML = S.view === 'assets' ? viewAssets(bp) : S.view === 'inspect' ? viewInspect(bp) : viewSummary(bp);
-    let ov = '';
-    if (bp === 'mobile' && S.view === 'inspect' && S.sel) ov = `<div class="absolute inset-0 z-50 bg-slate-950/45 flex items-end" onclick="if(event.target===this){S.sel=null;PX.render()}"><div class="sheet-bottom bg-white w-full h-[78%] rounded-t-2xl shadow-2xl overflow-hidden">${panel(bp)}</div></div>`;
-    if (S.camera) ov += camera();
-    PX.overlay(ov);
-  },
-  reset() { init(); }
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const IC = {
+  back: '<path d="M20 12H5M11 5l-7 7 7 7"/>', chev: '<path d="M9 5l7 7-7 7"/>', menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
+  pin: '<path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>',
+  doc: '<path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',
+  pulse: '<path d="M3 12h4l3-7 4 14 3-7h4"/>', wrench: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>', pause: '<circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/>', clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  alert: '<circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/>', cal: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  check: '<path d="M5 12.5l4.5 4.5L19 7"/>', okc: '<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>',
+  cam: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>', mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+  upload: '<path d="M12 16V4M6 10l6-6 6 6M4 20h16"/>', video: '<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/>',
+  swap: '<path d="M4 8h13l-3-3M20 16H7l3 3"/>', warn: '<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/>', x: '<circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/>',
+  clear: '<circle cx="12" cy="12" r="9" stroke-dasharray="3 3"/>', undo: '<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>',
+  trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>', edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/>', lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+  sync: '<path d="M20 11a8 8 0 0 0-14-4.5L4 8M4 3v5h5M4 13a8 8 0 0 0 14 4.5l2-1.5M20 21v-5h-5"/>', nosync: '<path d="M3 3l18 18M20 11a8 8 0 0 0-11-6.9M4 13a8 8 0 0 0 13 5.9"/>',
+  new: '<path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/>', used: '<path d="M20 11a8 8 0 0 0-14-4.5L4 8M4 3v5h5M4 13a8 8 0 0 0 14 4.5l2-1.5M20 21v-5h-5"/>',
+  later: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', chart: '<path d="M5 20V10M12 20V4M19 20v-7"/>', eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  rebuild: '<path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/>', none: '<path d="M5 12.5l4.5 4.5L19 7"/>'
 };
+const ic = (k, st) => '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"' + (st ? ' style="' + st + '"' : '') + '>' + IC[k] + '</svg>';
 
-  </script>
+/* ---------- data ---------- */
+const ASSETS = [
+  { id: 'CS-001', att: 'DIP-12345', type: 'Cable Shovel', cat: 'cable', status: 'Operating', synced: false, last: '2026-03-08', mon: 2, sch: 18, pend: 8 },
+  { id: 'HE-003', att: 'HOE-67890', type: 'Hydraulic Excavator', cat: 'hex', status: 'Parked', synced: true, last: '2026-03-08', mon: 2, sch: 18, pend: 0 }
+];
+const CATS = [['all', 'All'], ['cable', 'Cable shovels'], ['drag', 'Draglines'], ['hex', 'Hydraulic excavators'], ['hfs', 'Hydraulic face shovels'], ['fel', 'Front end loaders']];
+const FINDINGS = ['Door system front face requires a field repair due to small crack', 'GET – 5 components requiring changeout', 'Structural shell & wear package requires monitoring', 'Rigging interface rope attachment shows slight wear, need to monitor'];
+const SECTIONS = [
+  { id: 'door', name: 'Door System', qs: [['Door latch and trip mechanism operate correctly', 3], ['Hinge pins and bushings are within wear limits', 3], ['Door front face is free from cracks', 2]] },
+  { id: 'lipget', name: 'Lip & GET' },
+  { id: 'rig', name: 'Suspension/rigging interface', qs: [['Rope attachment points are free from wear', 3], ['Pins and keepers are secure', 2]] },
+  { id: 'shell', name: 'Structural shell & wear package', qs: [['Wear package coverage is complete', 3], ['Shell is free from cracks and deformation', 3]] }
+];
+const LIP_QS = [['Lip is free from cracks', 2], ['Lip wear is within acceptable limits', 3]];
+const GET_QS = [['All GET components are present', 2], ['GET components are securely retained', 3], ['GET wear is within acceptable limits', 3]];
+const OPTS = { 2: ['Yes', 'No'], 3: ['Yes', 'Somewhat', 'No'] };
+const RECS = [
+  { k: 'none', l: 'None', i: 'none', bg: '#fff', fg: '#1A1A1A' }, { k: 'monitor', l: 'Monitor', i: 'eye', bg: '#DCE8FA', fg: '#062F6E' },
+  { k: 'repair', l: 'Field repair', i: 'wrench', bg: '#F2B705', fg: '#1A1A1A' }, { k: 'rebuild', l: 'Rebuild', i: 'rebuild', bg: '#B3261E', fg: '#fff' }
+];
+const REASONS = {
+  regular: { l: 'Regular changeout', s: 'Regular', i: 'plus', bg: '#2E7D32', fg: '#fff', bd: '#1B5E20' },
+  damaged: { l: 'Damaged', s: 'Damaged', i: 'warn', bg: '#F2B705', fg: '#1A1A1A', bd: '#B08400' },
+  missing: { l: 'Missing', s: 'Missing', i: 'x', bg: '#C62828', fg: '#fff', bd: '#8E1B1B' },
+  clear: { l: 'No changeout', s: 'Keep', i: 'clear', bg: '#fff', fg: '#1A1A1A', bd: '#8A8A8A' }
+};
+const REPS = { new: ['New part', 'new'], used: ['Used part', 'used'], later: ['No replacement yet', 'later'] };
+const PARTS = [];
+['Up', 'Mid', 'Low'].forEach((p) => PARTS.push({ id: 'WL-' + p, t: 'wing', code: p.toUpperCase(), name: 'Left wing shroud · ' + p }));
+['Low', 'Mid', 'Up'].forEach((p) => PARTS.push({ id: 'WR-' + p, t: 'wing', code: p.toUpperCase(), name: 'Right wing shroud · ' + p }));
+for (let i = 1; i <= 8; i++) PARTS.push({ id: 'C' + i, t: 'center', code: 'CS ' + i, name: 'Center shroud ' + i, pos: i });
+for (let i = 1; i <= 9; i++) PARTS.push({ id: 'A' + i, t: 'adapter', code: 'AD ' + i, name: 'Adapter ' + i, pos: i });
+for (let i = 1; i <= 9; i++) PARTS.push({ id: 'P' + i, t: 'point', code: 'PT ' + i, name: 'Point ' + i, pos: i });
+const BY = Object.fromEntries(PARTS.map((p) => [p.id, p]));
+const INC_TABS = [['point', 'Points'], ['adapter', 'Adapters'], ['center', 'Center shrouds'], ['wing', 'Wing shrouds']];
+const PREV_LEN = [321, 340, 345, 337, null, 340, 340, 340, 340];
+const NEW_LEN = [318, 338, 344, 331, 352, 339, 338, 339, 337];
 
-  <script>
-  (function(){
-    const DIMS={desktop:{width:1308,height:816},tablet:{width:804,height:810},mobile:{width:403,height:806}};
-    const $=id=>document.getElementById(id);
-    window.PX={bp:'tablet',
-      toast(msg,icon){const t=$('px-toast');t.innerHTML=(icon?'<i class="fa-solid '+icon+' text-emerald-300" aria-hidden="true"></i>':'')+'<span></span>';t.querySelector('span').textContent=msg;t.classList.add('on');clearTimeout(PX._tt);PX._tt=setTimeout(()=>t.classList.remove('on'),2200)},
-      overlay(html){$('app-overlay').innerHTML=html||''},
-      top(){const v=$('px-viewport');if(v)v.scrollTop=0},
-      esc:s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),
-      render(){App.render(PX.bp);requestAnimationFrame(scale)}};
-    const FULL=self===top;
-    if(FULL){document.documentElement.classList.add('px-full');const vw=innerWidth;if(vw<640)PX.bp='mobile';else if(vw<1024&&PX.bp==='desktop')PX.bp='tablet'}
-    function scale(){const stage=$('px-stage'),outer=$('px-scale-outer'),shell=$('px-shell'),host=$('px-host');const d=DIMS[PX.bp];
-      if(FULL){const vw=innerWidth,native=vw<d.width*1.06&&vw>=({desktop:1024,tablet:640,mobile:0})[PX.bp];host.classList.toggle('native',native);
-        if(native){shell.style.transform='';outer.style.width='';outer.style.height='';$('px-zoom').textContent='100%';return}
-        const aw=stage.clientWidth-32,ah=stage.clientHeight-32;const k=Math.max(.2,Math.min(1.5,aw/d.width,ah/d.height));
-        shell.style.transform='scale('+k.toFixed(4)+')';outer.style.width=Math.round(d.width*k)+'px';outer.style.height=Math.round(d.height*k)+'px';
-        $('px-zoom').textContent=Math.abs(k-1)<.01?'100%':(k>1?'Zoom ':'Fit ')+Math.round(k*100)+'%';return}
-      const w=stage.clientWidth||innerWidth;const D=DIMS.desktop;const kd=Math.max(.2,Math.min(1,(w-32)/D.width));const H=D.height*kd;
-      const k=Math.min(kd*D.width/d.width,1,H/d.height);const dy=Math.max(0,(H-d.height*k)/2);
-      shell.style.transform='translateY('+dy.toFixed(1)+'px) scale('+k.toFixed(4)+')';outer.style.width=Math.round(d.width*k)+'px';outer.style.height=Math.round(H)+'px';
-      $('px-zoom').textContent=k>=.99?'100%':'Fit '+Math.round(k*100)+'%'}
-    function setBp(bp){PX.bp=bp;$('px-shell').dataset.device=bp;const dk=bp==='desktop';
-      document.querySelectorAll('.px-bp-btn').forEach(b=>{const on=b.dataset.bp===bp;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});
-      ['px-bezel-top','px-chrome','px-stand'].forEach(i=>$(i).classList.toggle('hidden',!dk));
-      $('px-status').classList.toggle('hidden',dk);$('px-status').classList.toggle('flex',!dk);
-      $('px-island').classList.toggle('hidden',bp!=='mobile');$('px-island').classList.toggle('flex',bp==='mobile');
-      $('px-home').classList.toggle('hidden',dk);$('px-home').classList.toggle('flex',!dk);
-      PX.render()}
-    document.querySelectorAll('.px-bp-btn').forEach(b=>b.addEventListener('click',()=>setBp(b.dataset.bp)));
-    $('px-theme').addEventListener('click',()=>{const d=document.documentElement.classList.toggle('dark');const b=$('px-theme');b.setAttribute('aria-label',d?'Switch to light theme':'Switch to dark theme');b.innerHTML=d?'<i class="fa-solid fa-sun text-amber-300" aria-hidden="true"></i>':'<i class="fa-solid fa-moon" aria-hidden="true"></i>'});
-    $('px-reset').addEventListener('click',()=>{PX.overlay('');App.reset();PX.top();PX.render()});
-    if(typeof ResizeObserver!=='undefined'){const ro=new ResizeObserver(scale);ro.observe($('px-stage'));ro.observe($('px-host'))}
-    addEventListener('resize',scale);
-    /* embed helper: transparent inside the case study, report height to the parent page */
-    if(self!==top){$('px-stage').style.minHeight='0';document.body.style.padding='0';document.body.style.background='transparent';document.documentElement.style.background='transparent';let last=0;
-      const post=()=>{const v=Math.ceil($('px-host').getBoundingClientRect().height);if(Math.abs(v-last)>1){last=v;parent.postMessage({type:'proto-height',height:v},'*')}};
-      if(typeof ResizeObserver!=='undefined')new ResizeObserver(post).observe(document.body);addEventListener('load',post);setInterval(post,800)}
-    const start=()=>{setBp(PX.bp);setTimeout(scale,60)};
-    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
-  })();
-  </script>
-<script src="../theme-sync.js"></script>
+/* ---------- state ---------- */
+function fresh() {
+  return {
+    screen: 'home', cat: 'all', assetTab: 'overview', actFilter: 'all', op: 'Operating', opPending: null,
+    actions: [{ id: 1, st: 'open' }, { id: 2, st: 'scheduled' }], confirmRemove: null,
+    safety: { lock: true, photo: true }, sec: 'lipget', lipTab: 'get',
+    ans: { door: { 0: 'Yes' }, rig: {}, shell: {}, lip: {}, get: {} }, photos: {}, rec: { door: null, rig: null, shell: null, lip: null }, voice: null,
+    sched: {}, repMode: 'yes', repWho: null, editRep: null, parts: { P1: 'regular', P5: 'missing', A5: 'damaged', C4: 'regular', 'WL-Low': 'damaged' },
+    rep: { P1: 'used', P5: 'new' }, incTab: 'point', last: 'Point 5 → Missing', hist: [], scan: 'idle', upload: null, toast: null
+  };
+}
+let S = fresh(), T = null, TT = null;
+
+function secStatus(id) {
+  if (id === 'lipget') {
+    const n = Object.keys(S.ans.get).length, t = GET_QS.length;
+    const out = Object.keys(S.parts).length, reps = Object.keys(S.parts).filter((k) => S.rep[k]).length;
+    if (n === t && (S.repMode === 'no' || reps === out)) return { k: 'done', l: 'Complete', d: n + ' of ' + t + ' answered · ' + out + ' changeouts' };
+    if (n || out) return { k: 'part', l: 'In progress', d: n + ' of ' + t + ' answered · ' + out + ' changeouts · ' + (S.repMode === 'no' ? 'replacements by others' : reps + ' replacements') };
+    return { k: 'todo', l: 'Not started', d: t + ' questions, scan and GET changeouts' };
+  }
+  const s = SECTIONS.find((x) => x.id === id), n = Object.keys(S.ans[id]).length, t = s.qs.length, r = S.rec[id];
+  if (n === t && r) return { k: 'done', l: 'Complete', d: n + ' of ' + t + ' answered · ' + RECS.find((x) => x.k === r).l };
+  if (n || r) return { k: 'part', l: 'In progress', d: n + ' of ' + t + ' answered' + (r ? '' : ' · no recommended action') };
+  return { k: 'todo', l: 'Not started', d: t + ' questions and a recommended action' };
+}
+const STPILL = { done: ['#E3F3E8', '#1B5E20', '#1B5E20'], part: ['#FFF4D1', '#6B4E00', '#B08400'], todo: ['#E4E4E4', '#333', '#BDBDBD'] };
+const stPill = (s) => '<span class="pill" style="background:' + STPILL[s.k][0] + ';color:' + STPILL[s.k][1] + ';border-color:' + STPILL[s.k][2] + '">' + ic(s.k === 'done' ? 'okc' : s.k === 'part' ? 'clock' : 'clear', 'width:16px;height:16px') + s.l + '</span>';
+
+/* ---------- shell ---------- */
+function bar() {
+  return '<header class="bar"><span style="font-weight:700;font-size:22px;letter-spacing:.14em">WEIR</span><span class="app">Asset Intelligence</span><button class="site" type="button" data-a="toast" data-v="Site picker is not part of this prototype">' + ic('pin', 'width:20px;height:20px') + 'Customer name, Site name</button><button class="menu" type="button" aria-label="Menu" data-a="toast" data-v="Menu is not part of this prototype">' + ic('menu', 'width:34px;height:34px') + '</button></header>';
+}
+function pageHead(back, title, sub, extra, ctaHtml) {
+  return '<div class="ph"><button class="back" type="button" data-a="go" data-v="' + back + '" aria-label="Back">' + ic('back') + '</button><div style="flex:1"><h2>' + title + '</h2><div class="s">' + sub + '</div>' + (extra || '') + '</div>' + (ctaHtml || '') + '</div>';
+}
+
+/* ---------- home ---------- */
+function home() {
+  const stats = [['chart', '10', 'Total shovels', '#0A59C2', '#E3ECFA'], ['alert', '12', 'Open actions', '#B3261E', '#FBE9E7'], ['okc', '6', 'Inspected today', '#1B5E20', '#E3F3E8']]
+    .map(([i, n, l, c, b]) => '<div class="card" style="flex-direction:row;align-items:center;gap:18px;padding:22px"><span style="width:60px;height:60px;border-radius:4px;border:1.5px solid ' + c + ';background:' + b + ';color:' + c + ';display:flex;align-items:center;justify-content:center">' + ic(i, 'width:30px;height:30px') + '</span><span><span style="display:block;font-size:40px;font-weight:600;line-height:1">' + n + '</span><span style="font-size:16px">' + l + '</span></span></div>').join('');
+  const list = ASSETS.filter((a) => S.cat === 'all' || a.cat === S.cat);
+  const cards = list.map((a) => {
+    const stc = a.status === 'Operating' ? ['#1B5E20', '#E3F3E8'] : ['#0A4AA3', '#E3ECFA'];
+    return '<button type="button" data-a="asset" style="text-align:left;background:#fff;border:2px solid #fff;border-radius:6px;padding:22px 24px;display:flex;flex-direction:column;gap:12px;color:#1A1A1A">' +
+      '<span style="display:flex;justify-content:space-between;align-items:center;width:100%"><span style="font-size:26px;font-weight:500">' + a.id + '</span><span style="width:48px;height:48px;border-radius:24px;background:#EEF0F3;display:flex;align-items:center;justify-content:center">' + ic('chev') + '</span></span>' +
+      '<span style="font-size:16px;font-weight:500">' + a.att + ' | ' + a.type + '</span>' +
+      '<span style="display:flex;gap:10px;flex-wrap:wrap"><span class="pill" style="height:34px;font-size:14px;color:' + stc[0] + ';background:' + stc[1] + ';border-color:' + stc[0] + '">' + a.status + '</span>' +
+      '<span class="pill" style="height:34px;font-size:14px;' + (a.synced ? 'color:#1B5E20;background:#E3F3E8;border-color:#1B5E20' : 'color:#B3261E;background:#FBE9E7;border-color:#B3261E') + '">' + ic(a.synced ? 'sync' : 'nosync', 'width:18px;height:18px') + (a.synced ? 'Synced' : 'Not synced') + '</span></span>' +
+      '<span style="font-size:14px;color:#3E3E3E">Last inspection <b style="display:block;font-size:17px;color:#1A1A1A;font-weight:600">' + a.last + '</b></span>' +
+      '<span style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#F2F3F5;border-radius:4px;padding:12px 0">' +
+      [[a.mon, 'Monitoring', '#1A1A1A'], [a.sch, 'Scheduled actions', '#1A1A1A'], [a.pend, 'Pending schedule', a.pend ? '#A35A00' : '#1A1A1A']].map(([n, l, c], i) => '<span style="padding:0 14px;' + (i ? 'border-left:1px solid #C9CCD1' : '') + '"><span style="display:block;font-size:26px;color:' + c + '">' + n + '</span><span style="font-size:13px;color:#333">' + l + '</span></span>').join('') + '</span>' +
+      (a.pend ? '' : '<span style="height:52px;border-radius:4px;border:1.5px solid #1B5E20;background:#E3F3E8;color:#1B5E20;display:flex;align-items:center;gap:10px;padding:0 16px;font-size:16px;font-weight:500">' + ic('okc') + 'All actions scheduled</span>') +
+      '</button>';
+  }).join('') || '<div class="card"><span style="font-size:17px">No assets of this type at this site.</span></div>';
+  return bar() + '<div class="scroll" data-keep="1"><div class="grid3" style="gap:16px">' + stats + '</div>' +
+    '<div class="tabs" role="tablist" aria-label="Machine type">' + CATS.map(([k, l]) => '<button class="tab" role="tab" type="button" data-a="cat" data-v="' + k + '" aria-selected="' + (S.cat === k) + '">' + l + '</button>').join('') + '</div>' +
+    '<div class="grid2" style="gap:16px;align-items:start">' + cards + '</div></div>';
+}
+
+/* ---------- asset ---------- */
+function actionCard(a) {
+  const isOpen = a.st === 'open';
+  const badge = isOpen ? '<span class="pill" style="color:#B3261E;background:#fff;border-color:#B3261E">Open</span>' : '<span class="pill" style="color:#0A4AA3;background:#E3ECFA;border-color:#0A4AA3">Scheduled: 12 Mar 2026</span>';
+  const confirming = S.confirmRemove === a.id;
+  return '<div style="border:1.5px solid #9A9A9A;border-radius:6px;background:#F4F4F4;padding:18px 20px;display:flex;flex-direction:column;gap:10px">' +
+    '<div style="display:flex;justify-content:space-between;gap:12px"><b style="font-size:16px;font-weight:600">Customer name | Site name</b>' + badge + '</div>' +
+    '<span style="font-size:15px">&lt;Date&gt;</span><span style="font-size:15px">Equipment name: <b>Section – Sub section</b></span>' +
+    '<span style="font-size:15px">Inspection:<br>• Visible cracks on &lt;sub section&gt;</span>' +
+    '<span style="font-size:15px">Recommended action: <b>Field Repair</b></span>' +
+    '<span style="font-size:15px;color:#3E3E3E">Surface erosion noted on upper section, material loss approx. 15%</span>' +
+    (confirming
+      ? '<div style="display:flex;align-items:center;gap:12px;background:#FBE9E7;border:1.5px solid #B3261E;border-radius:4px;padding:10px 10px 10px 16px"><span style="flex:1;font-size:16px;font-weight:500;color:#7A1C16">Remove this action?</span><button class="btn" type="button" data-a="keep">Keep</button><button class="btn" type="button" data-a="remove" data-v="' + a.id + '" style="background:#B3261E;border-color:#B3261E;color:#fff">' + ic('trash') + 'Yes, remove</button></div>'
+      : '<div style="display:flex;gap:12px;margin-top:4px"><button class="btn pri" type="button" data-a="toast" data-v="Editing actions is not part of this prototype" style="flex:1;height:72px;font-size:19px">' + ic('edit') + 'Edit</button><button class="btn" type="button" data-a="askremove" data-v="' + a.id + '" style="height:72px;border-color:#B3261E;color:#B3261E;width:150px">' + ic('trash') + 'Remove</button></div>') +
+    '</div>';
+}
+function assetOverview() {
+  const opBtns = [['Operating', 'pulse', '#1B5E20', '#E3F3E8'], ['Maintenance', 'wrench', '#6B4E00', '#FFF4D1'], ['Parked', 'pause', '#0A4AA3', '#E3ECFA']].map(([l, i, c, b]) => {
+    const on = S.op === l;
+    return '<button type="button" data-a="op" data-v="' + l + '" aria-pressed="' + on + '" style="height:72px;border-radius:4px;border:' + (on ? '3px solid ' + c : '2px solid #6B6B6B') + ';background:' + (on ? b : '#fff') + ';color:' + (on ? c : '#1A1A1A') + ';display:flex;align-items:center;justify-content:center;gap:10px;font-size:17px;font-weight:' + (on ? 600 : 500) + '">' + ic(i) + l + '</button>';
+  }).join('');
+  const opConfirm = S.opPending ? '<div style="background:#FFF4D1;border:1.5px solid #B08400;border-radius:4px;padding:12px;display:flex;flex-direction:column;gap:10px"><span style="font-size:16px;font-weight:500">Change status to ' + S.opPending + '?</span><div class="grid2"><button class="btn" type="button" data-a="opcancel">Cancel</button><button class="btn pri" type="button" data-a="opok">Confirm</button></div></div>' : '';
+  const info = [['Weight', '55 t'], ['Capacity', '32 m³']].map(([k, v]) => '<div class="kv"><span>' + k + '</span><b style="font-weight:500">' + v + '</b></div>').join('');
+  const mach = [['Type', 'Cable Shovel'], ['Equipment ID', 'CS-001'], ['Manufacturer', 'Komatsu Mining'], ['Model', 'P&amp;H 4100XPC']].map(([k, v]) => '<div class="kv"><span>' + k + '</span><b style="font-weight:500">' + v + '</b></div>').join('');
+  const lens = lengthCards(PREV_LEN, 60);
+  const strip = [1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => {
+    const r = n === 1 ? 'regular' : n === 4 ? 'damaged' : n === 5 ? 'missing' : null, R = r && REASONS[r];
+    return '<div style="display:flex;flex-direction:column;align-items:center;gap:6px"><span style="font-size:14px;font-weight:600">' + n + '</span><span style="width:40px;height:62px;border-radius:5px 5px 12px 12px;display:flex;align-items:center;justify-content:center;background:' + (R ? R.bg : '#D6D6D6') + ';color:' + (R ? R.fg : '#555') + ';border:2px solid ' + (R ? R.bd : '#BDBDBD') + '">' + (R ? ic(R.i, 'width:22px;height:22px') : '') + '</span><span style="font-size:11px;font-weight:600;min-height:14px">' + (R ? R.s : '') + '</span></div>';
+  }).join('');
+  const acts = S.actions.filter((a) => S.actFilter === 'all' || a.st === S.actFilter);
+  const cnt = (k) => S.actions.filter((a) => a.st === k).length;
+  return '<div style="display:grid;grid-template-columns:280px minmax(0,1fr);gap:16px;align-items:start">' +
+    '<div style="display:flex;flex-direction:column;gap:16px">' +
+    '<section class="card"><h3>Operational status</h3><div style="display:flex;flex-direction:column;gap:10px">' + opBtns + '</div>' + opConfirm + '</section>' +
+    '<section class="card" style="gap:6px"><h3>Shovel information</h3><b style="font-size:17px;font-weight:600;margin-top:8px">DIP-12345</b><span style="font-size:15px">ESCO (53CF Dipper)</span>' + info +
+    '<button class="btn" type="button" data-a="toast" data-v="Manage attachment is not part of this prototype" style="margin:8px 0">Manage attachment</button>' +
+    '<span class="lbl" style="border-bottom:1.5px solid #333;padding-bottom:6px;margin-top:6px">Machine</span>' + mach +
+    '<span class="lbl" style="border-bottom:1.5px solid #333;padding-bottom:6px;margin-top:10px">Uptime</span><button class="btn" type="button" data-a="toast" data-v="Updating hours is not part of this prototype" style="margin-top:8px">' + ic('edit') + '12,450 hrs</button></section></div>' +
+    '<div style="display:flex;flex-direction:column;gap:16px">' +
+    '<section class="card"><div><h3>Last inspection</h3><span style="font-size:14px;color:#3E3E3E">8 Mar 2026 · J. Peterson</span></div>' +
+    '<div class="find"><b style="font-size:15px;font-weight:600">Key findings summary</b><ul>' + FINDINGS.map((f) => '<li>' + f + '</li>').join('') + '</ul></div>' +
+    '<div style="display:flex;justify-content:space-between"><b style="font-size:15px;font-weight:600">3D GET scan</b><span style="font-size:14px">Previous scan</span></div>' +
+    '<img src="get-scan.jpg" alt="3D point cloud of the bucket teeth with measured lengths" style="width:100%;border-radius:2px;display:block">' + lens +
+    '<div class="grid2"><button class="btn" type="button" data-a="toast" data-v="Upload starts from the GET inspection in this prototype">' + ic('upload') + 'Upload scan</button><button class="btn pri" type="button" data-a="goget">' + ic('video') + 'New scan</button></div>' +
+    '<b style="font-size:15px;font-weight:600;margin-top:6px">Last changeout selection</b><div style="display:flex;justify-content:space-between;background:#F4F4F4;border-radius:4px;padding:14px 12px">' + strip + '</div></section>' +
+    '<section class="card"><h3>Manage actions (' + S.actions.length + ')</h3><span style="font-size:15px">Actions created from inspection R-001 (2026-03-08)</span>' +
+    '<div class="tabs" role="tablist">' + [['all', 'All (' + S.actions.length + ')'], ['open', 'Open (' + cnt('open') + ')'], ['scheduled', 'Scheduled (' + cnt('scheduled') + ')']].map(([k, l]) => '<button class="tab" role="tab" type="button" data-a="af" data-v="' + k + '" aria-selected="' + (S.actFilter === k) + '">' + l + '</button>').join('') + '</div>' +
+    (acts.map(actionCard).join('') || '<span style="font-size:16px;color:#3E3E3E">No actions here.</span>') + '</section></div></div>';
+}
+function lengthCards(arr, h) {
+  return '<div style="display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px">' + arr.map((v, i) => {
+    const miss = v === null, warn = !miss && v < 338;
+    const bg = miss ? '#FBE9E7' : warn ? '#FFF4D1' : '#F2F2F2', bd = miss ? '#C62828' : warn ? '#B08400' : '#BDBDBD';
+    return '<div style="height:' + (h + 26) + 'px;border-radius:4px;border:1.5px solid ' + bd + ';background:' + bg + ';display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0"><span style="font-size:12px">' + (i + 1) + '</span>' +
+      (miss ? ic('x', 'width:22px;height:22px;color:#C62828') + '<span style="font-size:11px;font-weight:600;color:#8E1B1B">Missing</span>' : '<b style="font-size:20px;font-weight:600;line-height:1.1;color:' + (warn ? '#6B4E00' : '#1A1A1A') + '">' + v + '</b><span style="font-size:11px">mm</span>') + '</div>';
+  }).join('') + '</div>';
+}
+function history() {
+  const card = '<button type="button" data-a="toast" data-v="Full reports are not part of this prototype" style="text-align:left;background:#fff;border:0;border-radius:6px;padding:18px 20px;display:flex;flex-direction:column;gap:10px;color:#1A1A1A">' +
+    '<span style="display:flex;justify-content:space-between;width:100%;font-size:19px">Report ID' + ic('chev') + '</span>' +
+    '<span class="grid2" style="gap:8px"><span><span style="font-size:13px">Report date</span><b style="display:block;font-size:16px;font-weight:600">2026-03-08</b></span><span><span style="font-size:13px">Inspector</span><b style="display:block;font-size:16px;font-weight:600">John Smith</b></span></span>' +
+    '<span style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#F2F3F5;border-radius:4px;padding:10px 0">' + [['2', 'Monitoring', '#1A1A1A'], ['18', 'Scheduled', '#1A1A1A'], ['8', 'Pending schedule', '#A35A00']].map(([n, l, c], i) => '<span style="padding:0 10px;' + (i ? 'border-left:1px solid #C9CCD1' : '') + '"><span style="display:block;font-size:22px;color:' + c + '">' + n + '</span><span style="font-size:12px">' + l + '</span></span>').join('') + '</span>' +
+    '<span class="find" style="font-size:14px"><b style="font-weight:600">Key findings summary</b><ul style="font-size:13px">' + FINDINGS.map((f) => '<li>' + f + '</li>').join('') + '</ul></span>' +
+    '<span style="font-size:13px">Media preview</span><span class="grid3" style="gap:8px"><img src="media-1.jpg" alt="Inspection photo of a worn tooth" style="width:100%;border-radius:4px"><img src="media-2.jpg" alt="Inspection photo of the bucket lip" style="width:100%;border-radius:4px"><img src="media-3.jpg" alt="Inspection photo of the bucket shell" style="width:100%;border-radius:4px"></span></button>';
+  return '<div class="grid2" style="gap:16px">' + card + card + card + card + '</div>';
+}
+function asset() {
+  const tabs = [['overview', 'Overview'], ['docs', 'Documents'], ['history', 'Report history'], ['notes', 'Internal notes']];
+  let body = '';
+  if (S.assetTab === 'overview') body = assetOverview();
+  else if (S.assetTab === 'history') body = history();
+  else body = '<div class="card"><span style="font-size:17px">' + (S.assetTab === 'docs' ? 'Documents' : 'Internal notes') + ' are not part of this prototype.</span></div>';
+  return bar() + '<div class="scroll" data-keep="1">' +
+    pageHead('home', 'CS-001', 'Cable Shovel • North Pit Fleet A', '', '<button class="cta" type="button" data-a="go" data-v="insp">' + ic('doc', 'width:30px;height:30px') + 'Inspect asset</button>') +
+    '<div class="tabs" role="tablist">' + tabs.map(([k, l]) => '<button class="tab" role="tab" type="button" data-a="atab" data-v="' + k + '" aria-selected="' + (S.assetTab === k) + '">' + l + '</button>').join('') + '</div>' + body + '</div>';
+}
+
+/* ---------- inspection landing ---------- */
+function insp() {
+  const ok = S.safety.lock && S.safety.photo;
+  const done = SECTIONS.filter((s) => secStatus(s.id).k === 'done').length;
+  const row = (k, l) => {
+    const on = S.safety[k];
+    return '<button type="button" role="checkbox" aria-checked="' + on + '" data-a="safety" data-v="' + k + '" style="min-height:84px;border-radius:4px;border:2px solid ' + (on ? '#1B5E20' : '#8A8A8A') + ';background:' + (on ? '#F0F8F2' : '#fff') + ';display:flex;align-items:center;gap:18px;padding:0 20px;text-align:left;color:#1A1A1A;font-size:19px">' +
+      '<span style="width:44px;height:44px;border-radius:6px;border:3px solid ' + (on ? '#1B5E20' : '#6B6B6B') + ';background:' + (on ? '#1B5E20' : '#fff') + ';color:#fff;display:flex;align-items:center;justify-content:center;flex:none">' + (on ? ic('check', 'width:30px;height:30px;stroke-width:3.2') : '') + '</span>' + l + '</button>';
+  };
+  const secs = SECTIONS.map((s) => {
+    const st = secStatus(s.id);
+    return '<button type="button" data-a="sec" data-v="' + s.id + '" ' + (ok ? '' : 'disabled') + ' style="min-height:96px;border-radius:4px;border:1.5px solid ' + (ok ? '#6B6B6B' : '#C9C9C9') + ';background:' + (ok ? '#fff' : '#F2F2F2') + ';display:flex;align-items:center;gap:16px;padding:0 20px 0 24px;text-align:left;color:' + (ok ? '#1A1A1A' : '#555') + '">' +
+      '<span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:21px">' + s.name + '</span><span style="font-size:14px;color:#3E3E3E">' + st.d + '</span></span>' + stPill(st) + (ok ? ic('chev', 'width:30px;height:30px') : ic('lock', 'width:26px;height:26px')) + '</button>';
+  }).join('');
+  return bar() + '<div class="scroll" data-keep="1">' +
+    pageHead('asset', 'Inspection – CS-001', 'Cable Shovel • DIP-12345', '<div style="font-size:15px;color:#333;margin-top:4px">Last saved: 12 Sep 2026 (09:45)</div>', '<button class="cta" type="button" ' + (done === 4 && ok ? '' : 'disabled') + ' data-a="toast" data-v="Inspection submitted (prototype)">Complete inspection</button>') +
+    '<section class="card" style="background:' + (ok ? '#F0F8F2' : '#FBEDEB') + ';border:2px solid ' + (ok ? '#1B5E20' : '#B3261E') + '"><div style="display:flex;align-items:center;gap:12px;color:' + (ok ? '#1B5E20' : '#A32019') + '">' + ic(ok ? 'okc' : 'alert', 'width:30px;height:30px') + '<h3 style="font-weight:600">' + (ok ? 'Safety confirmed' : 'Safety confirmation required') + '</h3></div>' +
+    row('lock', 'Lockout/Isolation confirmed and verified') + row('photo', 'Photo permission restrictions noted and understood') + '</section>' +
+    '<section class="card"><h3>Select section to inspect</h3>' +
+    '<div class="find"><b style="font-size:15px;font-weight:600">Previous inspection findings</b><ul>' + FINDINGS.map((f) => '<li>' + f + '</li>').join('') + '</ul></div>' +
+    '<div style="background:#F4F4F4;border-radius:4px;padding:16px 18px;display:flex;flex-direction:column;gap:10px"><div style="display:flex;justify-content:space-between"><b style="font-size:17px;font-weight:500">Inspection progress</b><span style="font-size:16px">' + done + ' of 4 sections complete</span></div><div style="height:14px;border-radius:7px;background:#D9D9D9;overflow:hidden"><div style="height:100%;width:' + done * 25 + '%;background:#0A59C2"></div></div></div>' +
+    (ok ? '' : '<div style="display:flex;align-items:center;gap:10px;font-size:16px;color:#333">' + ic('lock') + 'Confirm both safety checks above to open the sections.</div>') + secs + '</section></div>';
+}
+
+/* ---------- section pages ---------- */
+function qBlock(key, list) {
+  return list.map(([q, n], qi) => {
+    const v = S.ans[key][qi], ph = (S.photos[key + qi] || 0);
+    return '<div role="group" aria-label="' + esc(q) + '" style="display:flex;flex-direction:column;gap:12px;padding:6px 0 14px;border-bottom:1px solid #E0E0E0">' +
+      '<div style="display:flex;align-items:center;justify-content:space-between;gap:16px"><span style="font-size:18px;font-weight:500">' + q + '</span>' +
+      '<button type="button" class="btn" data-a="photo" data-v="' + key + qi + '" style="height:60px;flex:none;' + (ph ? 'border-color:#0A59C2;color:#0A59C2' : '') + '">' + ic('cam') + (ph ? ph + ' photo' + (ph > 1 ? 's' : '') : 'Add photo') + '</button></div>' +
+      '<div class="' + (n === 2 ? 'grid2' : 'grid3') + '">' + OPTS[n].map((o) => '<button type="button" class="ans" data-a="ans" data-k="' + key + '" data-q="' + qi + '" data-v="' + o + '" aria-pressed="' + (v === o) + '">' + (v === o ? ic('check') : '') + o + '</button>').join('') + '</div></div>';
+  }).join('');
+}
+function comments(key, title) {
+  const rec = S.voice === key;
+  return '<div style="display:flex;flex-direction:column;gap:12px"><div style="display:flex;align-items:center;justify-content:space-between;gap:16px"><h3>' + title + '</h3>' +
+    '<button type="button" class="btn" data-a="voice" data-v="' + key + '" style="' + (rec ? 'background:#B3261E;border-color:#B3261E;color:#fff' : '') + '">' + (rec ? '<span style="width:14px;height:14px;border-radius:7px;background:#fff;animation:rec 1s infinite"></span>Stop recording' : ic('mic') + 'Record voice note') + '</button></div>' +
+    '<label style="display:flex;flex-direction:column;gap:6px"><span class="lbl" style="font-weight:500">Type a comment, or record a voice note</span><textarea aria-label="' + title + '" placeholder="Optional"></textarea></label></div>';
+}
+function schedBlock(key) {
+  const s = S.sched[key] || {};
+  let h = '<div style="display:flex;flex-direction:column;gap:12px"><h3>Schedule action</h3><div class="grid3">' +
+    [['complete', 'Mark as complete'], ['schedule', 'Schedule'], ['later', 'Schedule later']].map(([k, l]) => '<button type="button" class="btn" data-a="sm" data-k="' + key + '" data-v="' + k + '" aria-pressed="' + (s.m === k) + '" style="height:72px">' + l + '</button>').join('') + '</div>';
+  if (s.m === 'schedule') {
+    h += '<span class="lbl" style="font-size:15px;margin-top:4px">Date</span><div style="display:flex;flex-wrap:wrap;gap:10px">' + ['Today', 'Tomorrow', 'Next shutdown', 'Pick a date'].map((d) => '<button type="button" class="chip" data-a="sd" data-k="' + key + '" data-v="' + d + '" aria-pressed="' + (s.d === d) + '">' + d + '</button>').join('') + '</div>' +
+      '<span class="lbl" style="font-size:15px;margin-top:4px">Set a reminder? (Optional)</span><div class="grid3">' + ['None', '1 day before', '1 week before'].map((d) => '<button type="button" class="btn" data-a="sr" data-k="' + key + '" data-v="' + d + '" aria-pressed="' + (s.r === d) + '">' + d + '</button>').join('') + '</div>';
+  }
+  return h + '</div>';
+}
+function recBlock(key) {
+  const r = S.rec[key];
+  return '<div style="display:flex;flex-direction:column;gap:12px"><h3>Recommended action</h3><div class="grid4">' + RECS.map((x) => {
+    const on = r === x.k;
+    return '<button type="button" data-a="rec" data-k="' + key + '" data-v="' + x.k + '" aria-pressed="' + on + '" style="height:96px;border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:17px;font-weight:' + (on ? 600 : 500) + ';background:' + (on ? x.bg : '#fff') + ';color:' + (on ? x.fg : '#1A1A1A') + ';border:' + (on ? '4px solid #1A1A1A' : '2px solid #8A8A8A') + '">' + ic(x.i, 'width:30px;height:30px') + x.l + '</button>';
+  }).join('') + '</div></div>';
+}
+function secChips() {
+  return '<nav aria-label="Sections" style="display:flex;gap:8px;overflow-x:auto;padding-bottom:2px">' + SECTIONS.map((s) => {
+    const st = secStatus(s.id), on = S.sec === s.id;
+    return '<button type="button" data-a="sec" data-v="' + s.id + '" ' + (on ? 'aria-current="page"' : '') + ' style="flex:none;height:64px;padding:0 18px;border-radius:32px;border:2px solid ' + (on ? '#0B2552' : '#8A8A8A') + ';background:' + (on ? '#0B2552' : '#fff') + ';color:' + (on ? '#fff' : '#1A1A1A') + ';display:flex;align-items:center;gap:8px;font-size:15px;font-weight:500;white-space:nowrap">' + ic(st.k === 'done' ? 'okc' : st.k === 'part' ? 'clock' : 'clear', 'width:22px;height:22px') + s.name + '</button>';
+  }).join('') + '</nav>';
+}
+function foot() {
+  const st = secStatus(S.sec), i = SECTIONS.findIndex((x) => x.id === S.sec), nx = SECTIONS[i + 1];
+  return '<div class="foot"><span aria-live="polite" style="flex:1;font-size:15px;color:#333">' + ic('okc', 'width:20px;height:20px;vertical-align:-4px;color:#1B5E20') + ' Saved · ' + st.d + '</span>' +
+    '<button class="btn" type="button" data-a="go" data-v="insp" style="height:72px">All sections</button>' +
+    '<button class="btn pri" type="button" data-a="' + (nx ? 'sec' : 'go') + '" data-v="' + (nx ? nx.id : 'insp') + '" style="height:72px;min-width:240px;font-size:18px">' + (nx ? 'Next: ' + nx.name.split('/')[0].split(' & ')[0] : 'Finish sections') + ic('chev') + '</button></div>';
+}
+function stdSection(s) {
+  return '<section class="card"><h3>Inspection questions</h3>' + qBlock(s.id, s.qs) + '</section>' +
+    '<section class="card">' + comments(s.id + 'c', 'Inspection comments') + '</section>' +
+    '<section class="card">' + recBlock(s.id) + (S.rec[s.id] && S.rec[s.id] !== 'none' ? '<hr style="border:0;border-top:1px solid #E0E0E0;width:100%;margin:6px 0">' + comments(s.id + 'a', 'Action comments') + schedBlock(s.id) : '') + '</section>';
+}
+const SHAPES = {
+  wing: { w: 94, h: 78, d: 'M20,1 L74,1 Q79,1 80,6 L93,68 Q94,77 85,77 L9,77 Q0,77 1,68 L14,6 Q15,1 20,1 Z', by: 9, cy: 50 },
+  center: { w: 66, h: 80, d: 'M12,1 L54,1 Q58,1 58.6,5 L65.5,72 Q66,79 59,79 L7,79 Q0,79 0.5,72 L7.4,5 Q8,1 12,1 Z', by: 15, cy: 54 },
+  adapter: { w: 68, h: 112, d: 'M4,6 Q34,-1 64,6 Q67,7 67,11 L67,70 Q67,76 61,77 L52,78 Q49,79 49,83 L47,106 Q46.5,111 42,111 L26,111 Q21.5,111 21,106 L19,83 Q19,79 16,78 L7,77 Q1,76 1,70 L1,11 Q1,7 4,6 Z', by: 9, cy: 50 },
+  point: { w: 60, h: 128, d: 'M6,1 L54,1 Q59,1 59,6 L54.5,120 Q54,127 47,127 L13,127 Q6,127 5.5,120 L1,6 Q1,1 6,1 Z', by: 9, cy: 66 }
+};
+const GLYPH = { regular: ['#2E7D32', '<path d="M-6,0 H6 M0,-6 V6" stroke="#2E7D32" stroke-width="3" stroke-linecap="round"/>'], damaged: ['#1A1A1A', '<path d="M0,-7 L7,5.5 H-7 Z" fill="#1A1A1A"/><path d="M0,-2.5 V1.5" stroke="#F2B705" stroke-width="2" stroke-linecap="round"/><circle cx="0" cy="3.6" r="1" fill="#F2B705"/>'], missing: ['#C62828', '<path d="M-5,-5 L5,5 M5,-5 L-5,5" stroke="#C62828" stroke-width="3" stroke-linecap="round"/>'] };
+function partBtn(p) {
+  const r = S.parts[p.id], R = r ? REASONS[r] : null, sh = SHAPES[p.t];
+  const lab = p.t === 'wing' ? p.code.charAt(0) + p.code.slice(1).toLowerCase() : String(p.pos);
+  const bw = p.t === 'wing' ? lab.length * 9 + 10 : 16;
+  const fill = !R ? '#E6E6E6' : r === 'missing' ? R.bg : 'url(#hatch-' + r + ')';
+  const svg = '<svg width="' + sh.w + '" height="' + sh.h + '" viewBox="-1 -1 ' + (sh.w + 2) + ' ' + (sh.h + 2) + '" aria-hidden="true" style="overflow:visible;display:block">' +
+    '<path d="' + sh.d + '" fill="' + fill + '" stroke="' + (R ? R.bd : '#4A4A4A') + '" stroke-width="' + (R ? 2.5 : 1.2) + '"/>' +
+    '<rect x="' + (sh.w / 2 - bw / 2) + '" y="' + sh.by + '" width="' + bw + '" height="20" rx="3" fill="#111"/>' +
+    '<text x="' + sh.w / 2 + '" y="' + (sh.by + 15) + '" text-anchor="middle" font-size="' + (p.t === 'wing' ? 15 : 14) + '" font-weight="600" fill="#fff" font-family="Poppins,system-ui,sans-serif">' + lab + '</text>' +
+    (R ? '<g transform="translate(' + sh.w / 2 + ',' + sh.cy + ')"><circle r="14" fill="#fff" stroke="' + GLYPH[r][0] + '" stroke-width="2"/>' + GLYPH[r][1] + '</g>' : '') + '</svg>';
+  return '<button type="button" data-a="part" data-v="' + p.id + '" aria-label="' + esc(p.name + ': ' + (R ? R.l : 'no changeout selected')) + '" style="width:100%;min-height:' + (sh.h + 16) + 'px;border:0;border-radius:8px;background:transparent;display:flex;align-items:center;justify-content:center;padding:8px 0">' + svg + '</button>';
+}
+const HATCH = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>' +
+  '<pattern id="hatch-regular" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#2E7D32"/><rect width="3" height="8" fill="#256B29"/></pattern>' +
+  '<pattern id="hatch-damaged" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#F2B705"/><rect width="3" height="8" fill="#D9A300"/></pattern></defs></svg>';
+function getTab() {
+  const scanState = S.scan;
+  const lens = lengthCards(scanState === 'done' ? NEW_LEN : PREV_LEN, 64);
+  const outCount = Object.keys(S.parts).length;
+  const legend = ['regular', 'damaged', 'missing'].map((k) => { const R = REASONS[k]; return '<span style="display:flex;align-items:center;gap:8px;font-size:15px;font-weight:500"><span style="width:32px;height:32px;border-radius:16px;display:flex;align-items:center;justify-content:center;background:' + R.bg + ';color:' + R.fg + ';border:2px solid ' + R.bd + '">' + ic(R.i, 'width:18px;height:18px') + '</span>' + R.l + '</span>'; }).join('') +
+    '<span style="display:flex;align-items:center;gap:8px;font-size:15px;font-weight:500"><span style="width:32px;height:32px;border-radius:16px;border:2px solid #8A8A8A;background:#fff"></span>No changeout selected</span>';
+  const tapGuide = ['regular', 'damaged', 'missing', null].map((k, i) => '<span style="display:flex;align-items:center;gap:6px"><b style="width:28px;height:28px;border-radius:14px;background:#0B2552;color:#fff;font-size:14px;display:flex;align-items:center;justify-content:center">' + (i + 1) + '</b>' + (k ? REASONS[k].s : 'Back to default') + '</span>').join('<span aria-hidden="true" style="color:#6B6B6B">→</span>');
+  const divider = (label) => '<div style="display:flex;align-items:center;gap:0;margin-top:6px"><span style="flex:1;height:1.5px;background:#BDBDBD"></span><span style="background:#E4E4E4;border-radius:4px;padding:4px 16px;font-size:15px;color:#333">' + label + '</span><span style="flex:1;height:1.5px;background:#BDBDBD"></span></div>';
+  const wing = (side) => {
+    const ps = PARTS.filter((p) => p.id.startsWith(side));
+    return '<div style="display:flex;flex-direction:column;gap:6px"><span style="text-align:center;background:#E4E4E4;border-radius:3px;padding:3px;font-size:15px;color:#333">' + (side === 'WL' ? 'Left' : 'Right') + ' wing shrouds</span><div style="border:1.5px solid #ABABAB;border-radius:6px;padding:4px 6px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))">' + ps.map((p) => partBtn(p)).join('') + '</div></div>';
+  };
+  const row = (t) => '<div style="display:grid;grid-template-columns:repeat(18,minmax(0,1fr))">' +
+    PARTS.filter((p) => p.t === t).map((p, i) => '<div style="grid-column:' + (t === 'center' ? 2 + i * 2 : 1 + i * 2) + ' / span 2">' + partBtn(p) + '</div>').join('') + '</div>';
+  const INC_TXT = { regular: ['Regular replacement', '#1B5E20'], damaged: ['Damaged', '#7A5600'], missing: ['Missing', '#B3261E'] };
+  const strip = (p) => {
+    const same = PARTS.filter((x) => x.t === p.t);
+    return '<span aria-hidden="true" style="display:flex;gap:4px;align-items:flex-end;flex:none">' + same.map((x) => {
+      const r = S.parts[x.id], R = r && REASONS[r], me = x.id === p.id;
+      return '<span style="width:' + (p.t === 'wing' ? 16 : 13) + 'px;height:' + (me ? 38 : 30) + 'px;border-radius:2px 2px 5px 5px;background:' + (me ? R.bg : '#D6D6D6') + ';border:' + (me ? '2px solid ' + R.bd : '1px solid #C4C4C4') + (p.t === 'wing' && x.id === 'WR-Low' ? ';margin-left:10px' : '') + '"></span>';
+    }).join('') + '</span>';
+  };
+  const posLabel = (p) => p.t === 'wing' ? (p.id.startsWith('WL') ? 'Left wing' : 'Right wing') + ' · ' + p.code.charAt(0) + p.code.slice(1).toLowerCase() : 'Position ' + p.pos;
+  const TYPE_NAME = { point: 'Point', adapter: 'Adapter', center: 'Center shroud', wing: 'Wing shroud' };
+  const incParts = PARTS.filter((p) => S.parts[p.id] && p.t === S.incTab);
+  const incRows = incParts.map((p) => {
+    const r = S.parts[p.id], R = REASONS[r], rp = S.rep[p.id], open = !rp || S.editRep === p.id;
+    const repLine = rp ? (rp === 'later' ? '<span style="color:#3E3E3E">No replacement at this time</span>' : '<span style="color:#0A4AA3">Replace with <b>' + rp.toUpperCase() + '</b> part</span>') : '<span style="color:#3E3E3E">Replacement not declared yet</span>';
+    return '<div style="display:flex;flex-direction:column;gap:12px;padding:16px 0;border-top:1px solid #D0D0D0">' +
+      '<div style="display:flex;align-items:center;gap:16px">' +
+      '<div style="flex:1;display:flex;flex-direction:column;gap:4px"><b style="font-size:19px;font-weight:600">' + posLabel(p) + '</b><span style="font-size:14px;color:#333">' + TYPE_NAME[p.t] + '</span>' +
+      '<span style="display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:' + INC_TXT[r][1] + '"><span style="width:26px;height:26px;border-radius:13px;display:flex;align-items:center;justify-content:center;background:' + R.bg + ';color:' + R.fg + ';border:2px solid ' + R.bd + '">' + ic(R.i, 'width:15px;height:15px') + '</span>' + INC_TXT[r][0] + '</span>' +
+      '<span style="display:flex;align-items:center;gap:8px;font-size:15px">' + ic('swap', 'width:20px;height:20px;color:#0A4AA3') + repLine + '</span></div>' +
+      strip(p) +
+      '<div style="display:flex;flex-direction:column;align-items:flex-end;gap:10px;flex:none;width:170px">' +
+      (rp ? '<span class="pill" style="height:34px;font-size:14px;color:#1B5E20;background:#E3F3E8;border-color:#1B5E20">' + ic('okc', 'width:18px;height:18px') + 'Declared</span>' : '<span class="pill" style="height:34px;font-size:14px;color:#0A4AA3;background:#E3ECFA;border-color:#0A4AA3">In progress</span>') +
+      (rp ? '<button type="button" class="btn pri" data-a="editrep" data-v="' + p.id + '" aria-expanded="' + open + '" aria-label="Change replacement for ' + esc(posLabel(p) + ' ' + TYPE_NAME[p.t]) + '" style="height:64px;width:100%">' + ic('edit') + (open ? 'Close' : 'Change') + '</button>' : '') + '</div></div>' +
+      (open ? '<div class="grid3">' + Object.entries(REPS).map(([k, [l, i]]) => '<button type="button" class="btn" data-a="rep" data-k="' + p.id + '" data-v="' + k + '" aria-pressed="' + (rp === k) + '" style="height:72px">' + ic(i) + l + '</button>').join('') + '</div>' : '') +
+      '</div>';
+  }).join('') || '<span style="font-size:16px;color:#3E3E3E;padding:12px 0">No ' + INC_TABS.find((x) => x[0] === S.incTab)[1].toLowerCase() + ' declared as outgoing.</span>';
+  const incTabs = INC_TABS.map(([k, l]) => {
+    const n = PARTS.filter((p) => p.t === k && S.parts[p.id]).length, open = PARTS.filter((p) => p.t === k && S.parts[p.id] && !S.rep[p.id]).length;
+    return '<button class="tab" role="tab" type="button" data-a="inct" data-v="' + k + '" aria-selected="' + (S.incTab === k) + '" style="font-size:15px">' + l + ' (' + n + ')' + (open ? ' <span style="display:inline-block;width:10px;height:10px;border-radius:5px;background:#0A59C2;margin-left:4px" aria-label="needs a replacement"></span>' : '') + '</button>';
+  }).join('');
+  const declared = PARTS.filter((p) => S.parts[p.id] && S.rep[p.id]).length;
+  const master = '<div role="group" aria-label="Who declares replacements" style="background:#F4F6F9;border:1.5px solid #C9CED6;border-radius:6px;padding:18px 20px;display:flex;flex-direction:column;gap:12px">' +
+    '<b style="font-size:18px;font-weight:600">Will you declare the replacement parts?</b><span style="font-size:15px;color:#333">Replacements may be declared by the customer or a third party instead.</span>' +
+    '<div class="grid2">' + [['yes', 'Yes, I will declare them'], ['no', 'No, someone else will']].map(([k, l]) => '<button type="button" class="btn" data-a="repmode" data-v="' + k + '" aria-pressed="' + (S.repMode === k) + '" style="height:72px">' + (S.repMode === k ? ic('check') : '') + l + '</button>').join('') + '</div>' +
+    (S.repMode === 'no' ? '<span style="font-size:15px;font-weight:600;margin-top:4px">Who will declare them?</span><div style="display:flex;gap:10px;flex-wrap:wrap">' + ['Customer', 'Third party', 'Not known yet'].map((w) => '<button type="button" class="chip" data-a="repwho" data-v="' + w + '" aria-pressed="' + (S.repWho === w) + '">' + w + '</button>').join('') + '</div>' : '') + '</div>';
+  let incBody = '';
+  if (!outCount) incBody = '<span style="font-size:16px;color:#3E3E3E">No outgoing GET selected, so there is nothing to replace.</span>';
+  else if (S.repMode === 'yes') incBody = '<div class="tabs" role="tablist">' + incTabs + '</div>' + incRows;
+  else if (S.repMode === 'no') incBody = '<div style="display:flex;gap:12px;align-items:center;font-size:16px;background:#E3ECFA;border-radius:4px;padding:14px 16px">' + ic('clock', 'color:#0A4AA3') + '<span>' + outCount + ' replacement' + (outCount === 1 ? '' : 's') + ' left open' + (S.repWho && S.repWho !== 'Not known yet' ? ' for the ' + S.repWho.toLowerCase() + ' to declare' : '') + '. They appear as pending on the asset page.</span></div>';
+  const scanPanel = scanState === 'rec'
+    ? '<div style="border:2px dashed #0A59C2;background:#EEF3FB;border-radius:6px;padding:20px;display:flex;flex-direction:column;gap:12px"><b style="font-size:18px;font-weight:600">Recording scan…</b><span style="font-size:16px">Walk slowly along the teeth, keeping them in frame.</span><div style="height:14px;border-radius:7px;background:#C9D8F0;overflow:hidden"><div style="height:100%;background:#0A59C2;animation:fill 3s linear forwards"></div></div><button class="btn" type="button" data-a="scancancel" style="align-self:flex-start">Cancel</button></div>'
+    : '<div class="grid2"><div style="border:2px dashed #8A8A8A;border-radius:6px;padding:18px;display:flex;flex-direction:column;gap:12px;align-items:stretch"><b style="text-align:center;font-size:16px;font-weight:600">Upload scan</b><label class="btn" style="height:72px;cursor:pointer">' + ic('upload') + (S.upload ? esc(S.upload) : 'Choose file') + '<input type="file" data-a="file" style="position:absolute;opacity:0;width:1px;height:1px"></label></div>' +
+      '<div style="border:2px dashed #0A59C2;background:#EEF3FB;border-radius:6px;padding:18px;display:flex;flex-direction:column;gap:12px"><b style="text-align:center;font-size:16px;font-weight:600">Record new scan</b><button class="btn pri" type="button" data-a="scan" style="height:72px;font-size:19px">' + ic('video') + (scanState === 'done' ? 'Record again' : 'Record video') + '</button></div></div>';
+  return '<section class="card"><h3>Inspection questions</h3>' + qBlock('get', GET_QS) + comments('getc', 'Inspection comments') + '</section>' +
+    '<section class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h3 style="font-size:19px">3D GET scan</h3><button class="btn" type="button" data-a="toast" data-v="Length history is not part of this prototype" style="height:56px;border-color:#0A59C2;color:#0A59C2">' + ic('chart') + 'View length history</button></div>' +
+    '<div style="display:flex;justify-content:space-between;font-size:15px"><b style="font-weight:600">' + (scanState === 'done' ? 'New GET scan' : 'Previous GET scan') + '</b><span>' + (scanState === 'done' ? 'Just now' : '21 Aug 2026 09:32') + '</span></div>' +
+    '<img src="get-scan.jpg" alt="3D point cloud of the bucket teeth with measured lengths" style="width:100%;display:block">' + lens +
+    (scanState === 'done' ? '<div style="background:#E3F3E8;border:1.5px solid #1B5E20;border-radius:4px;padding:12px 16px;font-size:16px;display:flex;gap:10px;align-items:center">' + ic('okc', 'color:#1B5E20') + 'New scan processed. Point 4 is 6 mm shorter than last time.</div>' : '') +
+    '<span class="lbl" style="font-size:15px">New scan</span>' + scanPanel + '</section>' +
+    '<section class="card"><h3>Outgoing GET</h3><span class="lbl" style="font-size:15px">Reason for changeout</span><div style="display:flex;flex-wrap:wrap;gap:10px 22px">' + legend + '</div>' +
+    '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;font-size:15px;background:#F4F6F9;border-radius:4px;padding:12px 14px"><b style="font-weight:600;margin-right:4px">Tap a part:</b>' + tapGuide + '</div>' +
+    HATCH + '<div style="display:grid;grid-template-columns:minmax(0,1fr) 110px minmax(0,1fr)">' + wing('WL') + '<span></span>' + wing('WR') + '</div>' +
+    divider('Center shrouds') + row('center') + divider('Adapters') + row('adapter') + divider('Points') + row('point') +
+    '<div style="display:flex;align-items:center;gap:14px;border-top:1px solid #D0D0D0;padding-top:14px"><div aria-live="polite" style="flex:1;display:flex;flex-direction:column"><span class="lbl">Last change</span><b style="font-size:18px;font-weight:600">' + esc(S.last || 'None yet') + '</b></div><span style="font-size:15px">' + outCount + ' parts outgoing</span><button class="btn" type="button" data-a="undo" ' + (S.hist.length ? '' : 'disabled') + ' style="height:72px">' + ic('undo') + 'Undo</button></div></section>' +
+    '<section class="card" style="border:2px solid #0A59C2"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><h3>Incoming GET (' + outCount + ')</h3>' + (S.repMode === 'yes' && outCount ? '<span style="font-size:15px">' + declared + ' of ' + outCount + ' declared</span>' : '') + '</div>' + (outCount ? master : '') + incBody + '</section>' +
+    '<section class="card">' + comments('geta', 'Action comments') + schedBlock('get') + '</section>';
+}
+function lipTab() {
+  return '<section class="card"><h3>Inspection questions</h3>' + qBlock('lip', LIP_QS) + comments('lipc', 'Inspection comments') + '</section><section class="card">' + recBlock('lip') + '</section>';
+}
+function section() {
+  const sc = SECTIONS.find((x) => x.id === S.sec);
+  const body = S.sec === 'lipget'
+    ? '<div class="tabs" role="tablist" aria-label="Lip and GET">' + [['lip', 'Lip'], ['get', 'GET']].map(([k, l]) => '<button class="tab" role="tab" type="button" data-a="lt" data-v="' + k + '" aria-selected="' + (S.lipTab === k) + '">' + l + '</button>').join('') + '</div>' + (S.lipTab === 'get' ? getTab() : lipTab())
+    : stdSection(sc);
+  return bar() + '<div class="scroll" data-keep="1">' + pageHead('insp', sc.name, 'Inspection – CS-001 · Cable Shovel • DIP-12345') + secChips() + body + '</div>' + foot();
+}
+/* ---------- notes ---------- */
+const STOPS = [['home', '1 Home'], ['asset', '2 Asset'], ['insp', '3 Inspection'], ['door', '4 Section'], ['get', '5 GET']];
+const NOTES = {
+  home: ['Home', 'Find assets with outstanding or scheduled actions.', [
+    '<b>Whole asset card is one target.</b> The original relies on a small chevron; now the full card opens the asset.',
+    '<b>Machine type filters are 64px tall</b> and scroll sideways, so long names no longer wrap to two lines.',
+    '<b>Sync status has an icon, a word and a border</b>, so “Not synced” reads in glare without relying on red text alone.',
+    '<b>Grey label text is darker</b> across the app (#3E3E3E and up) to keep contrast through scratched or tinted screens.']],
+  asset: ['Asset page', 'History, context and light editing.', [
+    '<b>Inspect asset stays the biggest button</b> (80px) and sits where the thumb lands in portrait.',
+    '<b>Changing operational status asks for confirmation.</b> A brushed tap on Maintenance or Parked would otherwise change a live machine status.',
+    '<b>Remove is no longer the same size and weight as Edit.</b> Edit is the wide primary; Remove is narrower and asks “Remove this action?” before acting, with Undo afterwards.',
+    '<b>Tabs and the All / Open / Scheduled filter are 64px.</b>',
+    '<b>Scan lengths are 20px figures</b>; shorter teeth turn amber and missing ones show an icon and the word Missing, not just colour.',
+    'Try: change status, remove an action, open Report history.']],
+  insp: ['Inspection landing', 'The full menu of sections, gated by safety.', [
+    '<b>Safety checks are 84px rows with 44px boxes</b> instead of small checkboxes. Tap anywhere on the row.',
+    '<b>Sections stay locked until both checks are confirmed</b>, with a lock icon and a line saying why. (Open question: should this be enforced?)',
+    '<b>Each section row is 96px</b> and shows a status pill with an icon plus progress, so it is clear what is left.',
+    '<b>Complete inspection is disabled until every section is complete</b>.']],
+  door: ['Section page', 'Answer quickly and add evidence. Shown with Door System.', [
+    '<b>Section chips at the top</b> jump straight to any other section in one tap, and show their status.',
+    '<b>Answers are 72px buttons</b> with a tick when chosen. Selection is a solid fill, not a subtle tint.',
+    '<b>Add photo is a labelled 60px button</b> that counts photos, replacing the small camera icon.',
+    '<b>Record voice note is 64px</b> and turns red with “Stop recording” while active, so it is obvious it is listening.',
+    '<b>Recommended action is four 96px buttons</b> with icons. Action comments and scheduling only appear once an action other than None is chosen.',
+    '<b>Dates are quick chips</b> (Today, Tomorrow, Next shutdown, Pick a date) rather than typing DD/MM/YYYY with gloves.',
+    '<b>The bottom bar is fixed</b>: Saved status, All sections and a large Next button.']],
+  get: ['Lip & GET: GET tab', 'Why each part is coming off, and what replaces it.', [
+    '<b>Tap to cycle, as you specified:</b> 1 tap Regular, 2 taps Damaged, 3 taps Missing, 4th tap back to default. A numbered guide above the diagram spells out the order, so nobody has to remember it.',
+    '<b>Parts keep your exact shapes and layout</b>: wing shrouds Up / Mid / Low, center shrouds offset between positions, adapters and points with their number badges. Each part has a hit area wider and taller than the drawing (about 88 × 94–144px). A chosen reason fills the shape, adds its icon in a white circle, and Regular and Damaged also get diagonal stripes, so the three states differ by more than colour.',
+    '<b>Last change and Undo</b> sit under the diagram, so overshooting the cycle is one tap to fix.',
+    '<b>Incoming GET starts with a master question:</b> will the inspector declare replacements, or will the customer or a third party? Choosing No hides the rows and leaves them pending, so the section can still be completed.',
+    '<b>Incoming rows follow your design:</b> position, GET type, outgoing status, the replacement line and the position strip. Undeclared rows open with New part, Used part and No replacement yet as 72px buttons; declared rows collapse with a 64px Change button in place of the small edit icon.',
+    '<b>Record video and Choose file are 72px.</b> Try Record video to see the scan update.',
+    '<b>Length history</b> is a labelled button rather than a small text link.']]
+};
+const QUESTIONS = ['Should safety confirmation block the sections, or only warn?', 'How often do technicians overshoot the 4-tap cycle with gloves on? Worth watching in a field test.', 'Which actions need a confirm step on site, beyond Remove and status changes?', 'Does a 940px-wide portrait layout match the rugged tablets in use?'];
+function noteKey() { return S.screen === 'section' ? (S.sec === 'lipget' && S.lipTab === 'get' ? 'get' : 'door') : S.screen; }
+function renderNotes() {
+  const k = noteKey(), n = NOTES[k], i = STOPS.findIndex((x) => x[0] === k);
+  $('notes').innerHTML = '<h2>' + n[0] + '</h2><p class="sub">' + n[1] + '</p><h3 style="margin-top:0">Changes for PPE</h3><ol>' + n[2].map((x) => '<li>' + x + '</li>').join('') + '</ol>' +
+    '<h3>Open questions</h3><ul>' + QUESTIONS.filter((q) => !/safety|confirm step/i.test(q)).map((x) => '<li>' + x + '</li>').join('') + '</ul>' +
+    '<div class="nav"><button type="button" data-stop="' + (STOPS[i - 1] ? STOPS[i - 1][0] : '') + '" ' + (i > 0 ? '' : 'disabled') + '>← Previous</button><button type="button" class="pri" data-stop="' + (STOPS[i + 1] ? STOPS[i + 1][0] : '') + '" ' + (i < STOPS.length - 1 ? '' : 'disabled') + '>Next →</button></div>';
+  $('stops').innerHTML = STOPS.map(([key, l]) => '<button class="stop" type="button" data-stop="' + key + '" ' + (key === k ? 'aria-current="step"' : '') + '>' + l + '</button>').join('');
+}
+function goStop(k) {
+  if (!k) return;
+  if (k === 'door') { S.screen = 'section'; S.sec = 'door'; S.safety = { lock: true, photo: true }; }
+  else if (k === 'get') { S.screen = 'section'; S.sec = 'lipget'; S.lipTab = 'get'; S.safety = { lock: true, photo: true }; }
+  else S.screen = k;
+  render(true);
+}
+
+/* ---------- render ---------- */
+function render(reset) {
+  const old = $('dev').querySelector('[data-keep]'), top = old && !reset ? old.scrollTop : 0;
+  const lefts = [...$('dev').querySelectorAll('.tabs,nav[aria-label=Sections]')].map((t) => t.scrollLeft);
+  const scr = { home, asset, insp, section }[S.screen]();
+  $('dev').innerHTML = scr + (S.toast ? '<div class="toast" role="status">' + esc(S.toast.m) + (S.toast.undo ? '<button type="button" data-a="tundo">Undo</button>' : '') + '</div>' : '');
+  const nw = $('dev').querySelector('[data-keep]');
+  if (nw) nw.scrollTop = top;
+  $('dev').querySelectorAll('.tabs,nav[aria-label=Sections]').forEach((t, i) => {
+    if (!reset && lefts[i] != null) t.scrollLeft = lefts[i];
+    const on = t.querySelector('[aria-selected=true],[aria-current=page]');
+    if (on && (on.offsetLeft < t.scrollLeft || on.offsetLeft + on.offsetWidth > t.scrollLeft + t.clientWidth)) t.scrollLeft = on.offsetLeft - 8;
+  });
+  renderNotes();
+}
+function toast(m, undo) { clearTimeout(TT); S.toast = { m, undo }; TT = setTimeout(() => { S.toast = null; render(); }, 4000); }
+function snap() { S.hist = S.hist.concat([{ parts: { ...S.parts }, rep: { ...S.rep }, last: S.last }]).slice(-40); }
+
+$('dev').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-a]');
+  if (!b || b.disabled || b.tagName === 'INPUT') return;
+  const a = b.dataset.a, v = b.dataset.v, k = b.dataset.k;
+  let reset = false;
+  switch (a) {
+    case 'go': S.screen = v; S.toast = null; reset = true; break;
+    case 'asset': S.screen = 'asset'; S.assetTab = 'overview'; reset = true; break;
+    case 'goget': S.screen = 'section'; S.sec = 'lipget'; S.lipTab = 'get'; S.safety = { lock: true, photo: true }; reset = true; break;
+    case 'cat': S.cat = v; break;
+    case 'atab': S.assetTab = v; break;
+    case 'af': S.actFilter = v; break;
+    case 'op': if (v !== S.op) S.opPending = v; break;
+    case 'opok': S.op = S.opPending; S.opPending = null; toast('Status changed to ' + S.op); break;
+    case 'opcancel': S.opPending = null; break;
+    case 'askremove': S.confirmRemove = +v; break;
+    case 'keep': S.confirmRemove = null; break;
+    case 'remove': { const idx = S.actions.findIndex((x) => x.id === +v); const it = S.actions[idx]; S.actions.splice(idx, 1); S.confirmRemove = null; S.lastRemoved = { it, idx }; toast('Action removed', true); break; }
+    case 'tundo': if (S.lastRemoved) { S.actions.splice(S.lastRemoved.idx, 0, S.lastRemoved.it); S.lastRemoved = null; } S.toast = null; break;
+    case 'safety': S.safety[v] = !S.safety[v]; break;
+    case 'sec': S.screen = 'section'; S.sec = v; reset = true; break;
+    case 'lt': S.lipTab = v; reset = true; break;
+    case 'ans': { const m = S.ans[k]; if (m[b.dataset.q] === v) delete m[b.dataset.q]; else m[b.dataset.q] = v; break; }
+    case 'photo': S.photos[v] = (S.photos[v] || 0) + 1; toast('Photo added (simulated)'); break;
+    case 'voice': S.voice = S.voice === v ? null : v; if (!S.voice) toast('Voice note saved (simulated)'); break;
+    case 'rec': S.rec[k] = S.rec[k] === v ? null : v; break;
+    case 'sm': S.sched[k] = { ...(S.sched[k] || {}), m: v }; break;
+    case 'sd': S.sched[k] = { ...S.sched[k], d: v }; break;
+    case 'sr': S.sched[k] = { ...S.sched[k], r: v }; break;
+    case 'repmode': S.repMode = v; break;
+    case 'repwho': S.repWho = S.repWho === v ? null : v; break;
+    case 'editrep': S.editRep = S.editRep === v ? null : v; break;
+    case 'part': {
+      snap();
+      const p = BY[v], order = [undefined, 'regular', 'damaged', 'missing'];
+      const next = order[(order.indexOf(S.parts[v]) + 1) % 4];
+      if (next) { S.parts[v] = next; S.last = p.name + ' → ' + REASONS[next].l; S.incTab = p.t; }
+      else { delete S.parts[v]; delete S.rep[v]; S.last = p.name + ' → No changeout'; }
+      break;
+    }
+    case 'undo': { const h = S.hist.pop(); if (h) { S.parts = h.parts; S.rep = h.rep; S.last = h.last; } break; }
+    case 'inct': S.incTab = v; break;
+    case 'rep': snap(); S.rep[k] = S.rep[k] === v ? undefined : v; if (!S.rep[k]) delete S.rep[k]; else S.editRep = null; S.last = BY[k].name + ' replacement → ' + (S.rep[k] ? REPS[v][0] : 'not set'); break;
+    case 'scan': clearTimeout(T); S.scan = 'rec'; T = setTimeout(() => { S.scan = 'done'; render(); }, 3000); break;
+    case 'scancancel': clearTimeout(T); S.scan = 'idle'; break;
+    case 'toast': toast(v); break;
+    default: return;
+  }
+  render(reset);
+});
+$('dev').addEventListener('change', (e) => { if (e.target.dataset.a === 'file' && e.target.files[0]) { S.upload = e.target.files[0].name; toast('Scan file selected: ' + S.upload); render(); } });
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-stop]'); if (b && !b.disabled) goStop(b.dataset.stop); });
+$('reset').addEventListener('click', () => { clearTimeout(T); clearTimeout(TT); S = fresh(); render(true); });
+$('tog').addEventListener('click', (e) => { const h = $('wrap').classList.toggle('hidenotes'); e.currentTarget.textContent = h ? 'Show notes' : 'Hide notes'; e.currentTarget.setAttribute('aria-pressed', String(!h)); fit(); });
+
+function fit() {
+  const box = $('devbox'), w = box.clientWidth - 32;
+  const avail = Math.max(420, window.innerHeight - (box.getBoundingClientRect().top + window.scrollY) - 40);
+  const sc = Math.min(w / 940, avail / 1300, 1);
+  $('dev').style.transform = 'translate(' + Math.max(16, Math.round((box.clientWidth - 940 * sc) / 2)) + 'px,16px) scale(' + sc + ')';
+  box.style.height = Math.ceil(1300 * sc + 32) + 'px';
+  if (self !== top && innerWidth < 700) { try { parent.postMessage({ type: 'proto-height', height: $('wrap').offsetTop + $('wrap').offsetHeight + 8 }, '*'); } catch (e) {} }
+}
+const ro = new ResizeObserver(fit);
+ro.observe($('devbox'));
+window.addEventListener('resize', fit);
+if (self !== top) { $('wrap').classList.add('hidenotes'); $('tog').textContent = 'Show notes'; $('tog').setAttribute('aria-pressed', 'false'); }
+addEventListener('message', (e) => { if (e.data && e.data.type === 'dl-theme') document.documentElement.dataset.theme = e.data.dark ? 'dark' : 'light'; });
+try { if (self !== top) parent.postMessage({ type: 'proto-ready' }, '*'); } catch (e) {}
+render(true);
+fit();
+}
+</script>
 </body>
 </html>
