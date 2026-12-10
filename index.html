@@ -272,6 +272,16 @@ dialog::backdrop{background:rgba(10,10,9,.6)}
 .dlg-b{padding:clamp(20px,4vw,36px)}.dlg-b h3{font-size:clamp(24px,3vw,32px);letter-spacing:-.02em;line-height:1.15;font-weight:500;margin-top:6px}
 .dlg-b p{margin-top:14px;color:var(--ink2)}.dlg-b .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .dlg-b .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+
+@media(max-width:760px){
+ .band{padding:56px 0}
+ .csg{display:flex!important;grid-template-columns:none!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px!important;margin-left:calc(var(--pad)*-1);margin-right:calc(var(--pad)*-1);padding:0 var(--pad) 12px;scroll-padding:0 var(--pad);scrollbar-width:none;overscroll-behavior-x:contain}
+ .csg::-webkit-scrollbar{display:none}
+ .csg>.csc{flex:0 0 82%;scroll-snap-align:start}
+ .csc:hover,.csc:focus-visible{translate:none}
+ .ab-f{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .ab-a .btn{padding-left:16px;padding-right:16px}
+}
 </style>
 <section class="band" id="work" aria-labelledby="idxTitle">
   <div class="wrap">
