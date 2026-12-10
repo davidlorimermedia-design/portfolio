@@ -583,3 +583,13 @@ html.gated .gate{visibility:hidden}
 @media(max-width:720px){.fin-g{grid-template-columns:1fr}}
 .fin-g.fin-4{grid-template-columns:repeat(4,minmax(0,1fr))}.fin-g{row-gap:clamp(32px,4vw,56px)}@media(max-width:1000px){.fin-g.fin-4{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:720px){.fin-g.fin-4{grid-template-columns:1fr}}
 .fin-4 b{font-size:clamp(36px,3.8vw,56px)}
+
+/* Diageo carousel: centred active slide */
+.dgc{overflow-x:clip}
+.dgc-track{--sw:min(1000px,80vw);margin:0 calc(50% - 50vw);padding:8px calc((100vw - var(--sw))/2) 12px;gap:clamp(16px,2.4vw,32px);scroll-snap-type:x mandatory;scroll-padding:0}
+.dgc-p{flex:0 0 var(--sw);scroll-snap-align:center;transition:opacity .35s ease,transform .45s cubic-bezier(.2,.8,.2,1),filter .35s;transform-origin:center}
+.dgc-p:not(.on){opacity:.28;transform:scale(.92);filter:saturate(.4);cursor:pointer}
+.dgc-p:not(.on):hover{opacity:.45}
+@media(min-width:901px){.dgc-p:not(.on) .dgc-side,.dgc-p:not(.on) .dgc-th{opacity:0}}
+@media(max-width:900px){.dgc-track{--sw:86vw;margin:0 calc(50% - 50vw);padding:4px 7vw 8px;scroll-padding:0}.dgc-p{flex-basis:var(--sw)}.dgc-p:not(.on){transform:scale(.94)}}
+@media(prefers-reduced-motion:reduce){.dgc-p{transition:none}}
