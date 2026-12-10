@@ -387,7 +387,7 @@ html.gated .gate{visibility:hidden}
 .cd-tpls img{width:100%;height:auto;display:block;border-radius:6px;box-shadow:0 14px 30px -14px rgba(0,0,0,.6)}
 .cd-tpls figcaption{font-size:14px}
 .wt .cd-pattern{margin-top:clamp(56px,6vw,88px)}
-.cd-pat{height:clamp(180px,20vw,280px);border-radius:10px;background:url(img/cd/pattern.webp) center/cover no-repeat}
+.cd-pat{height:clamp(180px,20vw,280px);border-radius:10px;background:var(--paper2) center/cover no-repeat}
 @media(max-width:900px){.cd-tpls{grid-template-columns:1fr}.cd-logos img{height:44px}}
 /* Diageo — Prometheus spotlight (light) */
 .wt.pm{background:linear-gradient(120deg,#FBD6EA 0%,#FFF1D6 40%,#DDF7EE 72%,#D3ECFA 100%);color:#17141F}
