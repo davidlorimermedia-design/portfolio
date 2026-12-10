@@ -669,3 +669,33 @@ html.gated .gate{visibility:hidden}
 }
 @media(max-width:760px){.band{padding:56px 0}.w-sec{padding:56px 0}.fin{padding:56px 0}.next{padding-top:40px;padding-bottom:40px}}
 @media(max-width:760px){.dl-list .dl-vis{aspect-ratio:auto;min-height:0}.dl-list .dl{gap:20px;align-items:start}.ld-pr>li{align-self:stretch}}
+/* Weir projects: accordions (mobile) and clearer active slide */
+details.pj-acc>summary{list-style:none;cursor:default}
+details.pj-acc>summary::-webkit-details-marker{display:none}
+details.pj-acc>summary h4{margin:0}
+.pj-g>details>summary{margin-bottom:8px}
+.ppe .ppe-b{display:contents}
+@media(min-width:761px){.pj .ppe{display:grid}.ppe-i{display:none}.ppe .ppe-b{display:block}.ppe-d{color:var(--ink2);margin:10px 0 0;line-height:1.55}}@media(max-width:760px){.ppe-d{display:none}}
+@media(min-width:761px){.ppe>summary::after{content:none}}
+@media(max-width:760px){
+ .pj-g{gap:0!important}
+ details.pj-acc{border-top:1px solid var(--line)}
+ details.pj-acc>summary{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;padding:10px 0;margin:0}
+ details.pj-acc>summary::after{content:'';flex:none;width:12px;height:12px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-3px);transition:transform .2s}
+ details.pj-acc[open]>summary::after{transform:rotate(-135deg) translateY(-2px)}
+ details.pj-acc>:not(summary){padding-bottom:14px}
+ .pj-g>.pj-res{border-top:1px solid var(--line)}
+ .pj .ppe{display:block;padding:0 16px;border-radius:10px}
+ .pj .ppe>summary{padding:14px 0}
+ .pj .ppe .ppe-h h4{font-size:19px;margin:0}
+ .pj .ppe .ppe-k{margin:0 0 4px}
+ .ppe .ppe-b{display:block}
+ .ppe-i{color:var(--ink2);margin:0 0 14px;font-size:15px;line-height:1.5}
+ .w-alt .tset-ct{display:flex;flex-direction:column;line-height:1.2}
+ .w-alt .tset-ct b{font-weight:600;font-size:16px}
+ .w-alt .tset-p{transition:opacity .35s ease,transform .35s ease}
+ .w-alt .tset-p:not(.on){opacity:.28;transform:scale(.95);transform-origin:top center}
+ .w-alt .tset-p.on>.pj{background:var(--paper);border-radius:14px;padding:16px 16px 8px;box-shadow:0 14px 32px -16px rgba(16,21,24,.35),inset 0 4px 0 var(--pc,var(--ink))}
+ .w-alt .tset-p>.pj{gap:16px}
+}
+@media(max-width:760px){.pj-g>details.pj-acc:first-child{border-top:0}.pj-g{margin-top:-8px}}
