@@ -760,3 +760,16 @@ details.pj-acc>summary h4{margin:0}
 :root{--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23101518' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 10l4 4 4-4'/%3E%3C/svg%3E")}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23E9ECEF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 10l4 4 4-4'/%3E%3C/svg%3E")}}
 :root[data-theme=dark]{--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23E9ECEF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 10l4 4 4-4'/%3E%3C/svg%3E")}
+/* TE mobile: Weir-style panel */
+.dx-macc{display:none}
+.dx-vid2{margin:0}
+.dx-vid2 video{width:100%;display:block;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:#000}
+.dx-vid2 figcaption{font-size:14px;color:var(--ink2);margin-top:8px}
+@media(max-width:760px){
+ .tset .dx-dacc,.tset .dx-mres,.tset .dx-b>.dx-vid,.tset .dx-vid{display:none!important}
+ .tset .dx-macc{display:block}
+ .tset .dx-macc p+p{margin-top:10px}
+ .callout.band{padding:44px 0}
+ .callout blockquote{font-size:22px;line-height:1.35}
+ .callout .co-k{font-size:13px!important;letter-spacing:.08em;text-transform:uppercase;font-weight:600;margin-bottom:10px!important}
+}
