@@ -752,10 +752,11 @@ details.pj-acc>summary h4{margin:0}
  .tset-p.on>.pj,.tset-p.on>.dx{box-shadow:none!important;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
  .tset-p:not(.on){opacity:.4;transform:none}
  /* smaller, quieter accordion indicator */
- details.pj-acc>summary::after{width:22px;height:22px;border:0;border-radius:50%;transform:none;background:var(--paper2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23101518' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 10l4 4 4-4'/%3E%3C/svg%3E") center/14px no-repeat;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+ details.pj-acc>summary::after{width:22px;height:22px;border:0;border-radius:50%;transform:none;background:var(--paper2) var(--chev) center/14px no-repeat;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
  details.pj-acc[open]>summary::after{transform:rotate(180deg)}
  .tset details.pj-acc>summary{min-height:48px}
 }
-@media(max-width:760px) and (prefers-color-scheme:dark){details.pj-acc>summary::after{filter:invert(1)}}
-:root[data-theme=dark] details.pj-acc>summary::after{filter:invert(1)}
-:root[data-theme=light] details.pj-acc>summary::after{filter:none}
+
+:root{--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23101518' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 10l4 4 4-4'/%3E%3C/svg%3E")}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23E9ECEF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 10l4 4 4-4'/%3E%3C/svg%3E")}}
+:root[data-theme=dark]{--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23E9ECEF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 10l4 4 4-4'/%3E%3C/svg%3E")}
