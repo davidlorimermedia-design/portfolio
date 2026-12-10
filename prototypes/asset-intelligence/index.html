@@ -574,11 +574,27 @@ function section() {
   return bar() + '<div class="scroll" data-keep="1">' + pageHead('insp', sc.name, 'Inspection – CS-001 · Cable Shovel • DIP-12345') + secChips() + body + '</div>' + foot();
 }
 /* ---------- render ---------- */
+/* patch the DOM in place so images, patterns and scroll positions survive each tap (no flicker) */
+function morph(a, b) {
+  if (a.nodeType !== b.nodeType || a.nodeName !== b.nodeName) { a.replaceWith(b); return; }
+  if (a.nodeType !== 1) { if (a.nodeValue !== b.nodeValue) a.nodeValue = b.nodeValue; return; }
+  for (const at of [...a.attributes]) if (!b.hasAttribute(at.name)) a.removeAttribute(at.name);
+  for (const at of [...b.attributes]) if (a.getAttribute(at.name) !== at.value) a.setAttribute(at.name, at.value);
+  if (a.tagName === 'TEXTAREA' || a.tagName === 'INPUT' || a.tagName === 'VIDEO') return;
+  morphKids(a, b);
+}
+function morphKids(a, b) {
+  const ac = [...a.childNodes], bc = [...b.childNodes];
+  bc.forEach((n, i) => { if (i < ac.length) morph(ac[i], n); else a.appendChild(n); });
+  for (let i = bc.length; i < ac.length; i++) ac[i].remove();
+}
 function render(reset) {
   const old = $('dev').querySelector('[data-keep]'), top = old && !reset ? old.scrollTop : 0;
   const lefts = [...$('dev').querySelectorAll('.tabs,nav[aria-label=Sections]')].map((t) => t.scrollLeft);
   const scr = { home, asset, insp, section }[S.screen]();
-  $('dev').innerHTML = scr + (S.toast ? '<div class="toast" role="status">' + esc(S.toast.m) + (S.toast.undo ? '<button type="button" data-a="tundo">Undo</button>' : '') + '</div>' : '');
+  const html = scr + (S.toast ? '<div class="toast" role="status">' + esc(S.toast.m) + (S.toast.undo ? '<button type="button" data-a="tundo">Undo</button>' : '') + '</div>' : '');
+  if (reset || !$('dev').firstChild) $('dev').innerHTML = html;
+  else { const t = document.createElement('div'); t.innerHTML = html; morphKids($('dev'), t); }
   const nw = $('dev').querySelector('[data-keep]');
   if (nw) nw.scrollTop = top;
   $('dev').querySelectorAll('.tabs,nav[aria-label=Sections]').forEach((t, i) => {
