@@ -774,3 +774,7 @@ details.pj-acc>summary h4{margin:0}
  .callout .co-k{font-size:13px!important;letter-spacing:.08em;text-transform:uppercase;font-weight:600;margin-bottom:10px!important}
 }
 .ld-pr p,.ld-pr h3{text-wrap:pretty}
+.gate-fin{font-size:17px;line-height:1.45;margin-top:8px;max-width:46ch}
+.gate-jump{display:none}
+@media(max-width:760px){.gate-jump{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:10px;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:3px}}
+#gateP{scroll-margin-top:120px}
