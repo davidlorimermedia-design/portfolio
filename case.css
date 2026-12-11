@@ -1012,3 +1012,27 @@ details.pj-acc>summary h4{margin:0}
 .rlv-p .rlv-fig{margin-bottom:0}
 @media(max-width:760px){.rlv-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -20px 16px;padding:2px 20px}.rlv-tabs::-webkit-scrollbar{display:none}.rlv-tabs [role=tab]{flex:none;font-size:14px;padding:5px 14px 5px 5px}.rlv-tabs [role=tab] span{width:28px;height:28px;font-size:12px}}
 .tset .tset-ctl svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}.tset .tset-ctl .tset-prev svg{transform:scaleX(-1)}.tset .tset-bar [role=tab] span{transform:none}
+/* Diageo carousel aligned with project tabs */
+.dgc .dgc-bar{border-top:0;border-bottom:1.5px solid var(--ink);padding:4px 0 16px;margin-bottom:24px}
+.dgc .dgc-tabs{gap:8px;flex-wrap:wrap;overflow:visible}
+.dgc .dgc-tabs button{gap:10px;padding:6px 18px 6px 6px;background:var(--paper);color:var(--ink);font-weight:500}
+.dgc .dgc-tabs button span{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--paper2);color:var(--ink);font-size:13px;font-weight:600}
+.dgc .dgc-tabs button:hover{border-color:var(--ink)}
+.dgc .dgc-tabs button[aria-current]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.dgc .dgc-tabs button[aria-current] span{background:var(--paper);color:var(--ink)}
+.dgc .dgc-tabs button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.dgc .dgc-ctl{gap:12px}
+.dgc .dgc-ctl button{border:1.5px solid var(--ink);background:transparent;color:var(--ink)}
+.dgc .dgc-ctl button:not(:disabled):hover{transform:none;background:var(--paper2)}
+.dgc .dgc-ctl button:disabled{opacity:.3}
+.dgc .dgc-ctl button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.dgc .dgc-ctl svg{width:18px;height:18px;stroke-width:1.8}
+@media(max-width:760px){
+ .dgc .dgc-bar{gap:12px;padding:0 0 12px;margin-bottom:16px}
+ .dgc .dgc-tabs{order:1;flex-wrap:nowrap;overflow-x:auto}
+ .dgc .dgc-ctl{order:2}
+ .dgc .dgc-tabs button{font-size:14px;padding:5px 14px 5px 5px}
+ .dgc .dgc-tabs button span{width:28px;height:28px;font-size:12px}
+ .dgc .dgc-count{flex:1;text-align:left}
+}
+.dgc .dgc-side h3{font-weight:500;letter-spacing:-.02em;line-height:1.15;font-size:clamp(24px,2.4vw,34px)}
