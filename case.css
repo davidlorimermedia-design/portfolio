@@ -849,3 +849,74 @@ details.pj-acc>summary h4{margin:0}
 .ctx-how li span{display:block}
 @media(max-width:760px){.ctx-how li{align-items:flex-start;padding:12px 16px 12px 12px}.ctx-how li span{padding-top:2px}.ctx-bar{flex-direction:column;align-items:flex-start;gap:8px}.ctx-facts dt{min-width:1.3em}}
 @media(max-width:760px){.ctx-ct{text-align:left;min-width:0}}
+/* Royal London: recreated visuals (original illustrations, no client content) */
+.rlv-hd{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px);align-items:end;margin-bottom:clamp(28px,3vw,44px)}
+.rlv-note{display:flex;gap:12px;margin:0;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--paper);font-size:14px;line-height:1.5;color:var(--ink2)}
+.rlv-note svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-top:1px}
+.rlv-fig{margin:0 0 clamp(36px,4vw,56px);padding:clamp(18px,2.4vw,28px);border:1px solid var(--line);border-radius:14px;background:var(--paper)}
+.rlv-fig:last-child{margin-bottom:0}
+.rlv-fig figcaption{margin-top:18px;font-size:15px;line-height:1.5;color:var(--ink2);max-width:70ch}
+.rlv-fig figcaption b{color:var(--ink);font-weight:600}
+/* hierarchy */
+.rlh-top{padding:12px 16px;border-radius:8px;background:var(--ink);color:var(--paper);font-weight:600;font-size:15px;text-align:center}
+.rlh-ph{list-style:none;padding:0;margin:10px 0 0;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.rlh-ph li{padding:10px 8px;border:1px solid var(--line);border-radius:8px;text-align:center;font-size:14px;font-weight:500;background:var(--paper2)}
+.rlh-ph li.on{border:2px solid var(--ink);background:var(--paper)}
+.rlh-tree{display:grid;grid-template-columns:minmax(160px,1fr) 3fr;gap:14px;margin-top:18px;padding-top:18px;border-top:1px dashed var(--line)}
+.rlh-t{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);font-weight:600;margin-bottom:8px}
+.rlh-macro{padding:14px;border-radius:10px;border:2px solid var(--ink);display:grid;gap:4px}
+.rlh-macro span{font-size:14px;color:var(--ink2)}
+.rlh-mic{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.rlh-mic>li{padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--paper2)}
+.rlh-mic>li>b{display:block;font-size:15px;margin-bottom:8px}
+.rlh-mic ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.rlh-mic ul li{font-size:13px;padding:6px 10px;border-radius:6px;background:var(--paper);border:1px solid var(--line);color:var(--ink2)}
+/* journey anatomy */
+.rla-scroll{overflow-x:auto;border-radius:8px}
+.rla-scroll:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.rla{display:block;width:100%;min-width:820px;height:auto;font-family:inherit}
+.rla .hd{fill:var(--paper2)}
+.rla .ph{font-size:15px;font-weight:600;fill:var(--ink)}
+.rla .ln{font-size:13px;font-weight:600;fill:var(--ink2)}
+.rla .vl,.rla .hl{stroke:var(--line);stroke-width:1}
+.rla .c{stroke-width:1}
+.rla .tr,.rla .ac{fill:#F2C14E;fill-opacity:.28;stroke:#C9961A;stroke-opacity:.6}
+.rla .pa{fill:#E8607A;fill-opacity:.22;stroke:#C23A55;stroke-opacity:.55}
+.rla .op{fill:#4A8FD9;fill-opacity:.18;stroke:#2F6FB5;stroke-opacity:.55}
+.rla .so{fill:#3FB27F;fill-opacity:.2;stroke:#25855A;stroke-opacity:.55}
+.rla .tx{fill:var(--ink);fill-opacity:.42}.rla .tx2{fill-opacity:.2}
+.rla .sb{fill:var(--ink);fill-opacity:.12}.rla .sv{fill:#2F6FB5}
+.rla .ea{fill:none;stroke:var(--ink);stroke-width:2.5}.rla .ead{fill:var(--ink)}
+.rla .eb{fill:none;stroke:#D9772B;stroke-width:2.5;stroke-dasharray:7 5}.rla .ebd{fill:#D9772B}
+.rla .tp{fill:var(--paper2);stroke:var(--ink);stroke-opacity:.45}
+.rla-key{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--ink2)}
+.rla-key li{display:flex;align-items:center;gap:7px}
+.rla-key i{width:14px;height:10px;border-radius:3px;display:block}
+.k-ea{background:var(--ink);height:3px!important}.k-eb{background:#D9772B;height:3px!important}
+.k-tr{background:rgb(242 193 78/.5);border:1px solid #C9961A}.k-pa{background:rgb(232 96 122/.4);border:1px solid #C23A55}
+.k-op{background:rgb(74 143 217/.35);border:1px solid #2F6FB5}.k-so{background:rgb(63 178 127/.38);border:1px solid #25855A}
+/* scoring */
+.rls-g{display:grid;grid-template-columns:minmax(240px,1fr) 1.4fr;gap:clamp(20px,3vw,40px);align-items:center}
+.rls-lens{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.rls-lens li{display:grid;grid-template-columns:32px 1fr;column-gap:12px;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--paper2)}
+.rls-lens span{grid-row:span 2;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-size:13px;font-weight:600}
+.rls-lens b{font-size:15px}.rls-lens p{margin:2px 0 0;font-size:14px;line-height:1.45;color:var(--ink2)}
+.rls{display:block;width:100%;height:auto;font-family:inherit}
+.rls .mx{fill:var(--paper2);stroke:var(--line)}
+.rls .mq{stroke:var(--line);stroke-dasharray:4 4}
+.rls .mql{font-size:13px;font-weight:600;fill:var(--ink2)}
+.rls .ax{font-size:13px;fill:var(--ink2)}
+.rls .bb{fill:var(--ink);fill-opacity:.16;stroke:var(--ink);stroke-opacity:.5}
+.rls .bb.hi{fill:#2F6FB5;fill-opacity:.45;stroke:#2F6FB5;stroke-opacity:1}
+.rls-n{margin:8px 0 0;font-size:13px;color:var(--ink2)}
+@media(max-width:860px){.rlv-hd,.rls-g,.rlh-tree{grid-template-columns:1fr}.rlh-ph{grid-template-columns:repeat(5,minmax(86px,1fr));overflow-x:auto}.rlh-mic{grid-template-columns:1fr}}
+@media(max-width:760px){.rlh-ph{display:flex;overflow-x:auto;scrollbar-width:none}.rlh-ph li{flex:none;padding:8px 12px}.rla-scroll{margin:0 -4px}}
+.rla-hint{display:none}
+@media(max-width:760px){
+ .rla-hint{display:block;margin:10px 0 0;font-size:13px;color:var(--ink2)}
+ .rlh-mic{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:10px}
+ .rlh-mic::-webkit-scrollbar{display:none}
+ .rlh-mic>li{flex:0 0 72%;scroll-snap-align:start}
+ .rls .mql,.rls .ax{font-size:22px}
+ .rlv-fig{padding:16px}
+}
