@@ -964,3 +964,7 @@ details.pj-acc>summary h4{margin:0}
 .quote:not(.callout) blockquote{font-size:clamp(18px,1.7vw,23px);line-height:1.45;max-width:62ch}
 .quote:not(.callout) cite{margin-top:14px;font-size:14px;color:var(--ink2)}
 .k-star{color:#8A6200}:root[data-theme=dark] .k-star{color:#E2A400}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .k-star{color:#E2A400}}
+.rlv-hd{display:block}
+.rlv-note{display:flex;align-items:center;gap:8px;margin:10px 0 0;padding:0;border:0;background:none;font-size:15px}
+.rlv-note svg{margin:0;width:18px;height:18px}
+.rlv-note{align-items:flex-start}.rlv-note svg{margin-top:2px}
