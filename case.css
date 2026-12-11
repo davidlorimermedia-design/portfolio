@@ -920,3 +920,15 @@ details.pj-acc>summary h4{margin:0}
  .rls .mql,.rls .ax{font-size:22px}
  .rlv-fig{padding:16px}
 }
+/* Royal London story */
+.rst-l{list-style:none;padding:0;margin:clamp(24px,3vw,40px) 0 0;border-top:2px solid var(--ink)}
+.rst-r{display:grid;grid-template-columns:minmax(140px,.7fr) 1.3fr 2fr;gap:clamp(16px,3vw,48px);padding:clamp(20px,2.4vw,32px) 0;border-bottom:1px solid var(--line);align-items:start}
+.rst-k{margin:4px 0 0;font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--ink2);display:flex;gap:10px;align-items:baseline}
+.rst-k span{font-variant-numeric:tabular-nums;color:var(--ink)}
+.rst-r h3{margin:0;font-size:clamp(20px,2vw,26px);line-height:1.2;letter-spacing:-.02em;font-weight:500;text-wrap:balance}
+.rst-b p{margin:0;font-size:16px;line-height:1.6;color:var(--ink2);max-width:56ch}
+.rst-n{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.rst-n li{padding:12px 14px;border-radius:10px;background:var(--paper2);border:1px solid var(--line);font-size:14px;line-height:1.35;color:var(--ink2)}
+.rst-n b{display:block;font-size:clamp(28px,3vw,38px);line-height:1;letter-spacing:-.03em;font-weight:500;color:var(--ink);margin-bottom:6px}
+@media(max-width:900px){.rst-r{grid-template-columns:1fr;gap:8px}.rst-k{margin:0}.rst-b{margin-top:4px}}
+@media(max-width:420px){.rst-n{grid-template-columns:repeat(3,1fr);gap:8px}.rst-n li{padding:10px;font-size:13px}}
