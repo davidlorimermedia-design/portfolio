@@ -1036,3 +1036,15 @@ details.pj-acc>summary h4{margin:0}
  .dgc .dgc-count{flex:1;text-align:left}
 }
 .dgc .dgc-side h3{font-weight:500;letter-spacing:-.02em;line-height:1.15;font-size:clamp(24px,2.4vw,34px)}
+/* RL hierarchy: plain summary, nothing that looks clickable */
+.rlz-k{margin:0 0 18px;font-size:14px;color:var(--ink2)}
+.rlz{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.rlz li{display:grid;grid-template-columns:minmax(120px,220px) 160px 1fr;gap:6px 28px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line)}
+.rlz-bar{height:6px;border-radius:3px;background:var(--line);align-self:center}
+.rlz-bar i{display:block;height:100%;border-radius:3px;background:var(--ink)}
+.rlz h4{margin:0;font-size:18px;font-weight:600;letter-spacing:-.01em}
+.rlz p{margin:0;font-size:15px;line-height:1.55;color:var(--ink)}
+.rlz p span{color:var(--ink2)}
+@media(max-width:760px){.rlz li{grid-template-columns:1fr;gap:6px}.rlz-bar{order:2;max-width:200px}.rlz h4{order:1}.rlz p{order:3}}
+.rlz li{grid-template-columns:150px 160px 1fr}@media(max-width:760px){.rlz li{grid-template-columns:1fr}}
+.rlz h3{margin:0;font-size:18px;font-weight:600;letter-spacing:-.01em}@media(max-width:760px){.rlz h3{order:1}}
